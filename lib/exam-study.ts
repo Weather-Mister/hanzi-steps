@@ -216,6 +216,31 @@ export const examStudySets:ExamStudySet[]=[
    {traditional:'這些',pinyin:'zhèixiē / jhèisiē',meaning:'these'},
   ],
  },
+ {
+  id:10,
+  title:'Week 10',
+  words:[
+   {traditional:'一些',pinyin:'yìxiē / yìsiē',meaning:'some; a few'},
+   {traditional:'那些',pinyin:'nèixiē / nèisiē',meaning:'those'},
+   {traditional:'有的',pinyin:'yǒude',meaning:'some; some of a group'},
+   {traditional:'伯伯',pinyin:'bóbo',meaning:'father’s older brother; uncle'},
+   {traditional:'輛',pinyin:'liàng',meaning:'measure word for vehicles'},
+   {traditional:'隻',pinyin:'zhī / jhīh',meaning:'measure word for certain animals and for one of a pair'},
+   {traditional:'貓',pinyin:'māo',meaning:'cat (measure word 隻)'},
+   {traditional:'女兒',pinyin:"nǚ'ér / nyǔér",meaning:'daughter'},
+   {traditional:'兒',pinyin:'ér',meaning:'son (word component)'},
+   {traditional:'兒子',pinyin:'érzi / érzih',meaning:'son'},
+   {traditional:'男朋友',pinyin:'nánpéngyǒu',meaning:'boyfriend'},
+   {traditional:'男',pinyin:'nán',meaning:'male (word component)'},
+   {traditional:'男人',pinyin:'nánrén',meaning:'man'},
+   {traditional:'男孩子',pinyin:'nánháizi / nánháizih',meaning:'boy'},
+   {traditional:'狗',pinyin:'gǒu',meaning:'dog (measure word 隻)'},
+   {traditional:'學生',pinyin:'xuéshēng / syuéshēng',meaning:'student'},
+   {traditional:'學',pinyin:'xué / syué',meaning:'to study; to learn'},
+   {traditional:'妹妹',pinyin:'mèimei',meaning:'younger sister'},
+   {traditional:'杯子',pinyin:'bēizi / bēizih',meaning:'cup'},
+  ],
+ },
 ];
 
 const hanziPattern=/[\u3400-\u9fff\uf900-\ufaff]/;

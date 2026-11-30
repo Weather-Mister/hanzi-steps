@@ -174,6 +174,26 @@ test('Week 9 covers all numbered and supplementary entries on pages 129–131',(
  }
 });
 
+test('Week 10 covers all numbered and supplementary entries on pages 132–134',()=>{
+ const set=examStudySets.find(candidate=>candidate.id===10);
+ assert.ok(set);
+ assert.equal(set.title,'Week 10');
+ const items=examStudyItems(set);
+ assert.deepEqual(items.map(({traditional,pinyin})=>[traditional,pinyin.split(' / ')[0]]),[
+  ['一些','yìxiē'],['那些','nèixiē'],['有的','yǒude'],['伯伯','bóbo'],['輛','liàng'],
+  ['隻','zhī'],['貓','māo'],['女兒',"nǚ'ér"],['兒','ér'],['兒子','érzi'],
+  ['男朋友','nánpéngyǒu'],['男','nán'],['男人','nánrén'],['男孩子','nánháizi'],
+  ['狗','gǒu'],['學生','xuéshēng'],['學','xué'],['妹妹','mèimei'],['杯子','bēizi'],
+ ]);
+ assert.equal(new Set(items.map(item=>item.id)).size,items.length);
+ for(const item of items){
+  assert.deepEqual(item.characters,[...item.traditional]);
+  assert.equal(item.lessonId,'exam-study-10');
+  assert.equal(item.unitId,undefined);
+  assert.equal(item.bookId,undefined);
+ }
+});
+
 test('Exam Study sets use Mega Challenge queue semantics without progress state',()=>{
  for(const set of examStudySets){
   const items=examStudyItems(set);

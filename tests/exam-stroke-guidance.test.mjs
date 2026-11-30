@@ -66,14 +66,16 @@ test('Week 6 handwriting practice includes every Traditional character from both
  assert.equal(chars.size,16);
 });
 
-test('every Week 9 handwriting target has local stroke guides',()=>{
- const set=examStudySets.find(candidate=>candidate.id===9);
- assert.ok(set);
- const chars=new Set(examStudyItems(set).flatMap(item=>item.characters));
- for(const char of chars){
-  assert.ok(strokeData[char]??examStrokeData[char],`Week 9 is missing local guides for ${char}`);
+test('Weeks 9 and 10 have local stroke guides for every handwriting target',()=>{
+ for(const week of [9,10]){
+  const set=examStudySets.find(candidate=>candidate.id===week);
+  assert.ok(set);
+  const chars=new Set(examStudyItems(set).flatMap(item=>item.characters));
+  for(const char of chars){
+   assert.ok(strokeData[char]??examStrokeData[char],`Week ${week} is missing local guides for ${char}`);
+  }
  }
- for(const [char,count] of [['兒',8],['孩',9],['姊',8]]){
+ for(const [char,count] of [['兒',8],['孩',9],['姊',8],['伯',7],['輛',15],['隻',10],['狗',8]]){
   assert.equal(examStrokeData[char].strokes.length,count);
  }
 });
