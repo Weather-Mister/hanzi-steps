@@ -241,6 +241,31 @@ export const examStudySets:ExamStudySet[]=[
    {traditional:'杯子',pinyin:'bēizi / bēizih',meaning:'cup'},
   ],
  },
+ {
+  id:11,
+  title:'Dec 7',
+  words:[
+   {traditional:'想',pinyin:'xiǎng',meaning:'to want to; to think; to miss'},
+   {traditional:'新',pinyin:'xīn',meaning:'new; newly'},
+   {traditional:'照相機',pinyin:'zhàoxiàngjī',meaning:'camera (full form, use the wood radical for xiàng; variant uses 像)'},
+   {traditional:'請問',pinyin:'qǐngwèn',meaning:'excuse me, may I ask?'},
+   {traditional:'舊',pinyin:'jiù',meaning:'old; used'},
+   {traditional:'了',pinyin:'le',meaning:'particle in 太…＿ (“too…”)'},
+   {traditional:'貨',pinyin:'huò',meaning:'goods; product'},
+   {traditional:'覺得',pinyin:'juéde',meaning:'to feel; to think'},
+   {traditional:'大',pinyin:'dà',meaning:'big; large'},
+   {traditional:'小',pinyin:'xiǎo',meaning:'small'},
+   {traditional:'千',pinyin:'qiān',meaning:'thousand'},
+   {traditional:'便宜',pinyin:'piányí',meaning:'cheap; inexpensive'},
+   {traditional:'只',pinyin:'zhǐ',meaning:'only'},
+   // Unnumbered entries from pp. 148–149.
+   {traditional:'照',pinyin:'zhào',meaning:'to photograph (supplementary)'},
+   {traditional:'相機',pinyin:'xiàngjī',meaning:'camera (short form, use the wood radical for xiàng; variant uses 像; supplementary)'},
+   {traditional:'機',pinyin:'jī',meaning:'machine (supplementary bound form)'},
+   {traditional:'電視機',pinyin:'diànshìjī',meaning:'TV set (supplementary)'},
+   {traditional:'問',pinyin:'wèn',meaning:'to ask (supplementary)'},
+  ],
+ },
 ];
 
 const hanziPattern=/[\u3400-\u9fff\uf900-\ufaff]/;
