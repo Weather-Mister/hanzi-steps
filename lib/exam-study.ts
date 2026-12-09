@@ -266,6 +266,23 @@ export const examStudySets:ExamStudySet[]=[
    {traditional:'問',pinyin:'wèn',meaning:'to ask (supplementary)'},
   ],
  },
+ {
+  id:12,
+  title:'Week 12',
+  words:[
+   {traditional:'賣',pinyin:'mài',meaning:'to sell'},
+   {traditional:'百',pinyin:'bǎi',meaning:'hundred'},
+   {traditional:'大學',pinyin:'dàxué',meaning:'university'},
+   {traditional:'萬',pinyin:'wàn',meaning:'ten thousand'},
+   {traditional:'知道',pinyin:'zhīdào',meaning:'to know'},
+   {traditional:'真',pinyin:'zhēn',meaning:'really'},
+   {traditional:'學校',pinyin:'xuéxiào',meaning:'school'},
+   {traditional:'有名',pinyin:'yǒumíng',meaning:'to be famous'},
+   {traditional:'億',pinyin:'yì',meaning:'one hundred million'},
+   {traditional:'錶',pinyin:'biǎo',meaning:'watch; wristwatch'},
+   {traditional:'夠',pinyin:'gòu',meaning:'to be enough'},
+  ],
+ },
 ];
 
 const hanziPattern=/[\u3400-\u9fff\uf900-\ufaff]/;
