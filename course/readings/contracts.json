@@ -4103,6 +4103,14 @@
         "。"
       ]
     ],
+    "contextualForms": {
+      "黃": {
+        "sourceWords": [
+          "黃色"
+        ],
+        "note": "The color yellow from 黃色, reduplicated in 黃黃的; the surname 黃 (Huáng) is a later word, taught in Book 2 unit 16."
+      }
+    },
     "grammarIds": [
       "u30-ba-guess",
       "u30-vv-kan",

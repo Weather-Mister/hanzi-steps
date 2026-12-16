@@ -434,8 +434,7 @@ const unit:UnitData = {
           "phrase": "b2u8-l3-model",
           "tokens": [
             "夜市",
-            "逛",
-            "逛",
+            "逛逛",
             "地",
             "輕輕鬆鬆",
             "我們"
@@ -460,7 +459,7 @@ const unit:UnitData = {
           "options": [
             "地",
             "輕輕鬆鬆",
-            "逛"
+            "夜市"
           ],
           "answer": "地",
           "explanation": "地 (de) means adverb marker before a verb."
@@ -924,8 +923,7 @@ const unit:UnitData = {
           "phrase": "b2u8-l7-cumulative-1",
           "tokens": [
             "夜市",
-            "逛",
-            "逛",
+            "逛逛",
             "地",
             "輕輕鬆鬆",
             "我們"
@@ -2084,8 +2082,7 @@ const unit:UnitData = {
         "我們",
         "輕輕鬆鬆",
         "地",
-        "逛",
-        "逛",
+        "逛逛",
         "夜市"
       ],
       "practice": true,
@@ -2237,8 +2234,7 @@ const unit:UnitData = {
         "坐",
         "捷運",
         "到處",
-        "逛",
-        "逛",
+        "逛逛",
         "她",
         "家",
         "在",
@@ -2284,8 +2280,7 @@ const unit:UnitData = {
         "我們",
         "輕輕鬆鬆",
         "地",
-        "逛",
-        "逛",
+        "逛逛",
         "夜市"
       ],
       "practice": true,

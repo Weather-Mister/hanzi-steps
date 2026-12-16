@@ -406,9 +406,12 @@ test('Lesson 15 A003 source notation stays visible while support-only material r
  assert.equal(steps.find(s=>s.id==='u48-a003-s2').answer,'飯後30分鐘');
  assert.equal(steps.find(s=>s.id==='u48-a003-s3').answer,'十二包');
  const index=curriculumIndex(baseline);
+ // Book 2 Lesson 4 teaches 份 in Book 2 unit 15; it must still never be owned by Unit 48.
+ const laterOwner={'份':'book-2-unit-15'};
  for(const glyph of ['份','診']){
-  assert.equal(Object.hasOwn(index.vocabulary,glyph),false,glyph+' must not become canonical vocabulary');
-  assert.equal(Object.hasOwn(index.characters,glyph),false,glyph+' must not become a canonical character');
+  const owner=baseline.modules.find(m=>m.newVocabulary.some(w=>w.text===glyph))?.unit.id;
+  assert.equal(owner,laterOwner[glyph],glyph+' must not become canonical vocabulary before its teaching unit');
+  assert.equal(Object.hasOwn(index.characters,glyph),Boolean(laterOwner[glyph]),glyph+' must not become a canonical character before its teaching unit');
   assert.equal(u48.newVocabulary.some(w=>w.text===glyph),false);
   assert.equal(u48.newCharacters.includes(glyph),false);
   assert.equal(steps.some(s=>s.char===glyph),false,glyph+' must not gain handwriting ownership');

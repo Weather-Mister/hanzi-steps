@@ -202,11 +202,14 @@ test('Lesson 15 A003 support-only prescription material is isolated from Search,
  for(const phraseId of ['u48-prescription-support','u48-prescription-visual']){
   assert.equal(items.some(item=>item.id==='phrase:'+phraseId),false,phraseId+' leaked into productive phrase practice');
  }
+ // Book 2 Lesson 4 teaches 份 (fèn, measure word for jobs) in Book 2 unit 15, so only Book 1 ownership is ruled out for it.
+ const laterOwner={'份':'book-2-unit-15'};
  for(const glyph of ['份','診']){
-  assert.equal(vocabularyLookup.some(item=>item.traditional.includes(glyph)),false,glyph+' leaked into canonical Pinyin Search vocabulary');
+  const owners=[...new Set(vocabularyLookup.filter(item=>item.traditional.includes(glyph)).map(item=>item.unitId))];
+  assert.deepEqual(owners,laterOwner[glyph]?[laterOwner[glyph]]:[],glyph+' leaked into canonical Pinyin Search vocabulary before its teaching unit');
   const mega=eligibleMegaVocabulary(completed,new Set());
   assert.equal(mega.some(item=>item.traditional.includes(glyph)),false,glyph+' leaked into Mega Challenge vocabulary');
-  assert.equal(Boolean(characters[glyph]),false,glyph+' gained canonical character/handwriting ownership');
+  assert.equal(Boolean(characters[glyph]),Boolean(laterOwner[glyph]),glyph+' character/handwriting ownership must come only from its later teaching unit');
   assert.equal(items.some(item=>item.characters.includes(glyph)),false,glyph+' leaked into productive practice handwriting targets');
  }
 });

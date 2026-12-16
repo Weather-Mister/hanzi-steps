@@ -374,6 +374,30 @@
           "order": 12,
           "title": "Learn Chinese Anywhere",
           "path": "course/book2/unit12.ts"
+        },
+        {
+          "id": "book-2-unit-13",
+          "order": 13,
+          "title": "Tell Me About Yourself",
+          "path": "course/book2/unit13.ts"
+        },
+        {
+          "id": "book-2-unit-14",
+          "order": 14,
+          "title": "Besides French",
+          "path": "course/book2/unit14.ts"
+        },
+        {
+          "id": "book-2-unit-15",
+          "order": 15,
+          "title": "How Is the Pay Worked Out?",
+          "path": "course/book2/unit15.ts"
+        },
+        {
+          "id": "book-2-unit-16",
+          "order": 16,
+          "title": "The Interview Went Smoothly",
+          "path": "course/book2/unit16.ts"
         }
       ]
     },

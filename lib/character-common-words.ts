@@ -311,7 +311,7 @@ export const supplementaryCharacterCommonWords:Record<string,CharacterCommonWord
     {
       "text": "說明",
       "pinyin": "shuōmíng",
-      "meaning": "explain; explanation"
+      "meaning": "explain"
     },
     {
       "text": "小說",
@@ -480,7 +480,7 @@ export const supplementaryCharacterCommonWords:Record<string,CharacterCommonWord
     {
       "text": "按照",
       "pinyin": "ànzhào",
-      "meaning": "according to; in accordance with"
+      "meaning": "according to; based on"
     }
   ],
   "片": [
@@ -5396,7 +5396,7 @@ export const supplementaryCharacterCommonWords:Record<string,CharacterCommonWord
     {
       "text": "然後",
       "pinyin": "ránhòu",
-      "meaning": "then; afterwards"
+      "meaning": "afterwards; and then"
     },
     {
       "text": "雖然",
@@ -7794,6 +7794,40 @@ export const supplementaryCharacterCommonWords:Record<string,CharacterCommonWord
       "text": "單位",
       "pinyin": "dānwèi",
       "meaning": "unit (of measure or organization)"
+    }
+  ],
+  "歲": [
+    {
+      "text": "歲數",
+      "pinyin": "suìshu",
+      "meaning": "age (number of years)"
+    },
+    {
+      "text": "年歲",
+      "pinyin": "niánsuì",
+      "meaning": "years; age"
+    },
+    {
+      "text": "萬歲",
+      "pinyin": "wànsuì",
+      "meaning": "long live"
+    }
+  ],
+  "份": [
+    {
+      "text": "月份",
+      "pinyin": "yuèfèn",
+      "meaning": "month"
+    },
+    {
+      "text": "年份",
+      "pinyin": "niánfèn",
+      "meaning": "year (of a date)"
+    },
+    {
+      "text": "身份",
+      "pinyin": "shēnfèn",
+      "meaning": "identity; status"
     }
   ]
 };

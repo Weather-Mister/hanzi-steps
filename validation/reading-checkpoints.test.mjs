@@ -33,7 +33,8 @@ for(const r of readingCheckpoints){
     const clockOne=token.text==='一點'&&r.unitId==='unit-22';
     const meetShort=token.text==='見'&&r.unitId==='unit-22'&&order.indexOf(index.vocabulary['見面'][3])<=end;
     const rainVerb=token.text==='下'&&r.unitId==='unit-44'&&order.indexOf(index.vocabulary['下雨'][3])<=end;
-    assert.ok(clockOne||meetShort||rainVerb||r.glosses[token.text]?.unfamiliar,`Later word ${token.text} needs explicit support`);
+    const yellowRedup=token.text==='黃'&&r.unitId==='unit-30'&&order.indexOf(index.vocabulary['黃色'][3])<=end;
+    assert.ok(clockOne||meetShort||rainVerb||yellowRedup||r.glosses[token.text]?.unfamiliar,`Later word ${token.text} needs explicit support`);
    }
   }
   assert.ok(unknown.size<=3,`Too many unfamiliar characters: ${[...unknown]}`);

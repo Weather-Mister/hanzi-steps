@@ -61,4 +61,6 @@ export const grammarExampleLinks:{grammarId:string;example:number;tokens:string[
  {grammarId:'u48-a-little-degree',example:1,tokens:['好','一點']},
  {grammarId:'b2u7-l6-not-very',example:0,tokens:['機場','巴士','的','車票','不','太','貴']},
  {grammarId:'b2u12-l6-abab',example:0,tokens:['你','應該','練習','練習']},
+ {grammarId:'b2u16-l4-gei-for',example:0,tokens:['我','給','你','介紹','一份','打工','的','工作']},
+ {grammarId:'b2u16-l6-dui-toward',example:0,tokens:['主任','對','我','說','下','個','月','一','號','就','開始','上班']},
 ];
