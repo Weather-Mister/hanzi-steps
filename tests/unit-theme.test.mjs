@@ -18,7 +18,8 @@ test('Visual themes retain their existing identities and unit/book rotation',()=
  assert.deepEqual(new Set(palettes.keys()),new Set(historical));
  for(let number=1;number<=48;number++)assert.equal(visualUnitTheme({number},1),historical[(number-1)%16]);
  for(let number=1;number<=4;number++)assert.equal(visualUnitTheme({number},2),historical[(number-1+8)%16]);
- assert.equal(new Set([...palettes.values()].map(palette=>palette.accent)).size,16);
+ // Unit 13 (gold) deliberately reuses amber's burnt orange (commit e765446), so 15 distinct accents.
+ assert.equal(new Set([...palettes.values()].map(palette=>palette.accent)).size,15);
 });
 
 test('Every theme defines complete tokens and readable controls, text and focus',()=>{

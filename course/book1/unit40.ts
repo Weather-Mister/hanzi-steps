@@ -866,7 +866,7 @@ const unit:UnitData = {
     },
     {
       "text": "大部分",
-      "pinyin": "dàbùfēn",
+      "pinyin": "dàbùfèn",
       "meaning": "most; most of",
       "lessonId": "u40-most-young",
       "core": true
@@ -1043,7 +1043,7 @@ const unit:UnitData = {
       "zhuyin": "ㄅㄨˋ",
       "meaning": "part; section",
       "strokes": 10,
-      "note": "部 bù refers to a part or section. 大部分 dàbùfen means “most; the greater part.”",
+      "note": "部 bù refers to a part or section. 大部分 dàbùfèn means “most; the greater part.”",
       "memory": "立 over 口 forms the left block 咅; the narrow 阝 is on the right. Compare 陪, where 阝 is on the left.",
       "parts": [
         {
@@ -1076,7 +1076,7 @@ const unit:UnitData = {
       "layout": "side",
       "example": {
         "text": "大部分",
-        "pinyin": "dàbùfēn",
+        "pinyin": "dàbùfèn",
         "meaning": "most"
       },
       "practiceBuild": false
@@ -1275,7 +1275,7 @@ const unit:UnitData = {
     },
     "u40-young-source": {
       "text": "現在大部分年輕人過生日不吃這些東西了。",
-      "pinyin": "Xiànzài dàbùfēn niánqīng rén guò shēngrì bù chī zhèxiē dōngxi le.",
+      "pinyin": "Xiànzài dàbùfèn niánqīng rén guò shēngrì bù chī zhèxiē dōngxi le.",
       "meaning": "Nowadays, most young people don't eat these things for birthdays anymore.",
       "note": "大部分年輕人 means most young people. 現在 and final 了 frame a change from an earlier custom: they do not eat these things for birthdays anymore. 不吃 negates the present habit.",
       "tokens": [

@@ -444,7 +444,7 @@ html[data-feedback-motion=off] button:is(:active,:hover) { transform: none !impo
 }
 
 [data-unit-theme="cyan"] {
- --unit-accent:#477f8a; --unit-hover:#3f717a; --unit-depth:#365f68;
+ --unit-accent:#457c87; --unit-hover:#3f717a; --unit-depth:#365f68;
  --unit-edge:#6999a2; --unit-focus:#2a4b52; --unit-on-accent:#ffffff;
  --unit-tint:#e5eef0; --unit-tint-hover:#d3e2e5; --unit-surface:#f7fafb;
  --unit-border:#c7dce0; --unit-line:#89b4bb; --unit-text:#365f68;

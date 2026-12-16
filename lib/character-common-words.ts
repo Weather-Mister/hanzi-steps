@@ -1472,7 +1472,7 @@ export const supplementaryCharacterCommonWords:Record<string,CharacterCommonWord
     },
     {
       "text": "一樓",
-      "pinyin": "yì lóu",
+      "pinyin": "yī lóu",
       "meaning": "first floor"
     }
   ],
@@ -2808,7 +2808,7 @@ export const supplementaryCharacterCommonWords:Record<string,CharacterCommonWord
   "笑": [
     {
       "text": "微笑",
-      "pinyin": "wēixiào",
+      "pinyin": "wéixiào",
       "meaning": "smile"
     },
     {
@@ -5609,7 +5609,7 @@ export const supplementaryCharacterCommonWords:Record<string,CharacterCommonWord
   "部": [
     {
       "text": "大部分",
-      "pinyin": "dàbùfēn",
+      "pinyin": "dàbùfèn",
       "meaning": "most; most of"
     },
     {
@@ -5696,7 +5696,7 @@ export const supplementaryCharacterCommonWords:Record<string,CharacterCommonWord
   "秋": [
     {
       "text": "秋天",
-      "pinyin": "qiūntiān",
+      "pinyin": "qiūtiān",
       "meaning": "autumn"
     },
     {

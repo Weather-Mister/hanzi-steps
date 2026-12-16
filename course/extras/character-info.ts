@@ -55,7 +55,7 @@ export const extraCharacterInfo:Record<string,{pinyin:string;meaning:string;note
 '眼':{"pinyin":"yǎn","meaning":"eye","note":"眼鏡 means eyeglasses. 目 is on the left; 艮 on the right."},
 '鏡':{"pinyin":"jìng","meaning":"mirror; lens","note":"The second character in 眼鏡. 金 changes to 釒 on the left, beside 竟."},
 '副':{"pinyin":"fù","meaning":"measure word for a set","note":"一副眼鏡 is one set of eyeglasses. The right side is 刂."},
-'背':{"pinyin":"bèi / bēi","meaning":"back; carry on the back","note":"背包 is bèibāo, backpack. The verb 背 is bēi in 我背背包. Notice 北 above 月."},
+'背':{"pinyin":"bèi / bēi","meaning":"back; carry on the back","note":"背包 is bēibāo, backpack, and the verb 背 is also bēi, as in 我背背包. 背 is bèi when it means your back. Notice 北 above 月."},
 '包':{"pinyin":"bāo","meaning":"bag; wrap","note":"背包 means backpack. Notice the outer 勹 wrapping 巳."},
 '穿':{"pinyin":"chuān","meaning":"wear clothing or footwear","note":"Use 穿 for garments and shoes. 穴 sits above 牙."},
 '戴':{"pinyin":"dài","meaning":"wear an accessory","note":"Use 戴 for hats, scarves, gloves, and eyeglasses. Follow the stroke demonstration to distinguish its dense upper and lower parts."},

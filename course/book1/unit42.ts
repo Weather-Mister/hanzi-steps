@@ -1197,7 +1197,7 @@ const unit:UnitData = {
     },
     {
       "text": "秋天",
-      "pinyin": "qiūntiān",
+      "pinyin": "qiūtiān",
       "meaning": "autumn",
       "lessonId": "u42-summer-autumn",
       "core": true

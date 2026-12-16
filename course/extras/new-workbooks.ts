@@ -70,7 +70,7 @@ export function buildSupplementaryUnit(kind:Kind,words:ExtraWord[]):{unit:Unit;l
  }else if(kind==='countries'){
   add('destinations','Where you want to go',[
    ...s('japan',['我','想','去','日本'],'Wǒ xiǎng qù Rìběn.','I want to go to Japan.','想 + 去 + place describes where you want to go. Do not insert 個 before a specific place name.'),
-   ...s('turkey',['我','想','去','土耳其'],'Wǒ xiǎng qù Tǔěrqí.','I want to go to Türkiye.','Keep 土耳其 together as one place name.'),
+   ...s('turkey',['我','想','去','土耳其'],'Wǒ xiǎng qù Tǔ\'ěrqí.','I want to go to Türkiye.','Keep 土耳其 together as one place name.'),
    q('destination-listen',get('country-turkey'),'Where does the speaker want to go?',['Türkiye','Japan','Italy'],'Türkiye','The place name after 去 is 土耳其.','我想去土耳其。'),
    ...write(prefix+'-destination-write',get('country-turkey'),['去']),mixed(prefix+'-destination-mixed',[get('country-japan'),get('country-turkey'),get('country-canada'),get('country-italy')]),
   ],['去']);

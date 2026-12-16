@@ -2096,20 +2096,20 @@ export const supplementaryCharacterMeanings:Record<string,CharacterSense[]> = {
   "差": [
     {
       "pinyin": "chà",
-      "meaning": "poor; bad",
+      "meaning": "short of; nearly",
       "example": {
-        "text": "很差",
-        "pinyin": "hěn chà",
-        "meaning": "very poor; very bad"
+        "text": "差不多",
+        "pinyin": "chàbùduō",
+        "meaning": "about the same; almost"
       }
     },
     {
       "pinyin": "chā",
-      "meaning": "difference (different tone, in compounds)",
+      "meaning": "poor; bad; difference (Taiwan reading)",
       "example": {
-        "text": "差別",
-        "pinyin": "chābié",
-        "meaning": "difference"
+        "text": "很差",
+        "pinyin": "hěn chā",
+        "meaning": "very poor; very bad"
       }
     },
     {
