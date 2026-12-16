@@ -114,6 +114,7 @@ export const miniSpecs=[
 ];
 // Reviewed contextual forms: a known word's sense used in a form that is also a later canonical word.
 const contextualForms={
+ 24:{'又':{sourceWords:['又…又…'],note:'Part of 又…又… (both … and), taught in unit 24; the standalone adverb 又 (again) is a later word, taught in Book 2 unit 42.'}},
  30:{'黃':{sourceWords:['黃色'],note:'The color yellow from 黃色, reduplicated in 黃黃的; the surname 黃 (Huáng) is a later word, taught in Book 2 unit 16.'}},
 };
 for(const spec of miniSpecs)if(contextualForms[spec.unit])spec.contextualForms=contextualForms[spec.unit];

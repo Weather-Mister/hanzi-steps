@@ -66,4 +66,5 @@ export const grammarExampleLinks:{grammarId:string;example:number;tokens:string[
  {grammarId:'b2u18-l3-zhe-manner',example:0,tokens:['新郎','在','門口','站著','跟','客人','說話']},
  {grammarId:'b2u20-l3-zhezhe-jiu',example:0,tokens:['大家','吃著','吃著','新郎','新娘','就','來','敬酒了']},
  {grammarId:'b2u23-l1-v-zai',example:0,tokens:['你','的','東西','可以','放','在','我','這裡']},
+ {grammarId:'b2u43-l2-xian-cai',example:0,tokens:['先','訂','好','旅館','才','不','會','找','不','到','地方','住']},
 ];

@@ -58,6 +58,10 @@ test('Words are introduced before assessment across unit boundaries, including d
    if(p.text==='提款機'){
     assert.match(p.note,/提款 \(tíkuǎn\) means withdraw money/);
     assert.deepEqual(missingTeaching,['提']);
+   }else if(p.text==='師大路上'){
+    // The note glosses 上 as locating something along the road; 上 (on) gets its own card in unit 43.
+    assert.match(p.note,/上 locates something along it/);
+    assert.deepEqual(missingTeaching,['上']);
    }else if(p.text==='日用品'){
     // 日用 is glossed inside the note as everyday use; the standalone verb 用 (use) is a Book 2 Lesson 6 word (unit 24).
     assert.match(p.note,/日用 describes everyday use/);
@@ -98,6 +102,8 @@ test('Real grammar use has an earlier introduction and meaningful negative/quest
   if(g.id==='b2u27-l4-posture-exist'){assert.ok(!g.examples.some(e=>/[不沒]/u.test(e.text.replace('是不是',''))));assert.match(g.explanation,/no negative form/);assert.ok(g.examples.some(e=>e.text.endsWith('？')));continue;}
   // The book gives the degree forms 極了 / 得不得了 / 得很 (Lesson 9, Grammar V) questions but no negative form; 不得了 is part of the form.
   if(['b2u35-l1-jile','b2u35-l2-debuliao-dehen'].includes(g.id)){assert.ok(!g.examples.some(e=>/[不沒]/u.test(e.text.replaceAll('得不得了',''))));assert.match(g.explanation,/no negative form/);assert.ok(g.examples.some(e=>e.text.endsWith('？')));continue;}
+  // The book gives V了V (Lesson 11, Grammar VI) no negative form, and only a 是不是 question, which the plan leaves out.
+  if(g.id==='b2u44-l2-v-le-v'){assert.ok(!g.examples.some(e=>/[不沒]/u.test(e.text)||e.text.endsWith('？')));assert.match(g.explanation,/no negative form/);continue;}
   assert.ok(g.examples.some(e=>/[不沒]/u.test(e.text)),`${g.id}: no negative model`);
   assert.ok(g.examples.some(e=>e.text.endsWith('？')),`${g.id}: no question model`);
  }

@@ -215,6 +215,7 @@ export const denseSpecs=[
 ];
 // Reviewed contextual forms: a known word's sense used in a form that is also a later canonical word.
 const contextualForms={
+ 29:{'又':{sourceWords:['又…又…'],note:'Part of 又…又… (both … and), taught in unit 24; the standalone adverb 又 (again) is a later word, taught in Book 2 unit 42.'}},
  47:{'用':{sourceWords:['不用了'],note:'Part of 不用 (no need), as in 不用了 from this unit; the standalone verb 用 (use) is a later word, taught in Book 2 unit 24.'}},
 };
 for(const spec of denseSpecs)if(contextualForms[spec.unit])spec.contextualForms=contextualForms[spec.unit];

@@ -542,6 +542,30 @@
           "order": 40,
           "title": "Easy to Make",
           "path": "course/book2/unit40.ts"
+        },
+        {
+          "id": "book-2-unit-41",
+          "order": 41,
+          "title": "Where to Go on Holiday",
+          "path": "course/book2/unit41.ts"
+        },
+        {
+          "id": "book-2-unit-42",
+          "order": 42,
+          "title": "Taichung on the Way",
+          "path": "course/book2/unit42.ts"
+        },
+        {
+          "id": "book-2-unit-43",
+          "order": 43,
+          "title": "Watch Your Wallet",
+          "path": "course/book2/unit43.ts"
+        },
+        {
+          "id": "book-2-unit-44",
+          "order": 44,
+          "title": "A Trip Worth Taking",
+          "path": "course/book2/unit44.ts"
         }
       ]
     },

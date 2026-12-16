@@ -610,7 +610,7 @@ export const supplementaryCharacterCommonWords:Record<string,CharacterCommonWord
     {
       "text": "白天",
       "pinyin": "báitiān",
-      "meaning": "daytime"
+      "meaning": "daytime, in the daytime"
     }
   ],
   "明": [
@@ -1554,7 +1554,7 @@ export const supplementaryCharacterCommonWords:Record<string,CharacterCommonWord
     {
       "text": "後來",
       "pinyin": "hòulái",
-      "meaning": "later; afterwards"
+      "meaning": "later, afterwards (in the past)"
     },
     {
       "text": "前後",
@@ -1750,7 +1750,7 @@ export const supplementaryCharacterCommonWords:Record<string,CharacterCommonWord
     {
       "text": "注意",
       "pinyin": "zhùyì",
-      "meaning": "pay attention"
+      "meaning": "to pay attention to, watch out for"
     },
     {
       "text": "意見",
@@ -3730,7 +3730,7 @@ export const supplementaryCharacterCommonWords:Record<string,CharacterCommonWord
     {
       "text": "後來",
       "pinyin": "hòulái",
-      "meaning": "later; afterwards"
+      "meaning": "later, afterwards (in the past)"
     },
     {
       "text": "原來",
@@ -7834,7 +7834,7 @@ export const supplementaryCharacterCommonWords:Record<string,CharacterCommonWord
     {
       "text": "白天",
       "pinyin": "báitiān",
-      "meaning": "daytime"
+      "meaning": "daytime, in the daytime"
     },
     {
       "text": "白色",
@@ -8778,7 +8778,7 @@ export const supplementaryCharacterCommonWords:Record<string,CharacterCommonWord
     {
       "text": "吃飽",
       "pinyin": "chībǎo",
-      "meaning": "eat one’s fill"
+      "meaning": "eat until full"
     },
     {
       "text": "飽滿",
@@ -8993,6 +8993,504 @@ export const supplementaryCharacterCommonWords:Record<string,CharacterCommonWord
       "text": "食譜",
       "pinyin": "shípǔ",
       "meaning": "recipe"
+    }
+  ],
+  "其": [
+    {
+      "text": "其實",
+      "pinyin": "qíshí",
+      "meaning": "actually; in fact"
+    },
+    {
+      "text": "其中",
+      "pinyin": "qízhōng",
+      "meaning": "among them"
+    },
+    {
+      "text": "尤其",
+      "pinyin": "yóuqí",
+      "meaning": "especially"
+    }
+  ],
+  "沙": [
+    {
+      "text": "沙發",
+      "pinyin": "shāfā",
+      "meaning": "sofa"
+    },
+    {
+      "text": "沙漠",
+      "pinyin": "shāmò",
+      "meaning": "desert"
+    },
+    {
+      "text": "沙子",
+      "pinyin": "shāzi",
+      "meaning": "sand"
+    }
+  ],
+  "灘": [
+    {
+      "text": "海灘",
+      "pinyin": "hǎitān",
+      "meaning": "beach"
+    },
+    {
+      "text": "河灘",
+      "pinyin": "hétān",
+      "meaning": "river beach; riverbank"
+    },
+    {
+      "text": "沙灘排球",
+      "pinyin": "shātān páiqiú",
+      "meaning": "beach volleyball"
+    }
+  ],
+  "溫": [
+    {
+      "text": "溫度",
+      "pinyin": "wēndù",
+      "meaning": "temperature"
+    },
+    {
+      "text": "溫暖",
+      "pinyin": "wēnnuǎn",
+      "meaning": "warm"
+    },
+    {
+      "text": "體溫",
+      "pinyin": "tǐwēn",
+      "meaning": "body temperature"
+    }
+  ],
+  "泉": [
+    {
+      "text": "泉水",
+      "pinyin": "quánshuǐ",
+      "meaning": "spring water"
+    },
+    {
+      "text": "礦泉水",
+      "pinyin": "kuàngquánshuǐ",
+      "meaning": "mineral water"
+    },
+    {
+      "text": "噴泉",
+      "pinyin": "pēnquán",
+      "meaning": "fountain"
+    }
+  ],
+  "慮": [
+    {
+      "text": "顧慮",
+      "pinyin": "gùlǜ",
+      "meaning": "misgivings"
+    },
+    {
+      "text": "憂慮",
+      "pinyin": "yōulǜ",
+      "meaning": "worry; anxiety"
+    },
+    {
+      "text": "焦慮",
+      "pinyin": "jiāolǜ",
+      "meaning": "anxious"
+    }
+  ],
+  "趟": [
+    {
+      "text": "跑一趟",
+      "pinyin": "pǎo yí tàng",
+      "meaning": "make a trip"
+    },
+    {
+      "text": "走一趟",
+      "pinyin": "zǒu yí tàng",
+      "meaning": "go over once"
+    },
+    {
+      "text": "白跑一趟",
+      "pinyin": "bái pǎo yí tàng",
+      "meaning": "make a wasted trip"
+    }
+  ],
+  "遍": [
+    {
+      "text": "普遍",
+      "pinyin": "pǔbiàn",
+      "meaning": "common; widespread"
+    },
+    {
+      "text": "遍地",
+      "pinyin": "biàndì",
+      "meaning": "everywhere"
+    },
+    {
+      "text": "一遍又一遍",
+      "pinyin": "yí biàn yòu yí biàn",
+      "meaning": "again and again"
+    }
+  ],
+  "湖": [
+    {
+      "text": "湖邊",
+      "pinyin": "húbiān",
+      "meaning": "lakeside"
+    },
+    {
+      "text": "湖水",
+      "pinyin": "húshuǐ",
+      "meaning": "lake water"
+    },
+    {
+      "text": "西湖",
+      "pinyin": "Xīhú",
+      "meaning": "West Lake"
+    }
+  ],
+  "原": [
+    {
+      "text": "原因",
+      "pinyin": "yuányīn",
+      "meaning": "reason; cause"
+    },
+    {
+      "text": "原諒",
+      "pinyin": "yuánliàng",
+      "meaning": "forgive"
+    },
+    {
+      "text": "草原",
+      "pinyin": "cǎoyuán",
+      "meaning": "grassland"
+    }
+  ],
+  "民": [
+    {
+      "text": "人民",
+      "pinyin": "rénmín",
+      "meaning": "the people"
+    },
+    {
+      "text": "國民",
+      "pinyin": "guómín",
+      "meaning": "citizen"
+    },
+    {
+      "text": "市民",
+      "pinyin": "shìmín",
+      "meaning": "city resident"
+    }
+  ],
+  "條": [
+    {
+      "text": "麵條",
+      "pinyin": "miàntiáo",
+      "meaning": "noodles"
+    },
+    {
+      "text": "條件",
+      "pinyin": "tiáojiàn",
+      "meaning": "condition; terms"
+    },
+    {
+      "text": "紙條",
+      "pinyin": "zhǐtiáo",
+      "meaning": "slip of paper"
+    }
+  ],
+  "街": [
+    {
+      "text": "街道",
+      "pinyin": "jiēdào",
+      "meaning": "street"
+    },
+    {
+      "text": "逛街",
+      "pinyin": "guàngjiē",
+      "meaning": "go shopping; stroll around shops"
+    },
+    {
+      "text": "老街",
+      "pinyin": "lǎojiē",
+      "meaning": "old street"
+    }
+  ],
+  "注": [
+    {
+      "text": "專注",
+      "pinyin": "zhuānzhù",
+      "meaning": "focused"
+    },
+    {
+      "text": "關注",
+      "pinyin": "guānzhù",
+      "meaning": "pay close attention to"
+    },
+    {
+      "text": "注音",
+      "pinyin": "zhùyīn",
+      "meaning": "Zhuyin phonetic symbols"
+    }
+  ],
+  "被": [
+    {
+      "text": "被子",
+      "pinyin": "bèizi",
+      "meaning": "quilt"
+    },
+    {
+      "text": "棉被",
+      "pinyin": "miánbèi",
+      "meaning": "cotton quilt"
+    },
+    {
+      "text": "被動",
+      "pinyin": "bèidòng",
+      "meaning": "passive"
+    }
+  ],
+  "偷": [
+    {
+      "text": "偷看",
+      "pinyin": "tōukàn",
+      "meaning": "peek"
+    },
+    {
+      "text": "偷偷",
+      "pinyin": "tōutōu",
+      "meaning": "secretly"
+    },
+    {
+      "text": "小偷",
+      "pinyin": "xiǎotōu",
+      "meaning": "thief"
+    }
+  ],
+  "躺": [
+    {
+      "text": "躺下",
+      "pinyin": "tǎngxià",
+      "meaning": "lie down"
+    },
+    {
+      "text": "躺椅",
+      "pinyin": "tǎngyǐ",
+      "meaning": "deck chair"
+    },
+    {
+      "text": "平躺",
+      "pinyin": "píngtǎng",
+      "meaning": "lie flat"
+    }
+  ],
+  "曬": [
+    {
+      "text": "曬衣服",
+      "pinyin": "shài yīfu",
+      "meaning": "hang clothes out to dry"
+    },
+    {
+      "text": "曬乾",
+      "pinyin": "shàigān",
+      "meaning": "dry in the sun"
+    },
+    {
+      "text": "曬黑",
+      "pinyin": "shàihēi",
+      "meaning": "get a tan"
+    }
+  ],
+  "安": [
+    {
+      "text": "安心",
+      "pinyin": "ānxīn",
+      "meaning": "feel at ease"
+    },
+    {
+      "text": "不安",
+      "pinyin": "bù'ān",
+      "meaning": "uneasy"
+    },
+    {
+      "text": "早安",
+      "pinyin": "zǎo'ān",
+      "meaning": "good morning"
+    }
+  ],
+  "全": [
+    {
+      "text": "全部",
+      "pinyin": "quánbù",
+      "meaning": "all; whole"
+    },
+    {
+      "text": "全世界",
+      "pinyin": "quán shìjiè",
+      "meaning": "the whole world"
+    },
+    {
+      "text": "安全帶",
+      "pinyin": "ānquándài",
+      "meaning": "seat belt"
+    }
+  ],
+  "值": [
+    {
+      "text": "價值",
+      "pinyin": "jiàzhí",
+      "meaning": "value"
+    },
+    {
+      "text": "值錢",
+      "pinyin": "zhíqián",
+      "meaning": "valuable"
+    },
+    {
+      "text": "值班",
+      "pinyin": "zhíbān",
+      "meaning": "be on duty"
+    }
+  ],
+  "摩": [
+    {
+      "text": "按摩",
+      "pinyin": "ànmó",
+      "meaning": "massage"
+    },
+    {
+      "text": "摩擦",
+      "pinyin": "mócā",
+      "meaning": "friction; rub"
+    },
+    {
+      "text": "觀摩",
+      "pinyin": "guānmó",
+      "meaning": "observe and learn"
+    }
+  ],
+  "托": [
+    {
+      "text": "托盤",
+      "pinyin": "tuōpán",
+      "meaning": "tray"
+    },
+    {
+      "text": "托兒所",
+      "pinyin": "tuō'érsuǒ",
+      "meaning": "daycare"
+    },
+    {
+      "text": "委托",
+      "pinyin": "wěituō",
+      "meaning": "entrust"
+    },
+    {
+      "text": "托住",
+      "pinyin": "tuōzhù",
+      "meaning": "hold up from below"
+    }
+  ],
+  "植": [
+    {
+      "text": "種植",
+      "pinyin": "zhòngzhí",
+      "meaning": "grow; plant"
+    },
+    {
+      "text": "植樹",
+      "pinyin": "zhíshù",
+      "meaning": "plant trees"
+    },
+    {
+      "text": "移植",
+      "pinyin": "yízhí",
+      "meaning": "transplant"
+    }
+  ],
+  "昏": [
+    {
+      "text": "昏倒",
+      "pinyin": "hūndǎo",
+      "meaning": "faint"
+    },
+    {
+      "text": "頭昏",
+      "pinyin": "tóuhūn",
+      "meaning": "dizzy"
+    },
+    {
+      "text": "昏暗",
+      "pinyin": "hūn'àn",
+      "meaning": "dim"
+    }
+  ],
+  "啤": [
+    {
+      "text": "冰啤酒",
+      "pinyin": "bīng píjiǔ",
+      "meaning": "cold beer"
+    },
+    {
+      "text": "生啤酒",
+      "pinyin": "shēng píjiǔ",
+      "meaning": "draft beer"
+    },
+    {
+      "text": "啤酒屋",
+      "pinyin": "píjiǔwū",
+      "meaning": "beer hall"
+    }
+  ],
+  "愛": [
+    {
+      "text": "可愛",
+      "pinyin": "kě'ài",
+      "meaning": "cute; lovable"
+    },
+    {
+      "text": "愛心",
+      "pinyin": "àixīn",
+      "meaning": "kindness"
+    },
+    {
+      "text": "親愛",
+      "pinyin": "qīn'ài",
+      "meaning": "dear"
+    }
+  ],
+  "浪": [
+    {
+      "text": "海浪",
+      "pinyin": "hǎilàng",
+      "meaning": "ocean waves"
+    },
+    {
+      "text": "流浪",
+      "pinyin": "liúlàng",
+      "meaning": "wander"
+    },
+    {
+      "text": "浪花",
+      "pinyin": "lànghuā",
+      "meaning": "spray of a wave"
+    }
+  ],
+  "漫": [
+    {
+      "text": "漫畫",
+      "pinyin": "mànhuà",
+      "meaning": "comic; manga"
+    },
+    {
+      "text": "漫長",
+      "pinyin": "màncháng",
+      "meaning": "very long"
+    },
+    {
+      "text": "散漫",
+      "pinyin": "sǎnmàn",
+      "meaning": "careless; undisciplined"
     }
   ]
 };
