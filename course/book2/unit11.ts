@@ -1526,9 +1526,9 @@ const unit:UnitData = {
       "parts": [
         {
           "label": "巽",
-          "name": "outer component",
+          "name": "inner component",
           "role": "Character component",
-          "description": "In 選, write 巽 (outer component) as the first 12 strokes; 巽 (12) first, then ⻎ (4): walking (辶) past things laid out on a table (巽) to choose one",
+          "description": "In 選, write 巽 (inner component) as the first 12 strokes; 巽 (12) first, then ⻎ (4): walking (辶) past things laid out on a table (巽) to choose one",
           "strokes": [
             0,
             1,

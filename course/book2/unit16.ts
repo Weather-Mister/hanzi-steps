@@ -1814,9 +1814,9 @@ const unit:UnitData = {
       "parts": [
         {
           "label": "啇",
-          "name": "outer component",
+          "name": "inner component",
           "role": "Character component",
-          "description": "In 適, write 啇 (outer component) as the first 11 strokes; 啇 (11) first, then ⻎ (4): walking (辶) to just the right place (啇): suitable",
+          "description": "In 適, write 啇 (inner component) as the first 11 strokes; 啇 (11) first, then ⻎ (4): walking (辶) to just the right place (啇): suitable",
           "strokes": [
             0,
             1,

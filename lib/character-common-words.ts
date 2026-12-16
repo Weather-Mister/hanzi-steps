@@ -197,7 +197,7 @@ export const supplementaryCharacterCommonWords:Record<string,CharacterCommonWord
     },
     {
       "text": "看起來",
-      "pinyin": "kànqǐlái",
+      "pinyin": "kàn qǐlái",
       "meaning": "look; seem"
     },
     {
@@ -421,7 +421,7 @@ export const supplementaryCharacterCommonWords:Record<string,CharacterCommonWord
     {
       "text": "請客",
       "pinyin": "qǐngkè",
-      "meaning": "treat someone; pay for a meal"
+      "meaning": "treat (someone to a meal); host a banquet"
     },
     {
       "text": "邀請",
@@ -1963,7 +1963,7 @@ export const supplementaryCharacterCommonWords:Record<string,CharacterCommonWord
     {
       "text": "日子",
       "pinyin": "rìzi",
-      "meaning": "day; days; life"
+      "meaning": "day; date"
     },
     {
       "text": "平日",
@@ -2105,7 +2105,7 @@ export const supplementaryCharacterCommonWords:Record<string,CharacterCommonWord
     {
       "text": "客人",
       "pinyin": "kèrén",
-      "meaning": "guest; customer"
+      "meaning": "guest"
     },
     {
       "text": "客氣",
@@ -2981,7 +2981,7 @@ export const supplementaryCharacterCommonWords:Record<string,CharacterCommonWord
     {
       "text": "祝福",
       "pinyin": "zhùfú",
-      "meaning": "wish well; blessing"
+      "meaning": "bless; give good wishes"
     },
     {
       "text": "祝你生日快樂",
@@ -3439,7 +3439,7 @@ export const supplementaryCharacterCommonWords:Record<string,CharacterCommonWord
     {
       "text": "小孩",
       "pinyin": "xiǎohái",
-      "meaning": "child; kid"
+      "meaning": "child"
     }
   ],
   "多": [
@@ -3744,7 +3744,7 @@ export const supplementaryCharacterCommonWords:Record<string,CharacterCommonWord
     },
     {
       "text": "看起來",
-      "pinyin": "kànqǐlái",
+      "pinyin": "kàn qǐlái",
       "meaning": "look; seem"
     }
   ],
@@ -3894,7 +3894,7 @@ export const supplementaryCharacterCommonWords:Record<string,CharacterCommonWord
     {
       "text": "喜事",
       "pinyin": "xǐshì",
-      "meaning": "happy occasion"
+      "meaning": "happy occasion (such as a wedding)"
     }
   ],
   "老": [
@@ -3971,7 +3971,7 @@ export const supplementaryCharacterCommonWords:Record<string,CharacterCommonWord
     },
     {
       "text": "看起來",
-      "pinyin": "kànqǐlái",
+      "pinyin": "kàn qǐlái",
       "meaning": "look; seem"
     }
   ],
@@ -5286,7 +5286,7 @@ export const supplementaryCharacterCommonWords:Record<string,CharacterCommonWord
     {
       "text": "參加",
       "pinyin": "cānjiā",
-      "meaning": "participate; join"
+      "meaning": "attend; take part in"
     },
     {
       "text": "加入",
@@ -7571,7 +7571,7 @@ export const supplementaryCharacterCommonWords:Record<string,CharacterCommonWord
     {
       "text": "離開",
       "pinyin": "líkāi",
-      "meaning": "leave; depart"
+      "meaning": "leave"
     },
     {
       "text": "遠離",
@@ -7630,7 +7630,7 @@ export const supplementaryCharacterCommonWords:Record<string,CharacterCommonWord
     {
       "text": "正式",
       "pinyin": "zhèngshì",
-      "meaning": "formal; official"
+      "meaning": "formal"
     }
   ],
   "筆": [
@@ -7828,6 +7828,108 @@ export const supplementaryCharacterCommonWords:Record<string,CharacterCommonWord
       "text": "身份",
       "pinyin": "shēnfèn",
       "meaning": "identity; status"
+    }
+  ],
+  "白": [
+    {
+      "text": "白天",
+      "pinyin": "báitiān",
+      "meaning": "daytime"
+    },
+    {
+      "text": "白色",
+      "pinyin": "báisè",
+      "meaning": "white"
+    },
+    {
+      "text": "白菜",
+      "pinyin": "báicài",
+      "meaning": "Chinese cabbage"
+    }
+  ],
+  "帥": [
+    {
+      "text": "帥哥",
+      "pinyin": "shuàigē",
+      "meaning": "handsome guy"
+    },
+    {
+      "text": "元帥",
+      "pinyin": "yuánshuài",
+      "meaning": "marshal; commander in chief"
+    },
+    {
+      "text": "統帥",
+      "pinyin": "tǒngshuài",
+      "meaning": "commander"
+    }
+  ],
+  "件": [
+    {
+      "text": "文件",
+      "pinyin": "wénjiàn",
+      "meaning": "document; file"
+    },
+    {
+      "text": "郵件",
+      "pinyin": "yóujiàn",
+      "meaning": "mail; email"
+    },
+    {
+      "text": "條件",
+      "pinyin": "tiáojiàn",
+      "meaning": "condition; terms"
+    }
+  ],
+  "送": [
+    {
+      "text": "送禮",
+      "pinyin": "sònglǐ",
+      "meaning": "give a gift"
+    },
+    {
+      "text": "外送",
+      "pinyin": "wàisòng",
+      "meaning": "delivery (of food)"
+    },
+    {
+      "text": "送行",
+      "pinyin": "sòngxíng",
+      "meaning": "see someone off"
+    }
+  ],
+  "糖": [
+    {
+      "text": "糖果",
+      "pinyin": "tángguǒ",
+      "meaning": "candy; sweets"
+    },
+    {
+      "text": "白糖",
+      "pinyin": "báitáng",
+      "meaning": "white sugar"
+    },
+    {
+      "text": "喜糖",
+      "pinyin": "xǐtáng",
+      "meaning": "wedding candy"
+    }
+  ],
+  "句": [
+    {
+      "text": "句子",
+      "pinyin": "jùzi",
+      "meaning": "sentence"
+    },
+    {
+      "text": "造句",
+      "pinyin": "zàojù",
+      "meaning": "make a sentence"
+    },
+    {
+      "text": "句號",
+      "pinyin": "jùhào",
+      "meaning": "period; full stop"
     }
   ]
 };

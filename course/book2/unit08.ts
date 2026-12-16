@@ -1673,9 +1673,9 @@ const unit:UnitData = {
       "parts": [
         {
           "label": "斿",
-          "name": "outer component",
+          "name": "inner component",
           "role": "Character component",
-          "description": "In 遊, write 斿 (outer component) as the first 9 strokes; 斿 (9) first, then ⻎ (4): a flag (斿) leading the walk (⻎), like a tour group: travel around",
+          "description": "In 遊, write 斿 (inner component) as the first 9 strokes; 斿 (9) first, then ⻎ (4): a flag (斿) leading the walk (⻎), like a tour group: travel around",
           "strokes": [
             0,
             1,

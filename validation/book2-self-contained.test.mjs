@@ -60,7 +60,8 @@ test('Words are introduced before assessment across unit boundaries, including d
     assert.deepEqual(missingTeaching,['提']);
    }else assert.deepEqual(missingTeaching,[],`${s.id}: unglossed future vocabulary in teaching`);
   }
-  if(s.type==='grammar')assert.deepEqual(missing(strings(u.grammarRules[s.grammar]).join(' ')),[],`${s.id}: future vocabulary in grammar examples`);
+  // Unit 2's V起來 rule glosses 看起來 (kàn qǐlái) as one of its own examples; the book lists 看起來 as a word in Lesson 5 (unit 18).
+  if(s.type==='grammar')assert.deepEqual(missing(strings(u.grammarRules[s.grammar]).join(' ')),s.id==='b2u2-l4-g-evaluative-explain'?['看起來']:[],`${s.id}: future vocabulary in grammar examples`);
   if(['select','listen','order'].includes(s.type)){
    const payload=[s.prompt,...(s.options||[]),s.audioText,...(s.tokens||[]),s.type==='order'?u.phrases[s.phrase].text:''].filter(Boolean).join(' ');
    assert.deepEqual(missing(payload),[],`${s.id}: word assessed before introduction`);
@@ -80,6 +81,8 @@ test('Real grammar use has an earlier introduction and meaningful negative/quest
  }
  for(const prefix of ['b2u1-route','b2u2-evaluation','b2u3-ongoing','b2u4-simultaneous','b2u4-distance'])for(const suffix of ['negative','question'])assert.ok(find(`${prefix}-${suffix}`));
  for(const u of book2)for(const g of Object.values(u.grammarRules)){
+  // The book gives V著V著，就…了 (Lesson 5, Grammar V) no negative or question form.
+  if(g.id==='b2u20-l3-zhezhe-jiu'){assert.ok(!g.examples.some(e=>/[不沒]/u.test(e.text)||e.text.endsWith('？')));assert.match(g.explanation,/no negative or question form/);continue;}
   assert.ok(g.examples.some(e=>/[不沒]/u.test(e.text)),`${g.id}: no negative model`);
   assert.ok(g.examples.some(e=>e.text.endsWith('？')),`${g.id}: no question model`);
  }

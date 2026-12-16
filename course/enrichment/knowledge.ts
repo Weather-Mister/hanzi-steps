@@ -63,4 +63,6 @@ export const grammarExampleLinks:{grammarId:string;example:number;tokens:string[
  {grammarId:'b2u12-l6-abab',example:0,tokens:['你','應該','練習','練習']},
  {grammarId:'b2u16-l4-gei-for',example:0,tokens:['我','給','你','介紹','一份','打工','的','工作']},
  {grammarId:'b2u16-l6-dui-toward',example:0,tokens:['主任','對','我','說','下','個','月','一','號','就','開始','上班']},
+ {grammarId:'b2u18-l3-zhe-manner',example:0,tokens:['新郎','在','門口','站著','跟','客人','說話']},
+ {grammarId:'b2u20-l3-zhezhe-jiu',example:0,tokens:['大家','吃著','吃著','新郎','新娘','就','來','敬酒了']},
 ];

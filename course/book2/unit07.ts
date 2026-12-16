@@ -1822,9 +1822,9 @@ const unit:UnitData = {
       "parts": [
         {
           "label": "甬",
-          "name": "outer component",
+          "name": "inner component",
           "role": "Character component",
-          "description": "In 通, write 甬 (outer component) as the first 7 strokes; 甬 (7) first, then ⻎ (4): a road (辶) runs through a passage: go through",
+          "description": "In 通, write 甬 (inner component) as the first 7 strokes; 甬 (7) first, then ⻎ (4): a road (辶) runs through a passage: go through",
           "strokes": [
             0,
             1,
