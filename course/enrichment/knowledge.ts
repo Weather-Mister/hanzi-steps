@@ -65,4 +65,5 @@ export const grammarExampleLinks:{grammarId:string;example:number;tokens:string[
  {grammarId:'b2u16-l6-dui-toward',example:0,tokens:['主任','對','我','說','下','個','月','一','號','就','開始','上班']},
  {grammarId:'b2u18-l3-zhe-manner',example:0,tokens:['新郎','在','門口','站著','跟','客人','說話']},
  {grammarId:'b2u20-l3-zhezhe-jiu',example:0,tokens:['大家','吃著','吃著','新郎','新娘','就','來','敬酒了']},
+ {grammarId:'b2u23-l1-v-zai',example:0,tokens:['你','的','東西','可以','放','在','我','這裡']},
 ];

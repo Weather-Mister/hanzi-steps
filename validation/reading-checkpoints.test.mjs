@@ -34,7 +34,11 @@ for(const r of readingCheckpoints){
     const meetShort=token.text==='見'&&r.unitId==='unit-22'&&order.indexOf(index.vocabulary['見面'][3])<=end;
     const rainVerb=token.text==='下'&&r.unitId==='unit-44'&&order.indexOf(index.vocabulary['下雨'][3])<=end;
     const yellowRedup=token.text==='黃'&&r.unitId==='unit-30'&&order.indexOf(index.vocabulary['黃色'][3])<=end;
-    assert.ok(clockOne||meetShort||rainVerb||yellowRedup||r.glosses[token.text]?.unfamiliar,`Later word ${token.text} needs explicit support`);
+    // 放…假 splits the known separable verb 放假; the standalone verb 放 (put) is taught in Book 2 unit 23.
+    const holidaySplit=token.text==='放'&&['unit-28','unit-43'].includes(r.unitId)&&order.indexOf(index.vocabulary['放假'][3])<=end;
+    // 不用 (no need) comes from 不用了; the standalone verb 用 (use) is taught in Book 2 unit 24.
+    const noNeed=token.text==='用'&&r.unitId==='unit-47'&&order.indexOf(index.vocabulary['不用了'][3])<=end;
+    assert.ok(clockOne||meetShort||rainVerb||yellowRedup||holidaySplit||noNeed||r.glosses[token.text]?.unfamiliar,`Later word ${token.text} needs explicit support`);
    }
   }
   assert.ok(unknown.size<=3,`Too many unfamiliar characters: ${[...unknown]}`);

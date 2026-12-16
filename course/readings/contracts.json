@@ -3668,6 +3668,14 @@
         "。"
       ]
     ],
+    "contextualForms": {
+      "用": {
+        "sourceWords": [
+          "不用了"
+        ],
+        "note": "Part of 不用 (no need), as in 不用了 from this unit; the standalone verb 用 (use) is a later word, taught in Book 2 unit 24."
+      }
+    },
     "grammarIds": [
       "u47-vle-jiu",
       "u46-noncommittal-question-words",

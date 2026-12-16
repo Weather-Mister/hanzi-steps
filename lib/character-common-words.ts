@@ -453,7 +453,7 @@ export const supplementaryCharacterCommonWords:Record<string,CharacterCommonWord
     {
       "text": "搬家",
       "pinyin": "bānjiā",
-      "meaning": "move house"
+      "meaning": "move home"
     },
     {
       "text": "回家",
@@ -1071,7 +1071,7 @@ export const supplementaryCharacterCommonWords:Record<string,CharacterCommonWord
     {
       "text": "桌子",
       "pinyin": "zhuōzi",
-      "meaning": "table"
+      "meaning": "table; desk"
     },
     {
       "text": "椅子",
@@ -1250,7 +1250,7 @@ export const supplementaryCharacterCommonWords:Record<string,CharacterCommonWord
     {
       "text": "地點",
       "pinyin": "dìdiǎn",
-      "meaning": "location; place"
+      "meaning": "location"
     },
     {
       "text": "點心",
@@ -1314,7 +1314,7 @@ export const supplementaryCharacterCommonWords:Record<string,CharacterCommonWord
     {
       "text": "地點",
       "pinyin": "dìdiǎn",
-      "meaning": "location; place"
+      "meaning": "location"
     }
   ],
   "方": [
@@ -2122,7 +2122,7 @@ export const supplementaryCharacterCommonWords:Record<string,CharacterCommonWord
     {
       "text": "路上",
       "pinyin": "lùshàng",
-      "meaning": "on the way; on the road"
+      "meaning": "on the street"
     },
     {
       "text": "馬路",
@@ -2621,7 +2621,7 @@ export const supplementaryCharacterCommonWords:Record<string,CharacterCommonWord
     {
       "text": "兩邊",
       "pinyin": "liǎngbiān",
-      "meaning": "both sides"
+      "meaning": "both places; both sides"
     },
     {
       "text": "兩次",
@@ -3984,7 +3984,7 @@ export const supplementaryCharacterCommonWords:Record<string,CharacterCommonWord
     {
       "text": "聲音",
       "pinyin": "shēngyīn",
-      "meaning": "sound; voice"
+      "meaning": "sound"
     },
     {
       "text": "發音",
@@ -4336,12 +4336,12 @@ export const supplementaryCharacterCommonWords:Record<string,CharacterCommonWord
     {
       "text": "放心",
       "pinyin": "fàngxīn",
-      "meaning": "feel relieved; rest assured"
+      "meaning": "not worry; be at ease"
     },
     {
       "text": "放下",
       "pinyin": "fàngxià",
-      "meaning": "put down; let go"
+      "meaning": "put down"
     },
     {
       "text": "放學",
@@ -4623,7 +4623,7 @@ export const supplementaryCharacterCommonWords:Record<string,CharacterCommonWord
     {
       "text": "利用",
       "pinyin": "lìyòng",
-      "meaning": "use; make use of"
+      "meaning": "make use of"
     },
     {
       "text": "有利",
@@ -4725,7 +4725,7 @@ export const supplementaryCharacterCommonWords:Record<string,CharacterCommonWord
     {
       "text": "正在",
       "pinyin": "zhèngzài",
-      "meaning": "in the process of; currently"
+      "meaning": "in the middle of (doing)"
     }
   ],
   "瓜": [
@@ -5247,7 +5247,7 @@ export const supplementaryCharacterCommonWords:Record<string,CharacterCommonWord
     {
       "text": "失望",
       "pinyin": "shīwàng",
-      "meaning": "disappointed; disappointment"
+      "meaning": "disappointed"
     },
     {
       "text": "願望",
@@ -6022,7 +6022,7 @@ export const supplementaryCharacterCommonWords:Record<string,CharacterCommonWord
     {
       "text": "以為",
       "pinyin": "yǐwéi",
-      "meaning": "think; mistakenly assume"
+      "meaning": "think (wrongly), assume"
     }
   ],
   "沒": [
@@ -6982,7 +6982,7 @@ export const supplementaryCharacterCommonWords:Record<string,CharacterCommonWord
     {
       "text": "怎麼辦",
       "pinyin": "zěnmebàn",
-      "meaning": "what to do; what should I do"
+      "meaning": "what now? what should I do?"
     },
     {
       "text": "怎麼說",
@@ -7615,7 +7615,7 @@ export const supplementaryCharacterCommonWords:Record<string,CharacterCommonWord
     {
       "text": "正在",
       "pinyin": "zhèngzài",
-      "meaning": "in the process of; currently"
+      "meaning": "in the middle of (doing)"
     },
     {
       "text": "正常",
@@ -7930,6 +7930,166 @@ export const supplementaryCharacterCommonWords:Record<string,CharacterCommonWord
       "text": "句號",
       "pinyin": "jùhào",
       "meaning": "period; full stop"
+    }
+  ],
+  "存": [
+    {
+      "text": "存款",
+      "pinyin": "cúnkuǎn",
+      "meaning": "deposit; savings"
+    },
+    {
+      "text": "保存",
+      "pinyin": "bǎocún",
+      "meaning": "preserve; keep"
+    },
+    {
+      "text": "生存",
+      "pinyin": "shēngcún",
+      "meaning": "survive"
+    }
+  ],
+  "床": [
+    {
+      "text": "床單",
+      "pinyin": "chuángdān",
+      "meaning": "bed sheet"
+    },
+    {
+      "text": "床位",
+      "pinyin": "chuángwèi",
+      "meaning": "bed (in a dorm or ward)"
+    },
+    {
+      "text": "病床",
+      "pinyin": "bìngchuáng",
+      "meaning": "hospital bed"
+    }
+  ],
+  "吵": [
+    {
+      "text": "吵架",
+      "pinyin": "chǎojià",
+      "meaning": "quarrel"
+    },
+    {
+      "text": "吵鬧",
+      "pinyin": "chǎonào",
+      "meaning": "make a racket"
+    },
+    {
+      "text": "爭吵",
+      "pinyin": "zhēngchǎo",
+      "meaning": "argue"
+    }
+  ],
+  "低": [
+    {
+      "text": "高低",
+      "pinyin": "gāodī",
+      "meaning": "height; level"
+    },
+    {
+      "text": "降低",
+      "pinyin": "jiàngdī",
+      "meaning": "lower; reduce"
+    },
+    {
+      "text": "低溫",
+      "pinyin": "dīwēn",
+      "meaning": "low temperature"
+    }
+  ],
+  "留": [
+    {
+      "text": "留言",
+      "pinyin": "liúyán",
+      "meaning": "leave a message; message"
+    },
+    {
+      "text": "留意",
+      "pinyin": "liúyì",
+      "meaning": "pay attention to"
+    },
+    {
+      "text": "保留",
+      "pinyin": "bǎoliú",
+      "meaning": "keep; reserve"
+    }
+  ],
+  "長": [
+    {
+      "text": "長期",
+      "pinyin": "chángqí",
+      "meaning": "long-term"
+    },
+    {
+      "text": "長途",
+      "pinyin": "chángtú",
+      "meaning": "long-distance"
+    },
+    {
+      "text": "長城",
+      "pinyin": "Chángchéng",
+      "meaning": "the Great Wall"
+    }
+  ],
+  "倒": [
+    {
+      "text": "倒水",
+      "pinyin": "dàoshuǐ",
+      "meaning": "pour water"
+    },
+    {
+      "text": "倒車",
+      "pinyin": "dàochē",
+      "meaning": "reverse (a car)"
+    },
+    {
+      "text": "倒數",
+      "pinyin": "dàoshǔ",
+      "meaning": "count down"
+    }
+  ],
+  "跑": [
+    {
+      "text": "跑步",
+      "pinyin": "pǎobù",
+      "meaning": "run; jog"
+    },
+    {
+      "text": "長跑",
+      "pinyin": "chángpǎo",
+      "meaning": "long-distance running"
+    },
+    {
+      "text": "跑車",
+      "pinyin": "pǎochē",
+      "meaning": "sports car"
+    }
+  ],
+  "追": [
+    {
+      "text": "追求",
+      "pinyin": "zhuīqiú",
+      "meaning": "pursue; seek"
+    },
+    {
+      "text": "追問",
+      "pinyin": "zhuīwèn",
+      "meaning": "press for an answer"
+    },
+    {
+      "text": "追星",
+      "pinyin": "zhuīxīng",
+      "meaning": "follow a celebrity"
+    }
+  ],
+  "輛": [
+    {
+      "text": "車輛",
+      "pinyin": "chēliàng",
+      "meaning": "vehicles"
     }
   ]
 };

@@ -58,6 +58,10 @@ test('Words are introduced before assessment across unit boundaries, including d
    if(p.text==='提款機'){
     assert.match(p.note,/提款 \(tíkuǎn\) means withdraw money/);
     assert.deepEqual(missingTeaching,['提']);
+   }else if(p.text==='日用品'){
+    // 日用 is glossed inside the note as everyday use; the standalone verb 用 (use) is a Book 2 Lesson 6 word (unit 24).
+    assert.match(p.note,/日用 describes everyday use/);
+    assert.deepEqual(missingTeaching,['用']);
    }else assert.deepEqual(missingTeaching,[],`${s.id}: unglossed future vocabulary in teaching`);
   }
   // Unit 2's V起來 rule glosses 看起來 (kàn qǐlái) as one of its own examples; the book lists 看起來 as a word in Lesson 5 (unit 18).
@@ -83,6 +87,8 @@ test('Real grammar use has an earlier introduction and meaningful negative/quest
  for(const u of book2)for(const g of Object.values(u.grammarRules)){
   // The book gives V著V著，就…了 (Lesson 5, Grammar V) no negative or question form.
   if(g.id==='b2u20-l3-zhezhe-jiu'){assert.ok(!g.examples.some(e=>/[不沒]/u.test(e.text)||e.text.endsWith('？')));assert.match(g.explanation,/no negative or question form/);continue;}
+  // The book gives the place + 站/坐 + 了/著 + people pattern (Lesson 7, Grammar) no negative form; its question uses 是不是.
+  if(g.id==='b2u27-l4-posture-exist'){assert.ok(!g.examples.some(e=>/[不沒]/u.test(e.text.replace('是不是',''))));assert.match(g.explanation,/no negative form/);assert.ok(g.examples.some(e=>e.text.endsWith('？')));continue;}
   assert.ok(g.examples.some(e=>/[不沒]/u.test(e.text)),`${g.id}: no negative model`);
   assert.ok(g.examples.some(e=>e.text.endsWith('？')),`${g.id}: no question model`);
  }

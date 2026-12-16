@@ -422,6 +422,54 @@
           "order": 20,
           "title": "Laughing and Joking",
           "path": "course/book2/unit20.ts"
+        },
+        {
+          "id": "book-2-unit-21",
+          "order": 21,
+          "title": "Moving Closer to School",
+          "path": "course/book2/unit21.ts"
+        },
+        {
+          "id": "book-2-unit-22",
+          "order": 22,
+          "title": "What Kind of Place?",
+          "path": "course/book2/unit22.ts"
+        },
+        {
+          "id": "book-2-unit-23",
+          "order": 23,
+          "title": "Leave It at My Place",
+          "path": "course/book2/unit23.ts"
+        },
+        {
+          "id": "book-2-unit-24",
+          "order": 24,
+          "title": "Quieter, and Cheaper Too",
+          "path": "course/book2/unit24.ts"
+        },
+        {
+          "id": "book-2-unit-25",
+          "order": 25,
+          "title": "Garbage Night",
+          "path": "course/book2/unit25.ts"
+        },
+        {
+          "id": "book-2-unit-26",
+          "order": 26,
+          "title": "Chasing the Garbage Truck",
+          "path": "course/book2/unit26.ts"
+        },
+        {
+          "id": "book-2-unit-27",
+          "order": 27,
+          "title": "Music in the Street",
+          "path": "course/book2/unit27.ts"
+        },
+        {
+          "id": "book-2-unit-28",
+          "order": 28,
+          "title": "A Clean City",
+          "path": "course/book2/unit28.ts"
         }
       ]
     },
