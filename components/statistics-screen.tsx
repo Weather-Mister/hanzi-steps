@@ -6,6 +6,7 @@ import {characterOrder,units,type Session} from '@/lib/curriculum';
 import type {PracticeStateMap} from '@/lib/practice-engine';
 import {completionTimestamp,taipeiDay} from '@/lib/streak';
 import {learningStatistics} from '@/lib/statistics';
+import {STREAK_MILESTONES} from './motivation';
 import {extraUnits,extraLessons,extraUnitComplete} from '../course/extras/units';
 
 function formatDay(day:string|null){
@@ -109,6 +110,10 @@ export function StatisticsScreen({
     <article className="statistics-quick-card"><Trophy size={20}/><span>Longest streak</span><strong>{streakReady?stats.streak.best:'—'}</strong><small>days</small></article>
     <article className="statistics-quick-card"><BookOpen size={20}/><span>Learned words</span><strong>{stats.learnedWords}</strong><small>{stats.masteredWords} writing mastered</small></article>
     <article className="statistics-quick-card"><Repeat2 size={20}/><span>Direct attempts</span><strong>{stats.totalPracticeAttempts}</strong><small>{stats.totalCleanTracked?stats.strictAccuracy+'% strict accuracy':'Strict scoring starts now'}</small></article>
+   </section>
+
+   <section className="statistics-milestones" aria-label="Streak milestones">
+    {STREAK_MILESTONES.map(m=>{const earned=streakReady&&stats.streak.best>=m.days;return <div key={m.days} className={earned?'earned':''} title={earned?`Earned: ${m.days}-day streak`:`Reach a ${m.days}-day streak`}><span><Flame size={15}/>{m.days}</span><small>{m.name}</small></div>})}
    </section>
 
    <div className="statistics-dashboard-grid">

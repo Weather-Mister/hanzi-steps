@@ -30,7 +30,7 @@ function hoursLeftToday(now=Date.now()){
 function streakLine(streak:Streak|null){
  if(!streak)return {title:'Ready when you are',detail:'One lesson a day builds the habit.'};
  if(streak.practicedToday)return streak.current>1
-  ?{title:`${streak.current}-day streak. Today’s done!`,detail:'Anything more today is a bonus.'}
+  ?{title:`${streak.current}-day streak. Today’s done!`,detail:(()=>{const next=nextStreakMilestone(streak.current);const left=next?next.days-streak.current:0;return next&&left<=7?`${left} more day${left===1?'':'s'} to the ${next.name.toLowerCase()} milestone.`:'Anything more today is a bonus.'})()}
   :{title:'Day one, done!',detail:'Come back tomorrow to make it two.'};
  if(streak.current>0){
   const hours=hoursLeftToday();
@@ -167,17 +167,32 @@ type CelebrationProps={
  animate:boolean;
 };
 /** The rewarding part of a finished lesson: streak moment, accuracy, best run and character total. */
+export const STREAK_MILESTONES:{days:number;name:string;line:string}[]=[
+ {days:3,name:'Warming up',line:'Three days in a row. A habit is starting.'},
+ {days:7,name:'One full week',line:'Seven days straight. That is a real habit now.'},
+ {days:14,name:'Two weeks',line:'Fourteen days without a break.'},
+ {days:30,name:'One month',line:'A whole month of Chinese, every single day.'},
+ {days:50,name:'Fifty days',line:'Fifty days. Most people never get here.'},
+ {days:100,name:'One hundred',line:'One hundred days in a row. Incredible.'},
+ {days:200,name:'Two hundred',line:'Two hundred days. This is who you are now.'},
+ {days:365,name:'One full year',line:'A full year, every day. 太厲害了！'},
+];
+export function streakMilestone(days:number){return STREAK_MILESTONES.find(m=>m.days===days)??null}
+export function nextStreakMilestone(days:number){return STREAK_MILESTONES.find(m=>m.days>days)??null}
+
 export function CompletionCelebration({snapshot,independent,assisted,bestRun,newCharacters,learnedTotal,totalCharacters,animate}:CelebrationProps){
  const before=snapshot?.streak;
  const extended=Boolean(before&&!before.practicedToday);
  const newStreak=before?(extended?before.current+1:before.current):null;
+ const milestone=newStreak!==null&&extended?streakMilestone(newStreak):null;
+ const nextUp=newStreak!==null?nextStreakMilestone(newStreak):null;
  const assessed=independent+assisted;
  const accuracy=assessed?Math.round(independent/assessed*100):null;
  return <div className="celebration">
-  {extended&&newStreak!==null&&<div className="celebration-streak" role="status">
-   <div className="celebration-flame" aria-hidden="true"><Flame size={44}/></div>
-   <div><strong><CountUp from={Math.max(0,newStreak-1)} to={newStreak} delay={500} duration={500} animate={animate}/>-day streak!</strong>
-   <span>{newStreak===1?'Day one. Come back tomorrow for day two.':before&&newStreak>before.best?'That’s a new personal best.':'Today counts. See you tomorrow.'}</span></div>
+  {extended&&newStreak!==null&&<div className={`celebration-streak${milestone?' milestone':''}`} role="status">
+   <div className="celebration-flame" aria-hidden="true">{milestone?<Trophy size={40}/>:<Flame size={44}/>}</div>
+   <div>{milestone&&<em className="celebration-milestone-name">Milestone · {milestone.name}</em>}<strong><CountUp from={Math.max(0,newStreak-1)} to={newStreak} delay={500} duration={500} animate={animate}/>-day streak!</strong>
+   <span>{milestone?milestone.line:newStreak===1?'Day one. Come back tomorrow for day two.':before&&newStreak>before.best?'That’s a new personal best.':nextUp?`${nextUp.days-newStreak} more day${nextUp.days-newStreak===1?'':'s'} to ${nextUp.name.toLowerCase()}.`:'Today counts. See you tomorrow.'}</span></div>
   </div>}
   <div className="celebration-stats">
    {accuracy!==null&&<div className="celebration-stat"><strong><CountUp to={accuracy} animate={animate} delay={250}/>%</strong><span>{accuracy===100?'Perfect accuracy':'On your own'}</span></div>}
