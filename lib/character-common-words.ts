@@ -80,7 +80,7 @@ export const supplementaryCharacterCommonWords:Record<string,CharacterCommonWord
     {
       "text": "生活",
       "pinyin": "shēnghuó",
-      "meaning": "life; to live"
+      "meaning": "life; daily life"
     },
     {
       "text": "生日",
@@ -923,7 +923,7 @@ export const supplementaryCharacterCommonWords:Record<string,CharacterCommonWord
     },
     {
       "text": "外國人",
-      "pinyin": "wàiguórén",
+      "pinyin": "wàiguó rén",
       "meaning": "foreigner"
     }
   ],
@@ -1745,7 +1745,7 @@ export const supplementaryCharacterCommonWords:Record<string,CharacterCommonWord
     {
       "text": "同意",
       "pinyin": "tóngyì",
-      "meaning": "agree; consent"
+      "meaning": "agree"
     },
     {
       "text": "注意",
@@ -1848,7 +1848,7 @@ export const supplementaryCharacterCommonWords:Record<string,CharacterCommonWord
     {
       "text": "高興",
       "pinyin": "gāoxìng",
-      "meaning": "happy; glad"
+      "meaning": "glad; happy"
     },
     {
       "text": "高鐵",
@@ -1875,7 +1875,7 @@ export const supplementaryCharacterCommonWords:Record<string,CharacterCommonWord
     {
       "text": "同意",
       "pinyin": "tóngyì",
-      "meaning": "agree; consent"
+      "meaning": "agree"
     },
     {
       "text": "相同",
@@ -3823,7 +3823,7 @@ export const supplementaryCharacterCommonWords:Record<string,CharacterCommonWord
     {
       "text": "半夜",
       "pinyin": "bànyè",
-      "meaning": "middle of the night"
+      "meaning": "midnight; the middle of the night"
     },
     {
       "text": "夜晚",
@@ -4980,7 +4980,7 @@ export const supplementaryCharacterCommonWords:Record<string,CharacterCommonWord
     {
       "text": "進步",
       "pinyin": "jìnbù",
-      "meaning": "make progress; progress"
+      "meaning": "improve; make progress"
     }
   ],
   "收": [
@@ -5014,7 +5014,7 @@ export const supplementaryCharacterCommonWords:Record<string,CharacterCommonWord
     {
       "text": "練習",
       "pinyin": "liànxí",
-      "meaning": "practice; exercise"
+      "meaning": "practice"
     }
   ],
   "慣": [
@@ -7048,7 +7048,7 @@ export const supplementaryCharacterCommonWords:Record<string,CharacterCommonWord
     {
       "text": "了解",
       "pinyin": "liǎojiě",
-      "meaning": "understand; learn about"
+      "meaning": "understand; get to know (well)"
     }
   ],
   "她": [
@@ -7243,7 +7243,7 @@ export const supplementaryCharacterCommonWords:Record<string,CharacterCommonWord
     {
       "text": "平常",
       "pinyin": "píngcháng",
-      "meaning": "usually; ordinary"
+      "meaning": "usually"
     },
     {
       "text": "平均",
@@ -7743,6 +7743,57 @@ export const supplementaryCharacterCommonWords:Record<string,CharacterCommonWord
       "text": "帆船",
       "pinyin": "fānchuán",
       "meaning": "sailboat"
+    }
+  ],
+  "才": [
+    {
+      "text": "剛才",
+      "pinyin": "gāngcái",
+      "meaning": "just now"
+    },
+    {
+      "text": "人才",
+      "pinyin": "réncái",
+      "meaning": "talented person"
+    },
+    {
+      "text": "天才",
+      "pinyin": "tiāncái",
+      "meaning": "genius"
+    }
+  ],
+  "選": [
+    {
+      "text": "選擇",
+      "pinyin": "xuǎnzé",
+      "meaning": "to choose; choice"
+    },
+    {
+      "text": "選手",
+      "pinyin": "xuǎnshǒu",
+      "meaning": "athlete; contestant"
+    },
+    {
+      "text": "選舉",
+      "pinyin": "xuǎnjǔ",
+      "meaning": "election"
+    }
+  ],
+  "位": [
+    {
+      "text": "位子",
+      "pinyin": "wèizi",
+      "meaning": "seat; place"
+    },
+    {
+      "text": "地位",
+      "pinyin": "dìwèi",
+      "meaning": "status; position"
+    },
+    {
+      "text": "單位",
+      "pinyin": "dānwèi",
+      "meaning": "unit (of measure or organization)"
     }
   ]
 };

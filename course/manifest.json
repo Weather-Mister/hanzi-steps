@@ -356,6 +356,24 @@
           "order": 9,
           "title": "Exam Morning",
           "path": "course/book2/unit09.ts"
+        },
+        {
+          "id": "book-2-unit-10",
+          "order": 10,
+          "title": "Only Half a Year",
+          "path": "course/book2/unit10.ts"
+        },
+        {
+          "id": "book-2-unit-11",
+          "order": 11,
+          "title": "I Remember Now",
+          "path": "course/book2/unit11.ts"
+        },
+        {
+          "id": "book-2-unit-12",
+          "order": 12,
+          "title": "Learn Chinese Anywhere",
+          "path": "course/book2/unit12.ts"
         }
       ]
     },
