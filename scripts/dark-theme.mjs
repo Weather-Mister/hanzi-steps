@@ -38,7 +38,8 @@ const lerp=(a,b,t)=>a+(b-a)*t;
 const cool=([L,C,H])=>C<.006?[L,.014,262]:[L,C,H];
 const maps={
  // Page and card surfaces: light becomes dark; accents stay; near-black lifts a little.
- bg:([L,C,H])=>L>=.75?cool([.2+(1-L)*1.2,C*.8,H]):L<.3?[.3,C,H]:[L,C,H],
+ // Saturated light colours (orange flames, gold bars) are accents, so they stay.
+ bg:([L,C,H])=>L>=.75&&C<.1?cool([.2+(1-L)*1.2,C*.8,H]):L<.3?[.3,C,H]:[L,C,H],
  // Text: dark becomes light; white stays white; pale grey (used for "not yet") dims.
  fg:([L,C,H])=>{
   if(L<.35)return [.95-L*.2,Math.min(C,.03),H];
@@ -49,15 +50,19 @@ const maps={
  border:([L,C,H])=>L>=.7?cool([.3+(1-L)*.45,C*.7,H]):[L,C,H],
  shadow:([L,C,H])=>L>=.6?[.12+(1-L)*.3,C*.6,H]:[L,C,H],
  // SVG paint: light fills act as surfaces, dark fills as ink.
- paint:([L,C,H])=>L>=.75?maps.bg([L,C,H]):L<=.4?maps.fg([L,C,H]):[L,C,H],
+ paint:([L,C,H])=>L>=.75&&C<.1?maps.bg([L,C,H]):L<=.4?maps.fg([L,C,H]):[L,C,H],
  // Unknown custom properties: judged by how light they are.
- auto:([L,C,H])=>L>=.8?maps.bg([L,C,H]):L<=.4?maps.fg([L,C,H]):[L,C,H],
+ auto:([L,C,H])=>L>=.8&&C<.1?maps.bg([L,C,H]):L<=.4?maps.fg([L,C,H]):[L,C,H],
 };
 
 function kindOf(prop){
  const p=prop.toLowerCase();
  if(p.startsWith('--')){
+  // Tailwind's palette (--color-white, --color-black, …) means literal colours: bg-black/50 overlays, text-white on red.
+  if(p.startsWith('--color-'))return null;
   if(/on-accent|on-primary|primary-foreground|destructive-foreground/.test(p))return null;
+  // Status colours used only for text, like the green "well done" lines.
+  if(/^--(green|orange|red)$/.test(p))return 'fg';
   if(/foreground|text|ink|fg|focus|muted-ink/.test(p))return 'fg';
   if(/shadow/.test(p))return 'shadow';
   if(/border|line|input|edge|rule|divider/.test(p))return 'border';

@@ -42,3 +42,12 @@ export function streakFromDays(activityDays:readonly string[],now:number=Date.no
  });
  return {current,best,currentStart,today,practicedToday,week};
 }
+
+/** Server study days plus days this device finished but has not synced yet. */
+export function streakDays(studyDays:readonly string[]|null,sessions:readonly {complete?:boolean;updatedAt:number}[],unsynced:readonly {complete?:boolean;updatedAt:number}[],needsSignIn:boolean,now:number):string[]|null{
+ const dayOf=(list:readonly {complete?:boolean;updatedAt:number}[])=>list.filter(s=>s.complete).map(s=>taipeiDay(completionTimestamp(s.updatedAt,now)));
+ if(!studyDays)return needsSignIn?dayOf(sessions):null;
+ // Today's finished lessons count at once; older ones only while still waiting to sync.
+ const today=taipeiDay(now);
+ return [...new Set([...studyDays,...dayOf(sessions).filter(day=>day===today),...dayOf(unsynced)])];
+}

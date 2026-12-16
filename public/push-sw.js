@@ -48,19 +48,30 @@ const isAppPage=url=>{const scope=scopeUrl().pathname;return url.pathname===scop
 const isHtml=response=>(response.headers.get('content-type')||'').includes('text/html');
 
 let syncing=null;
-async function syncAssets(){
- if(syncing)return syncing;
+// Download the release's assets first. The new page is cached, and old
+// assets removed, only once every asset it needs is safely stored, so an
+// offline launch never gets a page whose scripts are missing.
+async function syncAssets(shell){
+ if(syncing)return syncing.then(()=>syncAssets(shell));
  syncing=(async()=>{
   const response=await fetch(manifestUrl(),{cache:'no-store'});
-  if(!response.ok)return;
+  if(!response.ok)throw new Error('manifest');
   const {assets}=await response.json();
-  if(!Array.isArray(assets))return;
+  if(!Array.isArray(assets))throw new Error('manifest');
   const cache=await caches.open(CACHE);
   const wanted=new Set(assets.map(path=>new URL(path,scopeUrl()).href));
+  let html='';
+  if(shell){
+   html=await shell.clone().text();
+   for(const match of html.matchAll(/(?:src|href)="([^"]*\/assets\/[^"]+)"/g))wanted.add(new URL(match[1],scopeUrl()).href);
+  }
   for(const href of wanted){
    if(await cache.match(href))continue;
-   try{const asset=await fetch(href);if(asset.ok)await cache.put(href,asset)}catch{}
+   const asset=await fetch(href);
+   if(!asset.ok)throw new Error('asset');
+   await cache.put(href,asset);
   }
+  if(shell)await cache.put(shellUrl(),shell);
   for(const request of await cache.keys()){
    const url=new URL(request.url);
    if(url.pathname.startsWith(scopeUrl().pathname+'assets/')&&!wanted.has(url.href))await cache.delete(request);
@@ -72,10 +83,8 @@ async function syncAssets(){
 self.addEventListener('install',event=>{
  event.waitUntil((async()=>{
   try{
-   const cache=await caches.open(CACHE);
    const page=await fetch(new Request(shellUrl(),{cache:'reload'}));
-   if(page.ok&&isHtml(page))await cache.put(shellUrl(),page);
-   await syncAssets();
+   if(page.ok&&isHtml(page))await syncAssets(page);
   }catch{/* Offline install: everything is cached on the next online visit. */}
   await self.skipWaiting();
  })());
@@ -92,10 +101,7 @@ self.addEventListener('activate',event=>{
 async function networkFirstPage(request,event){
  const cache=await caches.open(CACHE);
  const network=fetch(request).then(async response=>{
-  if(response.ok&&response.type==='basic'&&isHtml(response)){
-   await cache.put(shellUrl(),response.clone());
-   event.waitUntil(syncAssets());
-  }
+  if(response.ok&&response.type==='basic'&&isHtml(response))event.waitUntil(syncAssets(response.clone()));
   return response;
  });
  event.waitUntil(network.catch(()=>{}));

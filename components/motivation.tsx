@@ -2,12 +2,12 @@
 import {useEffect,useRef,useState} from 'react';
 import {ArrowRight,Check,ChevronRight,Flame,Sparkles,Target,Trophy} from 'lucide-react';
 import type {Lesson,Session} from '@/lib/curriculum';
-import {completionTimestamp,streakFromDays,taipeiDay} from '@/lib/streak';
+import {streakDays,streakFromDays} from '@/lib/streak';
 
 export type Streak=ReturnType<typeof streakFromDays>;
 
 /** Same day list the header streak uses: synced study days, or local completions when signed out. */
-export function useStreak(studyDays:string[]|null,sessions:Session[],needsSignIn:boolean):Streak|null{
+export function useStreak(studyDays:string[]|null,sessions:Session[],unsynced:Session[],needsSignIn:boolean):Streak|null{
  const [now,setNow]=useState<number|null>(null);
  useEffect(()=>{
   const tick=()=>setNow(Date.now());tick();
@@ -17,10 +17,7 @@ export function useStreak(studyDays:string[]|null,sessions:Session[],needsSignIn
   return()=>{window.clearInterval(timer);window.removeEventListener('focus',tick);document.removeEventListener('visibilitychange',visible)};
  },[]);
  if(now===null)return null;
- const local=sessions.filter(s=>s.complete).map(s=>taipeiDay(completionTimestamp(s.updatedAt,now)));
- // A lesson finished today counts at once, even before the server confirms it.
- const today=taipeiDay(now);
- const days=studyDays?[...studyDays,...local.filter(day=>day===today)]:(needsSignIn?local:null);
+ const days=streakDays(studyDays,sessions,unsynced,needsSignIn,now);
  return days?streakFromDays(days,now):null;
 }
 
@@ -206,9 +203,12 @@ export function CompletionCelebration({snapshot,independent,assisted,bestRun,new
 }
 
 export function ComboChip({combo}:{combo:number}){
- if(combo<3)return null;
  const label=combo>=10?'Unstoppable':combo>=7?'On fire':combo>=5?'Great run':'Nice';
- return <span key={combo} className={`combo-chip ${combo>=7?'hot':''}`} role="status" aria-live="polite"><Flame size={14} aria-hidden="true"/>{combo} in a row<span className="combo-label"> · {label}</span></span>;
+ // One live region that stays mounted, so screen readers announce each new run reliably.
+ return <>
+  <span className="sr-only" role="status" aria-live="polite">{combo>=3?`${combo} in a row. ${label}.`:''}</span>
+  {combo>=3&&<span key={combo} className={`combo-chip ${combo>=7?'hot':''}`} aria-hidden="true"><Flame size={14}/>{combo} in a row<span className="combo-label"> · {label}</span></span>}
+ </>;
 }
 
 

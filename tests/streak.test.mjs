@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {completionTimestamp,streakFromDays,taipeiDay,validStudyDays} from '../lib/streak.ts';
+import {completionTimestamp,streakDays,streakFromDays,taipeiDay,validStudyDays} from '../lib/streak.ts';
 const now=Date.parse('2026-09-10T08:00:00Z');
 
 test('Taiwan study days roll over at 16:00 UTC, not the browser or server midnight',()=>{
@@ -41,4 +41,14 @@ test('Invalid, duplicated, unordered, and future dates cannot inflate a streak',
 test('Offline timestamps are preserved and invalid or future clocks are bounded',()=>{
  assert.equal(completionTimestamp(now-86_400_000,now),now-86_400_000);
  for(const invalid of [now+1000,Infinity,NaN,-1,0])assert.equal(completionTimestamp(invalid,now),now);
+});
+
+test('lessons finished offline on earlier days still count until they sync',()=>{
+ const yesterday=Date.parse('2026-09-09T05:00:00Z'),today=Date.parse('2026-09-10T03:00:00Z');
+ const synced={complete:true,updatedAt:Date.parse('2026-09-08T05:00:00Z')};
+ const days=streakDays(['2026-09-08'],[synced,{complete:true,updatedAt:yesterday},{complete:true,updatedAt:today}],[{complete:true,updatedAt:yesterday}],false,now);
+ assert.deepEqual([...days].sort(),['2026-09-08','2026-09-09','2026-09-10']);
+ assert.equal(streakFromDays(days,now).current,3);
+ assert.deepEqual(streakDays(['2026-09-08'],[{complete:true,updatedAt:yesterday}],[],false,now),['2026-09-08'],'a synced lesson does not move days around');
+ assert.equal(streakDays(null,[],[],false,now),null);
 });

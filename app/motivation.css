@@ -13,9 +13,9 @@
 .today-top{display:flex;align-items:center;gap:14px}
 .today-flame{position:relative;display:flex;align-items:center;justify-content:center;gap:2px;min-width:74px;height:60px;padding:0 12px;border-radius:18px;background:#eef2f8;color:#9aa6b9}
 .today-flame strong{font-size:1.65rem;line-height:1;font-weight:850;letter-spacing:-.03em;color:#6f7d93}
-.today-card.lit .today-flame{background:linear-gradient(160deg,#ffb04a,var(--flame-strong));color:#fff;box-shadow:0 4px 0 #b9521a}
+.today-card.lit .today-flame{background:linear-gradient(160deg,#e8781e,#b84f12);color:#fff;box-shadow:0 4px 0 #b9521a}
 .today-card.lit .today-flame strong{color:#fff}
-.today-card.done .today-flame{background:linear-gradient(160deg,#ffb04a,var(--flame-strong));color:#fff;box-shadow:0 4px 0 #b9521a}
+.today-card.done .today-flame{background:linear-gradient(160deg,#e8781e,#b84f12);color:#fff;box-shadow:0 4px 0 #b9521a}
 .today-card.done .today-flame strong{color:#fff}
 html[data-feedback-motion=on] .today-card.lit:not(.done) .today-flame svg{animation:today-flicker 1.8s ease-in-out infinite;transform-origin:50% 90%}
 .today-copy{min-width:0}
@@ -29,7 +29,7 @@ html[data-feedback-motion=on] .today-card.lit:not(.done) .today-flame svg{animat
 .today-card.done .today-week li.today .today-day-dot{background:linear-gradient(160deg,#5cc489,#24894f)}
 .today-week li.today:not(.done) .today-day-dot{background:#fff;border-color:var(--flame);border-style:dashed}
 .today-week li.future .today-day-dot{background:#f4f6fa}
-.today-day-label{font-size:.68rem;font-weight:800;color:#8a96a9;letter-spacing:.04em}
+.today-day-label{font-size:.68rem;font-weight:800;color:#687590;letter-spacing:.04em}
 .today-week li.today .today-day-label{color:var(--ink)}
 .today-actions{display:flex;flex-wrap:wrap;gap:10px}
 .today-continue{flex:1 1 260px;justify-content:space-between;text-align:left;min-height:62px;padding:10px 16px 10px 18px;border-radius:16px}
@@ -62,7 +62,7 @@ html[data-feedback-motion=on] .celebration-flame svg{animation:today-flicker 1.4
 html[data-feedback-motion=on] .celebration-stat{animation:celebrate-rise .45s cubic-bezier(.2,.9,.3,1) both}
 html[data-feedback-motion=on] .celebration-stat:nth-child(2){animation-delay:.08s}
 html[data-feedback-motion=on] .celebration-stat:nth-child(3){animation-delay:.16s}
-.completion-support-note{font-size:.78rem;color:#8a96a9;margin:2px 0 6px}
+.completion-support-note{font-size:.78rem;color:#687590;margin:2px 0 6px}
 html[data-feedback-motion=on] .completion-medal{animation:celebrate-pop .6s cubic-bezier(.2,1.5,.4,1) both}
 @keyframes celebrate-pop{0%{transform:scale(.6);opacity:0}100%{transform:scale(1);opacity:1}}
 @keyframes celebrate-rise{0%{transform:translateY(10px);opacity:0}100%{transform:translateY(0);opacity:1}}
@@ -70,7 +70,7 @@ html[data-feedback-motion=on] .completion-medal{animation:celebrate-pop .6s cubi
 /* In-lesson runs */
 .lesson-progress-right{display:inline-flex;align-items:center;gap:8px}
 .combo-chip{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:99px;background:#fff1e0;color:#a3500f;font-size:.74rem;font-weight:850;white-space:nowrap}
-.combo-chip.hot{background:linear-gradient(160deg,#ffb04a,#e0641c);color:#fff}
+.combo-chip.hot{background:linear-gradient(160deg,#c95514,#a8410b);color:#fff}
 .combo-label{font-weight:700;opacity:.85}
 @media(max-width:520px){.combo-label{display:none}}
 html[data-feedback-motion=on] .combo-chip{animation:celebrate-pop .35s cubic-bezier(.2,1.6,.4,1) both}
@@ -106,7 +106,7 @@ button.learned-count:hover{background:#fff4e6}
 .wall-filters button.selected{background:var(--unit-accent);border-color:var(--unit-accent);color:var(--unit-on-accent)}
 .wall-section h3{display:flex;align-items:baseline;gap:8px;margin:10px 0 8px;font-size:.82rem;font-weight:850;color:var(--ink)}
 .wall-section h3 small{font-size:.78rem;font-weight:600;color:#7d899c;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.wall-section h3 em{margin-left:auto;font-style:normal;font-size:.74rem;font-weight:750;color:#8a96a9;display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+.wall-section h3 em{margin-left:auto;font-style:normal;font-size:.74rem;font-weight:750;color:#687590;display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
 .wall-section.complete h3 em{color:#8a6510}
 .wall-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(58px,1fr));gap:7px}
 .wall-tile{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:66px;padding:6px 2px 5px;border-radius:13px;border:1.5px dashed #dde3ec;background:#f7f9fc;color:#c3cbd8;transition:transform .12s}
@@ -124,7 +124,7 @@ button.learned-count:hover{background:#fff4e6}
 
 /* Streak milestones */
 .celebration-streak.milestone{background:linear-gradient(135deg,#fff6d8,#ffe2a6);border-color:#efc76a;box-shadow:0 4px 0 #e8bd5b}
-.celebration-streak.milestone .celebration-flame{color:#c98a06;background:#fff}
+.celebration-streak.milestone .celebration-flame{color:#a36f00;background:#fff}
 .celebration-milestone-name{display:block;font-style:normal;font-size:.72rem;font-weight:850;letter-spacing:.04em;text-transform:uppercase;color:#9a6a05;margin-bottom:2px}
 .statistics-milestones{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px;margin:2px 0 4px}
 .statistics-milestones>div{display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px 4px;border-radius:14px;border:1.5px dashed #dfe4ec;background:#f8fafc;color:#aab4c3;text-align:center}

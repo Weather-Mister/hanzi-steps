@@ -20,3 +20,10 @@ test('dark rules sit right after the light rule, scoped to the dark theme, and l
  assert.ok(css.includes('html[data-theme="dark"], html[data-theme="dark"] [data-x="1"]'),'root variables move with the theme');
  assert.ok(!/dark[^}]*--unit-accent/.test(css),'accent variables are not overridden');
 });
+
+test('dark theme keeps literal palette colours and bright accents, and lifts status text',()=>{
+ const css=addDarkTheme(':root{--color-black:#000;--color-white:#fff;--green:#197342}.flame{fill:#ffad32;background:#fff3e4}');
+ assert.ok(!/data-theme="dark"[^{]*\{[^}]*--color-(black|white)/.test(css),'bg-black/50 overlays stay black');
+ assert.match(css,/html\[data-theme="dark"\][^{]*\.flame[^{]*\{\s*fill:#ffad32;\s*background:#[0-9a-f]{6}/,'saturated flame orange stays');
+ assert.ok(!css.includes('background:#fff3e4;\n')&&/--green:#[0-9a-f]{6}/.test(css.split('data-theme')[1]||''),'green text gets a light twin');
+});
