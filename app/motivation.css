@@ -1,0 +1,77 @@
+/* Today card, lesson celebrations and in-lesson runs. */
+
+.today-card{
+ --flame:#c9772c;--flame-strong:#e0641c;--flame-tint:#fff3e4;
+ position:relative;display:grid;gap:14px;margin:6px 0 18px;padding:18px 18px 16px;
+ border:1.5px solid var(--unit-border);border-radius:22px;
+ background:linear-gradient(150deg,#fff 0%,var(--unit-surface) 60%,var(--unit-tint) 100%);
+ box-shadow:0 4px 0 color-mix(in srgb,var(--unit-border) 80%,#fff);
+ overflow:hidden;
+}
+.today-card.lit{border-color:#f0d2b0;background:linear-gradient(150deg,#fff 0%,#fffaf3 55%,var(--flame-tint) 100%);box-shadow:0 4px 0 #f2dcc2}
+.today-card.done{border-color:#bfe2cc;background:linear-gradient(150deg,#fff 0%,#f6fcf8 55%,#e7f6ed 100%);box-shadow:0 4px 0 #cfe9d9}
+.today-top{display:flex;align-items:center;gap:14px}
+.today-flame{position:relative;display:flex;align-items:center;justify-content:center;gap:2px;min-width:74px;height:60px;padding:0 12px;border-radius:18px;background:#eef2f8;color:#9aa6b9}
+.today-flame strong{font-size:1.65rem;line-height:1;font-weight:850;letter-spacing:-.03em;color:#6f7d93}
+.today-card.lit .today-flame{background:linear-gradient(160deg,#ffb04a,var(--flame-strong));color:#fff;box-shadow:0 4px 0 #b9521a}
+.today-card.lit .today-flame strong{color:#fff}
+.today-card.done .today-flame{background:linear-gradient(160deg,#ffb04a,var(--flame-strong));color:#fff;box-shadow:0 4px 0 #b9521a}
+.today-card.done .today-flame strong{color:#fff}
+html[data-feedback-motion=on] .today-card.lit:not(.done) .today-flame svg{animation:today-flicker 1.8s ease-in-out infinite;transform-origin:50% 90%}
+.today-copy{min-width:0}
+.today-title{font-size:1.08rem;font-weight:850;letter-spacing:-.02em;color:var(--ink);line-height:1.3}
+.today-detail{font-size:.88rem;color:#6b7891;margin-top:3px;line-height:1.45}
+.today-card.lit:not(.done) .today-detail{color:#9a5419}
+.today-week{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;list-style:none;margin:0;padding:0}
+.today-week li{display:flex;flex-direction:column;align-items:center;gap:4px}
+.today-day-dot{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#eaeef5;color:#fff;border:2px solid transparent}
+.today-week li.done .today-day-dot{background:linear-gradient(160deg,#ffae45,#e0641c)}
+.today-card.done .today-week li.today .today-day-dot{background:linear-gradient(160deg,#5cc489,#24894f)}
+.today-week li.today:not(.done) .today-day-dot{background:#fff;border-color:var(--flame);border-style:dashed}
+.today-week li.future .today-day-dot{background:#f4f6fa}
+.today-day-label{font-size:.68rem;font-weight:800;color:#8a96a9;letter-spacing:.04em}
+.today-week li.today .today-day-label{color:var(--ink)}
+.today-actions{display:flex;flex-wrap:wrap;gap:10px}
+.today-continue{flex:1 1 260px;justify-content:space-between;text-align:left;min-height:62px;padding:10px 16px 10px 18px;border-radius:16px}
+.today-continue-copy{display:flex;flex-direction:column;min-width:0;gap:1px}
+.today-continue-copy small{font-size:.72rem;font-weight:750;letter-spacing:.02em;opacity:.85}
+.today-continue-copy strong{font-size:1rem;font-weight:850;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.today-continue-chars{margin-left:auto;font-size:1.55rem;font-weight:500;letter-spacing:.06em;opacity:.9}
+.today-daily{flex:0 1 auto;min-height:62px;border-radius:16px;color:var(--unit-text)}
+.today-finished{display:flex;align-items:center;gap:10px;flex:1 1 260px;padding:12px 14px;border-radius:14px;background:#fff8df;color:#7d5b0b;font-size:.9rem;font-weight:650}
+.today-progress{display:flex;align-items:center;gap:8px;font-size:.8rem;color:#6f7c92}
+.today-progress strong{color:var(--ink)}
+.today-progress-bar{flex:1;height:6px;border-radius:9px;background:#e9edf4;overflow:hidden}
+.today-progress-bar>span{display:block;height:100%;border-radius:9px;background:var(--unit-accent);transition:width .6s cubic-bezier(.2,.8,.3,1)}
+@media(min-width:900px){.today-card{grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:24px}.today-week{grid-column:2;grid-row:1;min-width:250px}.today-actions{grid-column:1/-1}.today-progress{grid-column:1/-1}}
+@keyframes today-flicker{0%,100%{transform:scale(1) rotate(0)}30%{transform:scale(1.08) rotate(-4deg)}60%{transform:scale(.97) rotate(3deg)}}
+
+/* Lesson completion */
+.confetti-canvas{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:60}
+.celebration{display:grid;gap:14px;width:100%;max-width:520px;margin:18px auto 4px}
+.celebration-streak{display:flex;align-items:center;gap:14px;padding:14px 18px;border-radius:18px;background:linear-gradient(150deg,#fff6ea,#ffe6c8);border:1.5px solid #f1cfa6;box-shadow:0 4px 0 #f0d2ae;text-align:left}
+.celebration-flame{display:grid;place-items:center;width:62px;height:62px;flex-shrink:0;border-radius:18px;background:linear-gradient(160deg,#ffb04a,#e0641c);color:#fff;box-shadow:0 4px 0 #b9521a}
+.celebration-streak strong{display:block;font-size:1.35rem;font-weight:850;color:#8b3f0f;letter-spacing:-.02em}
+.celebration-streak span{display:block;font-size:.88rem;color:#9a5a2a;margin-top:2px}
+html[data-feedback-motion=on] .celebration-streak{animation:celebrate-pop .55s .35s cubic-bezier(.2,1.4,.4,1) both}
+html[data-feedback-motion=on] .celebration-flame svg{animation:today-flicker 1.4s .9s ease-in-out infinite;transform-origin:50% 90%}
+.celebration-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}
+.celebration-stat{display:flex;flex-direction:column;align-items:center;gap:2px;padding:14px 10px;border-radius:16px;border:1.5px solid var(--unit-border);background:var(--unit-surface)}
+.celebration-stat strong{font-size:1.7rem;font-weight:850;line-height:1.1;color:var(--unit-text);font-variant-numeric:tabular-nums}
+.celebration-stat span{font-size:.75rem;font-weight:700;color:#74829a;text-align:center}
+html[data-feedback-motion=on] .celebration-stat{animation:celebrate-rise .45s cubic-bezier(.2,.9,.3,1) both}
+html[data-feedback-motion=on] .celebration-stat:nth-child(2){animation-delay:.08s}
+html[data-feedback-motion=on] .celebration-stat:nth-child(3){animation-delay:.16s}
+.completion-support-note{font-size:.78rem;color:#8a96a9;margin:2px 0 6px}
+html[data-feedback-motion=on] .completion-medal{animation:celebrate-pop .6s cubic-bezier(.2,1.5,.4,1) both}
+@keyframes celebrate-pop{0%{transform:scale(.6);opacity:0}100%{transform:scale(1);opacity:1}}
+@keyframes celebrate-rise{0%{transform:translateY(10px);opacity:0}100%{transform:translateY(0);opacity:1}}
+
+/* In-lesson runs */
+.lesson-progress-right{display:inline-flex;align-items:center;gap:8px}
+.combo-chip{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:99px;background:#fff1e0;color:#a3500f;font-size:.74rem;font-weight:850;white-space:nowrap}
+.combo-chip.hot{background:linear-gradient(160deg,#ffb04a,#e0641c);color:#fff}
+.combo-label{font-weight:700;opacity:.85}
+@media(max-width:520px){.combo-label{display:none}}
+html[data-feedback-motion=on] .combo-chip{animation:celebrate-pop .35s cubic-bezier(.2,1.6,.4,1) both}
+.lesson-progress.on-fire [data-slot=progress-indicator]{background:linear-gradient(90deg,var(--unit-accent),#f08a2c)}

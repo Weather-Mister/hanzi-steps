@@ -102,3 +102,11 @@ function App(){
 }
 
 createRoot(document.getElementById('root')!).render(<App/>);
+
+// The same worker that handles push notifications also keeps the app shell
+// cached, so the installed app opens instantly and works without a connection.
+if('serviceWorker' in navigator&&import.meta.env.PROD){
+ window.addEventListener('load',()=>{
+  void navigator.serviceWorker.register(`${import.meta.env.BASE_URL}push-sw.js`,{scope:import.meta.env.BASE_URL}).catch(()=>{});
+ });
+}

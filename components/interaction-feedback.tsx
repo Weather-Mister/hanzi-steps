@@ -2,7 +2,7 @@
 
 import {createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode} from 'react';
 
-type FeedbackKind = 'tap' | 'stroke' | 'success' | 'retry' | 'complete';
+type FeedbackKind = 'tap' | 'stroke' | 'success' | 'retry' | 'complete' | 'celebrate';
 type FeedbackPreferences = {animations: boolean; sounds: boolean};
 type Note = {at: number; frequency: number; endFrequency?: number; duration: number; volume: number};
 type Voice = {oscillator: OscillatorNode; gain: GainNode};
@@ -20,6 +20,14 @@ const notes: Record<FeedbackKind, Note[]> = {
     {at: 0, frequency: 523.25, duration: .08, volume: .055},
     {at: .09, frequency: 659.25, duration: .08, volume: .055},
     {at: .18, frequency: 783.99, duration: .16, volume: .06},
+  ],
+  // A longer, brighter fanfare for the moment a lesson extends the daily streak.
+  celebrate: [
+    {at: 0, frequency: 523.25, duration: .08, volume: .05},
+    {at: .085, frequency: 659.25, duration: .08, volume: .05},
+    {at: .17, frequency: 783.99, duration: .08, volume: .055},
+    {at: .255, frequency: 1046.5, duration: .2, volume: .06},
+    {at: .255, frequency: 783.99, duration: .2, volume: .035},
   ],
 };
 const audioConstructor = () => window.AudioContext ||
