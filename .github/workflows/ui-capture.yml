@@ -3,7 +3,7 @@ on:
   push:
     branches: [ui-capture]
 permissions:
-  contents: read
+  contents: write
 jobs:
   capture:
     runs-on: ubuntu-24.04
@@ -24,3 +24,11 @@ jobs:
         with:
           name: ui-capture
           path: test-results/ui-capture
+      - name: Push screenshots to a branch
+        if: always()
+        run: |
+          cd test-results/ui-capture
+          git init -q -b ui-capture-shots
+          git config user.name ci && git config user.email ci@users.noreply.github.com
+          git add -A && git commit -qm "shots ${GITHUB_SHA}"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" ui-capture-shots
