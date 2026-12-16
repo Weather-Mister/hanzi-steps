@@ -669,8 +669,8 @@ const unit:UnitData = {
           "prompt": "In 老師說的話，你聽懂了嗎？, which word means “understand”?",
           "options": [
             "懂",
-            "聽懂了",
-            "老師"
+            "老師",
+            "的"
           ],
           "answer": "懂",
           "explanation": "懂 (dǒng) means understand."

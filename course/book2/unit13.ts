@@ -636,8 +636,8 @@ const unit:UnitData = {
           "prompt": "In 我想跟主任談一談。, which word means “talk over; discuss”?",
           "options": [
             "談",
-            "談一談",
-            "我"
+            "我",
+            "跟"
           ],
           "answer": "談",
           "explanation": "談 (tán) means talk over; discuss."

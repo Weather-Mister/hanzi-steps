@@ -518,6 +518,30 @@
           "order": 36,
           "title": "Can You Afford It?",
           "path": "course/book2/unit36.ts"
+        },
+        {
+          "id": "book-2-unit-37",
+          "order": 37,
+          "title": "Come to My Place",
+          "path": "course/book2/unit37.ts"
+        },
+        {
+          "id": "book-2-unit-38",
+          "order": 38,
+          "title": "Room for Ten",
+          "path": "course/book2/unit38.ts"
+        },
+        {
+          "id": "book-2-unit-39",
+          "order": 39,
+          "title": "Eat It All Up",
+          "path": "course/book2/unit39.ts"
+        },
+        {
+          "id": "book-2-unit-40",
+          "order": 40,
+          "title": "Easy to Make",
+          "path": "course/book2/unit40.ts"
         }
       ]
     },

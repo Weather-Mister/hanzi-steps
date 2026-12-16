@@ -187,7 +187,7 @@ const unit:UnitData = {
             "be next to"
           ],
           "answer": "be like, resemble",
-          "explanation": "像 (xiàng) means be like or resemble. 這個廟有一點像教堂。 (Zhè ge miào yǒu yìdiǎn xiàng jiàotáng.) means “This temple looks a bit like a church.” You know 好像 (seem) and 一樣 (the same); 像…一樣 means just like."
+          "explanation": "像 (xiàng) means be like or resemble. 這個廟有一點像教堂。 (Zhè ge miào yǒu yìdiǎn xiàng jiàotáng.) means “This temple looks a bit like a church.” You know 好像 (seem) and 一樣 (the same); 像…一樣 means just like. Before a list of examples, 像 means such as: 很多國家，像法國、泰國，都有很多好吃的東西。 (Hěn duō guójiā, xiàng Fǎguó, Tàiguó, dōu yǒu hěn duō hǎochī de dōngxi.) means “Many countries, such as France and Thailand, have lots of good food.”"
         },
         {
           "id": "b2u34-l2-g-xiang-yiyang-explain",
@@ -951,7 +951,7 @@ const unit:UnitData = {
             "be next to"
           ],
           "answer": "be like, resemble",
-          "explanation": "像 (xiàng) means be like or resemble. 這個廟有一點像教堂。 (Zhè ge miào yǒu yìdiǎn xiàng jiàotáng.) means “This temple looks a bit like a church.” You know 好像 (seem) and 一樣 (the same); 像…一樣 means just like."
+          "explanation": "像 (xiàng) means be like or resemble. 這個廟有一點像教堂。 (Zhè ge miào yǒu yìdiǎn xiàng jiàotáng.) means “This temple looks a bit like a church.” You know 好像 (seem) and 一樣 (the same); 像…一樣 means just like. Before a list of examples, 像 means such as: 很多國家，像法國、泰國，都有很多好吃的東西。 (Hěn duō guójiā, xiàng Fǎguó, Tàiguó, dōu yǒu hěn duō hǎochī de dōngxi.) means “Many countries, such as France and Thailand, have lots of good food.”"
         },
         {
           "id": "b2u34-l7-vocab-3",
@@ -1163,7 +1163,7 @@ const unit:UnitData = {
       "meaning": "be like, resemble",
       "lessonId": "b2u34-l2-lesson",
       "core": true,
-      "note": "像 (xiàng) means be like or resemble. 這個廟有一點像教堂。 (Zhè ge miào yǒu yìdiǎn xiàng jiàotáng.) means “This temple looks a bit like a church.” You know 好像 (seem) and 一樣 (the same); 像…一樣 means just like."
+      "note": "像 (xiàng) means be like or resemble. 這個廟有一點像教堂。 (Zhè ge miào yǒu yìdiǎn xiàng jiàotáng.) means “This temple looks a bit like a church.” You know 好像 (seem) and 一樣 (the same); 像…一樣 means just like. Before a list of examples, 像 means such as: 很多國家，像法國、泰國，都有很多好吃的東西。 (Hěn duō guójiā, xiàng Fǎguó, Tàiguó, dōu yǒu hěn duō hǎochī de dōngxi.) means “Many countries, such as France and Thailand, have lots of good food.”"
     },
     {
       "text": "潛水",
@@ -1625,7 +1625,7 @@ const unit:UnitData = {
       "text": "像",
       "pinyin": "xiàng",
       "meaning": "be like, resemble",
-      "note": "像 (xiàng) means be like or resemble. 這個廟有一點像教堂。 (Zhè ge miào yǒu yìdiǎn xiàng jiàotáng.) means “This temple looks a bit like a church.” You know 好像 (seem) and 一樣 (the same); 像…一樣 means just like.",
+      "note": "像 (xiàng) means be like or resemble. 這個廟有一點像教堂。 (Zhè ge miào yǒu yìdiǎn xiàng jiàotáng.) means “This temple looks a bit like a church.” You know 好像 (seem) and 一樣 (the same); 像…一樣 means just like. Before a list of examples, 像 means such as: 很多國家，像法國、泰國，都有很多好吃的東西。 (Hěn duō guójiā, xiàng Fǎguó, Tàiguó, dōu yǒu hěn duō hǎochī de dōngxi.) means “Many countries, such as France and Thailand, have lots of good food.”",
       "tokens": [
         "像"
       ],

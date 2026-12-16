@@ -515,8 +515,8 @@ const unit:UnitData = {
           "prompt": "In 這是一件喜事。, which word means “measure word for matters and clothing”?",
           "options": [
             "件",
-            "一件",
-            "這"
+            "這",
+            "是"
           ],
           "answer": "件",
           "explanation": "件 (jiàn) means measure word for matters and clothing."

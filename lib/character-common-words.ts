@@ -578,7 +578,7 @@ export const supplementaryCharacterCommonWords:Record<string,CharacterCommonWord
     {
       "text": "做菜",
       "pinyin": "zuòcài",
-      "meaning": "cook dishes"
+      "meaning": "to cook"
     }
   ],
   "天": [
@@ -3740,7 +3740,7 @@ export const supplementaryCharacterCommonWords:Record<string,CharacterCommonWord
     {
       "text": "出來",
       "pinyin": "chūlái",
-      "meaning": "come out"
+      "meaning": "figure out, make out (result complement)"
     },
     {
       "text": "看起來",
@@ -4319,7 +4319,7 @@ export const supplementaryCharacterCommonWords:Record<string,CharacterCommonWord
     {
       "text": "學期",
       "pinyin": "xuéqí",
-      "meaning": "school term; semester"
+      "meaning": "semester"
     },
     {
       "text": "期待",
@@ -4380,7 +4380,7 @@ export const supplementaryCharacterCommonWords:Record<string,CharacterCommonWord
     {
       "text": "出來",
       "pinyin": "chūlái",
-      "meaning": "come out"
+      "meaning": "figure out, make out (result complement)"
     },
     {
       "text": "出門",
@@ -8568,6 +8568,431 @@ export const supplementaryCharacterCommonWords:Record<string,CharacterCommonWord
       "text": "百貨",
       "pinyin": "bǎihuò",
       "meaning": "general merchandise"
+    }
+  ],
+  "餃": [
+    {
+      "text": "蒸餃",
+      "pinyin": "zhēngjiǎo",
+      "meaning": "steamed dumpling"
+    },
+    {
+      "text": "煎餃",
+      "pinyin": "jiānjiǎo",
+      "meaning": "pan-fried dumpling"
+    },
+    {
+      "text": "餃子館",
+      "pinyin": "jiǎozi guǎn",
+      "meaning": "dumpling restaurant"
+    }
+  ],
+  "脫": [
+    {
+      "text": "脫掉",
+      "pinyin": "tuōdiào",
+      "meaning": "take off"
+    },
+    {
+      "text": "脫水",
+      "pinyin": "tuōshuǐ",
+      "meaning": "dehydrate"
+    },
+    {
+      "text": "擺脫",
+      "pinyin": "bǎituō",
+      "meaning": "get rid of; break free"
+    }
+  ],
+  "鞋": [
+    {
+      "text": "鞋子",
+      "pinyin": "xiézi",
+      "meaning": "shoes"
+    },
+    {
+      "text": "拖鞋",
+      "pinyin": "tuōxié",
+      "meaning": "slippers"
+    },
+    {
+      "text": "球鞋",
+      "pinyin": "qiúxié",
+      "meaning": "sneakers"
+    }
+  ],
+  "捲": [
+    {
+      "text": "捲髮",
+      "pinyin": "juǎnfà",
+      "meaning": "curly hair"
+    },
+    {
+      "text": "蛋捲",
+      "pinyin": "dànjuǎn",
+      "meaning": "egg roll (cookie)"
+    },
+    {
+      "text": "捲尺",
+      "pinyin": "juǎnchǐ",
+      "meaning": "tape measure"
+    }
+  ],
+  "泡": [
+    {
+      "text": "泡茶",
+      "pinyin": "pàochá",
+      "meaning": "make (steep) tea"
+    },
+    {
+      "text": "泡麵",
+      "pinyin": "pàomiàn",
+      "meaning": "instant noodles"
+    },
+    {
+      "text": "泡泡",
+      "pinyin": "pàopao",
+      "meaning": "bubbles"
+    }
+  ],
+  "韓": [
+    {
+      "text": "韓文",
+      "pinyin": "Hánwén",
+      "meaning": "Korean (language)"
+    },
+    {
+      "text": "韓劇",
+      "pinyin": "Hánjù",
+      "meaning": "Korean drama"
+    },
+    {
+      "text": "南韓",
+      "pinyin": "Nánhán",
+      "meaning": "South Korea"
+    }
+  ],
+  "洗": [
+    {
+      "text": "洗澡",
+      "pinyin": "xǐzǎo",
+      "meaning": "take a bath or shower"
+    },
+    {
+      "text": "洗衣機",
+      "pinyin": "xǐyījī",
+      "meaning": "washing machine"
+    },
+    {
+      "text": "洗碗",
+      "pinyin": "xǐwǎn",
+      "meaning": "wash the dishes"
+    }
+  ],
+  "煮": [
+    {
+      "text": "煮飯",
+      "pinyin": "zhǔfàn",
+      "meaning": "cook rice; cook a meal"
+    },
+    {
+      "text": "煮麵",
+      "pinyin": "zhǔmiàn",
+      "meaning": "cook noodles"
+    },
+    {
+      "text": "水煮蛋",
+      "pinyin": "shuǐzhǔdàn",
+      "meaning": "boiled egg"
+    }
+  ],
+  "破": [
+    {
+      "text": "打破",
+      "pinyin": "dǎpò",
+      "meaning": "break; smash"
+    },
+    {
+      "text": "破洞",
+      "pinyin": "pòdòng",
+      "meaning": "hole (in cloth)"
+    },
+    {
+      "text": "破產",
+      "pinyin": "pòchǎn",
+      "meaning": "go bankrupt"
+    }
+  ],
+  "餡": [
+    {
+      "text": "肉餡",
+      "pinyin": "ròuxiàn",
+      "meaning": "meat filling"
+    },
+    {
+      "text": "餡餅",
+      "pinyin": "xiànbǐng",
+      "meaning": "stuffed pancake"
+    },
+    {
+      "text": "豆沙餡",
+      "pinyin": "dòushāxiàn",
+      "meaning": "red bean paste filling"
+    }
+  ],
+  "扁": [
+    {
+      "text": "扁平",
+      "pinyin": "biǎnpíng",
+      "meaning": "flat"
+    },
+    {
+      "text": "扁豆",
+      "pinyin": "biǎndòu",
+      "meaning": "hyacinth bean"
+    },
+    {
+      "text": "壓扁",
+      "pinyin": "yābiǎn",
+      "meaning": "squash flat"
+    }
+  ],
+  "材": [
+    {
+      "text": "教材",
+      "pinyin": "jiàocái",
+      "meaning": "teaching materials"
+    },
+    {
+      "text": "身材",
+      "pinyin": "shēncái",
+      "meaning": "figure; build"
+    },
+    {
+      "text": "木材",
+      "pinyin": "mùcái",
+      "meaning": "timber; wood"
+    }
+  ],
+  "飽": [
+    {
+      "text": "吃飽",
+      "pinyin": "chībǎo",
+      "meaning": "eat one’s fill"
+    },
+    {
+      "text": "飽滿",
+      "pinyin": "bǎomǎn",
+      "meaning": "full; plump"
+    },
+    {
+      "text": "溫飽",
+      "pinyin": "wēnbǎo",
+      "meaning": "enough food and clothing"
+    }
+  ],
+  "鹽": [
+    {
+      "text": "鹽巴",
+      "pinyin": "yánbā",
+      "meaning": "salt"
+    },
+    {
+      "text": "食鹽",
+      "pinyin": "shíyán",
+      "meaning": "table salt"
+    },
+    {
+      "text": "海鹽",
+      "pinyin": "hǎiyán",
+      "meaning": "sea salt"
+    }
+  ],
+  "拌": [
+    {
+      "text": "拌麵",
+      "pinyin": "bànmiàn",
+      "meaning": "noodles mixed with sauce"
+    },
+    {
+      "text": "涼拌",
+      "pinyin": "liángbàn",
+      "meaning": "cold dressed (dish)"
+    },
+    {
+      "text": "攪拌",
+      "pinyin": "jiǎobàn",
+      "meaning": "stir; mix"
+    }
+  ],
+  "椒": [
+    {
+      "text": "胡椒",
+      "pinyin": "hújiāo",
+      "meaning": "pepper (black or white)"
+    },
+    {
+      "text": "青椒",
+      "pinyin": "qīngjiāo",
+      "meaning": "green pepper"
+    },
+    {
+      "text": "花椒",
+      "pinyin": "huājiāo",
+      "meaning": "Sichuan pepper"
+    }
+  ],
+  "鍋": [
+    {
+      "text": "火鍋",
+      "pinyin": "huǒguō",
+      "meaning": "hot pot"
+    },
+    {
+      "text": "炒鍋",
+      "pinyin": "chǎoguō",
+      "meaning": "wok"
+    },
+    {
+      "text": "鍋貼",
+      "pinyin": "guōtiē",
+      "meaning": "potsticker"
+    }
+  ],
+  "筷": [
+    {
+      "text": "公筷",
+      "pinyin": "gōngkuài",
+      "meaning": "serving chopsticks"
+    },
+    {
+      "text": "竹筷",
+      "pinyin": "zhúkuài",
+      "meaning": "bamboo chopsticks"
+    },
+    {
+      "text": "免洗筷",
+      "pinyin": "miǎnxǐkuài",
+      "meaning": "disposable chopsticks"
+    }
+  ],
+  "趁": [
+    {
+      "text": "趁機",
+      "pinyin": "chènjī",
+      "meaning": "take the opportunity"
+    },
+    {
+      "text": "趁早",
+      "pinyin": "chènzǎo",
+      "meaning": "as early as possible"
+    },
+    {
+      "text": "趁熱",
+      "pinyin": "chènrè",
+      "meaning": "while it’s hot"
+    }
+  ],
+  "嚐": [
+    {
+      "text": "品嚐",
+      "pinyin": "pǐncháng",
+      "meaning": "savor; taste"
+    },
+    {
+      "text": "嚐試",
+      "pinyin": "chángshì",
+      "meaning": "try; attempt"
+    },
+    {
+      "text": "嚐鮮",
+      "pinyin": "chángxiān",
+      "meaning": "try something new"
+    }
+  ],
+  "調": [
+    {
+      "text": "空調",
+      "pinyin": "kōngtiáo",
+      "meaning": "air conditioning"
+    },
+    {
+      "text": "調整",
+      "pinyin": "tiáozhěng",
+      "meaning": "adjust"
+    },
+    {
+      "text": "協調",
+      "pinyin": "xiétiáo",
+      "meaning": "coordinate"
+    }
+  ],
+  "玻": [
+    {
+      "text": "玻璃杯",
+      "pinyin": "bōlíbēi",
+      "meaning": "glass (for drinking)"
+    },
+    {
+      "text": "玻璃窗",
+      "pinyin": "bōlíchuāng",
+      "meaning": "glass window"
+    },
+    {
+      "text": "玻璃紙",
+      "pinyin": "bōlízhǐ",
+      "meaning": "cellophane"
+    }
+  ],
+  "璃": [
+    {
+      "text": "琉璃",
+      "pinyin": "liúlí",
+      "meaning": "colored glaze; glass art"
+    },
+    {
+      "text": "玻璃瓶",
+      "pinyin": "bōlípíng",
+      "meaning": "glass bottle"
+    },
+    {
+      "text": "玻璃門",
+      "pinyin": "bōlímén",
+      "meaning": "glass door"
+    }
+  ],
+  "壽": [
+    {
+      "text": "長壽",
+      "pinyin": "chángshòu",
+      "meaning": "long life"
+    },
+    {
+      "text": "壽命",
+      "pinyin": "shòumìng",
+      "meaning": "life span"
+    },
+    {
+      "text": "祝壽",
+      "pinyin": "zhùshòu",
+      "meaning": "celebrate an elder’s birthday"
+    }
+  ],
+  "食": [
+    {
+      "text": "美食",
+      "pinyin": "měishí",
+      "meaning": "fine food"
+    },
+    {
+      "text": "零食",
+      "pinyin": "língshí",
+      "meaning": "snacks"
+    },
+    {
+      "text": "食譜",
+      "pinyin": "shípǔ",
+      "meaning": "recipe"
     }
   ]
 };

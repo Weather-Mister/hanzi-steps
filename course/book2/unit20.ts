@@ -307,7 +307,7 @@ const unit:UnitData = {
           "options": [
             "不得了",
             "喜宴",
-            "得"
+            "熱鬧"
           ],
           "answer": "不得了",
           "explanation": "不得了 (bùdéliǎo) means extremely; terribly."

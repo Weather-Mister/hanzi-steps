@@ -224,8 +224,8 @@ const unit:UnitData = {
           "prompt": "In 她放下皮包，馬上下樓去倒垃圾。, which word means “put down”?",
           "options": [
             "放下",
-            "下",
-            "樓"
+            "樓",
+            "去"
           ],
           "answer": "放下",
           "explanation": "放下 (fàngxià) means put down."

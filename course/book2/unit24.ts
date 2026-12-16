@@ -504,7 +504,7 @@ const unit:UnitData = {
           "options": [
             "長",
             "這件",
-            "長了"
+            "太"
           ],
           "answer": "長",
           "explanation": "長 (cháng) means long."
