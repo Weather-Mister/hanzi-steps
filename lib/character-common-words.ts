@@ -73,7 +73,7 @@ export const supplementaryCharacterCommonWords:Record<string,CharacterCommonWord
     {
       "text": "好處",
       "pinyin": "hǎochù",
-      "meaning": "benefit; advantage"
+      "meaning": "benefit, advantage"
     }
   ],
   "生": [
@@ -551,7 +551,7 @@ export const supplementaryCharacterCommonWords:Record<string,CharacterCommonWord
     {
       "text": "影響",
       "pinyin": "yǐngxiǎng",
-      "meaning": "influence; affect"
+      "meaning": "influence, affect"
     },
     {
       "text": "影子",
@@ -2674,7 +2674,7 @@ export const supplementaryCharacterCommonWords:Record<string,CharacterCommonWord
     {
       "text": "可能",
       "pinyin": "kěnéng",
-      "meaning": "possible; maybe"
+      "meaning": "may, possibly"
     },
     {
       "text": "能力",
@@ -3289,7 +3289,7 @@ export const supplementaryCharacterCommonWords:Record<string,CharacterCommonWord
     {
       "text": "可能",
       "pinyin": "kěnéng",
-      "meaning": "possible; maybe"
+      "meaning": "may, possibly"
     },
     {
       "text": "可愛",
@@ -3962,7 +3962,7 @@ export const supplementaryCharacterCommonWords:Record<string,CharacterCommonWord
     {
       "text": "起來",
       "pinyin": "qǐlái",
-      "meaning": "rise; get up; begin to"
+      "meaning": "get up"
     },
     {
       "text": "起床",
@@ -4698,7 +4698,7 @@ export const supplementaryCharacterCommonWords:Record<string,CharacterCommonWord
     {
       "text": "本來",
       "pinyin": "běnlái",
-      "meaning": "originally; at first"
+      "meaning": "originally, at first"
     },
     {
       "text": "日本",
@@ -8090,6 +8090,108 @@ export const supplementaryCharacterCommonWords:Record<string,CharacterCommonWord
       "text": "車輛",
       "pinyin": "chēliàng",
       "meaning": "vehicles"
+    }
+  ],
+  "叫": [
+    {
+      "text": "叫醒",
+      "pinyin": "jiàoxǐng",
+      "meaning": "wake (someone) up"
+    },
+    {
+      "text": "大叫",
+      "pinyin": "dàjiào",
+      "meaning": "shout; yell"
+    },
+    {
+      "text": "叫好",
+      "pinyin": "jiàohǎo",
+      "meaning": "cheer; applaud"
+    }
+  ],
+  "推": [
+    {
+      "text": "推開",
+      "pinyin": "tuīkāi",
+      "meaning": "push open"
+    },
+    {
+      "text": "推薦",
+      "pinyin": "tuījiàn",
+      "meaning": "recommend"
+    },
+    {
+      "text": "推車",
+      "pinyin": "tuīchē",
+      "meaning": "cart; trolley"
+    }
+  ],
+  "懂": [
+    {
+      "text": "懂事",
+      "pinyin": "dǒngshì",
+      "meaning": "sensible; mature"
+    },
+    {
+      "text": "懂得",
+      "pinyin": "dǒngde",
+      "meaning": "know; understand"
+    },
+    {
+      "text": "看懂",
+      "pinyin": "kàndǒng",
+      "meaning": "understand (by reading)"
+    }
+  ],
+  "腿": [
+    {
+      "text": "大腿",
+      "pinyin": "dàtuǐ",
+      "meaning": "thigh"
+    },
+    {
+      "text": "火腿",
+      "pinyin": "huǒtuǐ",
+      "meaning": "ham"
+    },
+    {
+      "text": "跑腿",
+      "pinyin": "pǎotuǐ",
+      "meaning": "run errands"
+    }
+  ],
+  "借": [
+    {
+      "text": "借用",
+      "pinyin": "jièyòng",
+      "meaning": "borrow and use"
+    },
+    {
+      "text": "借口",
+      "pinyin": "jièkǒu",
+      "meaning": "excuse; pretext"
+    },
+    {
+      "text": "借書證",
+      "pinyin": "jièshūzhèng",
+      "meaning": "library card"
+    }
+  ],
+  "完": [
+    {
+      "text": "完成",
+      "pinyin": "wánchéng",
+      "meaning": "complete; finish"
+    },
+    {
+      "text": "完美",
+      "pinyin": "wánměi",
+      "meaning": "perfect"
+    },
+    {
+      "text": "完好",
+      "pinyin": "wánhǎo",
+      "meaning": "intact; in good condition"
     }
   ]
 };

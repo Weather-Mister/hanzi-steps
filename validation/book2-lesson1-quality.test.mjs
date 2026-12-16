@@ -57,7 +57,9 @@ test('Strict prerequisite learner sees characters and rules before assessed use'
      for(const character of chars(payload))assert.ok(known.has(character),`${step.id}: unintroduced character ${character}`);
      for(const word of owned)if(payload.includes(word)&&!taughtWords.has(word)){
       // 提 appears inside the taught compound 提款機 before the independent verb card.
-      assert.ok(word==='提'&&taughtWords.has('提款機'),`${step.id}: assessed before ${word} was explained`);
+      // 練 appears inside 練習 (Book 2 unit 11) before the standalone verb card in unit 32.
+      const insidePractice=word==='練'&&!payload.replaceAll('練習','').includes('練');
+      assert.ok((word==='提'&&taughtWords.has('提款機'))||insidePractice,`${step.id}: assessed before ${word} was explained`);
      }
     }
    }

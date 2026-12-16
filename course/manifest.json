@@ -470,6 +470,30 @@
           "order": 28,
           "title": "A Clean City",
           "path": "course/book2/unit28.ts"
+        },
+        {
+          "id": "book-2-unit-29",
+          "order": 29,
+          "title": "Didn’t Hear You",
+          "path": "course/book2/unit29.ts"
+        },
+        {
+          "id": "book-2-unit-30",
+          "order": 30,
+          "title": "A Talent for Tai Chi",
+          "path": "course/book2/unit30.ts"
+        },
+        {
+          "id": "book-2-unit-31",
+          "order": 31,
+          "title": "Too Tired to Get Up",
+          "path": "course/book2/unit31.ts"
+        },
+        {
+          "id": "book-2-unit-32",
+          "order": 32,
+          "title": "Keep On Going",
+          "path": "course/book2/unit32.ts"
         }
       ]
     },

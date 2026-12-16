@@ -62,13 +62,20 @@ test('Words are introduced before assessment across unit boundaries, including d
     // 日用 is glossed inside the note as everyday use; the standalone verb 用 (use) is a Book 2 Lesson 6 word (unit 24).
     assert.match(p.note,/日用 describes everyday use/);
     assert.deepEqual(missingTeaching,['用']);
+   }else if(p.text==='聽起來'){
+    // The note names the 起來 half of 聽起來 as part of the frozen unit 2 wording; the standalone verb 起來 (get up) is a Book 2 Lesson 8 word (unit 30).
+    assert.match(p.note,/Put the judgment after 起來; this is not a movement upward/);
+    assert.deepEqual(missingTeaching,['起來']);
    }else assert.deepEqual(missingTeaching,[],`${s.id}: unglossed future vocabulary in teaching`);
   }
   // Unit 2's V起來 rule glosses 看起來 (kàn qǐlái) as one of its own examples; the book lists 看起來 as a word in Lesson 5 (unit 18).
-  if(s.type==='grammar')assert.deepEqual(missing(strings(u.grammarRules[s.grammar]).join(' ')),s.id==='b2u2-l4-g-evaluative-explain'?['看起來']:[],`${s.id}: future vocabulary in grammar examples`);
+  // The same frozen rule names the 起來 ending on its own; 起來 (get up) is a Lesson 8 word (unit 30).
+  if(s.type==='grammar')assert.deepEqual(missing(strings(u.grammarRules[s.grammar]).join(' ')),s.id==='b2u2-l4-g-evaluative-explain'?['起來','看起來']:[],`${s.id}: future vocabulary in grammar examples`);
   if(['select','listen','order'].includes(s.type)){
    const payload=[s.prompt,...(s.options||[]),s.audioText,...(s.tokens||[]),s.type==='order'?u.phrases[s.phrase].text:''].filter(Boolean).join(' ');
-   assert.deepEqual(missing(payload),[],`${s.id}: word assessed before introduction`);
+   // Verb + 起來 (吃起來 tastes) is unit 2's taught evaluative pattern, not the Lesson 8 verb 起來 (get up, unit 30).
+   const evaluative=/[吃聽看]起來/u.test(payload)&&!/(?<![吃聽看])起來/u.test(payload);
+   assert.deepEqual(missing(payload),evaluative&&missing(payload).includes('起來')?['起來']:[],`${s.id}: word assessed before introduction`);
   }
  }
 });

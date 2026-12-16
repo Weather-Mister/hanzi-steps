@@ -38,7 +38,9 @@ for(const r of readingCheckpoints){
     const holidaySplit=token.text==='放'&&['unit-28','unit-43'].includes(r.unitId)&&order.indexOf(index.vocabulary['放假'][3])<=end;
     // 不用 (no need) comes from 不用了; the standalone verb 用 (use) is taught in Book 2 unit 24.
     const noNeed=token.text==='用'&&r.unitId==='unit-47'&&order.indexOf(index.vocabulary['不用了'][3])<=end;
-    assert.ok(clockOne||meetShort||rainVerb||yellowRedup||holidaySplit||noNeed||r.glosses[token.text]?.unfamiliar,`Later word ${token.text} needs explicit support`);
+    // 回去 reads as 回 + 去 beside the known 回來 (every 回 here is followed by 去 or 來); the standalone verb 回 (return to) is taught in Book 2 unit 32.
+    const goBack=token.text==='回'&&['unit-43','unit-46'].includes(r.unitId)&&order.indexOf(index.vocabulary['回來'][3])<=end&&r.lines.every(l=>!/回(?![去來])/u.test(l.text));
+    assert.ok(clockOne||meetShort||rainVerb||yellowRedup||holidaySplit||noNeed||goBack||r.glosses[token.text]?.unfamiliar,`Later word ${token.text} needs explicit support`);
    }
   }
   assert.ok(unknown.size<=3,`Too many unfamiliar characters: ${[...unknown]}`);
