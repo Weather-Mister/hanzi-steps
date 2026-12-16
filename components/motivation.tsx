@@ -1,6 +1,6 @@
 'use client';
 import {useEffect,useRef,useState} from 'react';
-import {ArrowRight,Check,ChevronRight,Flame,Sparkles,Target,Trophy} from 'lucide-react';
+import {ArrowRight,Check,ChevronRight,Flame,PenLine,Sparkles,Trophy} from 'lucide-react';
 import type {Lesson,Session} from '@/lib/curriculum';
 import {streakDays,streakFromDays} from '@/lib/streak';
 
@@ -29,12 +29,14 @@ function hoursLeftToday(now=Date.now()){
 
 function streakLine(streak:Streak|null){
  if(!streak)return {title:'Ready when you are',detail:'One lesson a day builds the habit.'};
- if(streak.practicedToday)return streak.current>1
-  ?{title:`${streak.current}-day streak. Today’s done!`,detail:(()=>{const next=nextStreakMilestone(streak.current);const left=next?next.days-streak.current:0;return next&&left<=7?`${left} more day${left===1?'':'s'} to the ${next.name.toLowerCase()} milestone.`:'Anything more today is a bonus.'})()}
-  :{title:'Day one, done!',detail:'Come back tomorrow to make it two.'};
+ if(streak.practicedToday){
+  if(streak.current<=1)return {title:'Day one done',detail:'Come back tomorrow to make it two.'};
+  const next=nextStreakMilestone(streak.current);const left=next?next.days-streak.current:0;
+  return {title:'Today’s lesson is done',detail:next&&left<=7?`${left} more ${left===1?'day':'days'} to your ${next.days}-day badge.`:`${streak.current} days in a row. Anything more is a bonus.`};
+ }
  if(streak.current>0){
-  const hours=hoursLeftToday();
-  return {title:`Keep your ${streak.current}-day streak going`,detail:hours<=4?`Only ${Math.max(1,Math.floor(hours))} ${Math.max(1,Math.floor(hours))===1?'hour':'hours'} left today. One lesson is enough.`:'One lesson today keeps it alive.'};
+  const hours=Math.max(1,Math.floor(hoursLeftToday()));
+  return {title:`Keep your ${streak.current}-day streak going`,detail:hours<=4?`${hours} ${hours===1?'hour':'hours'} left today. One lesson is enough.`:'One lesson today keeps it alive.'};
  }
  return {title:'Start a streak today',detail:'One lesson is all it takes.'};
 }
@@ -57,8 +59,8 @@ export function TodayCard({streak,nextLesson,nextLessonUnit,resume,loading,learn
  const lit=Boolean(streak&&streak.current>0);
  const done=Boolean(streak?.practicedToday);
  return <section className={`today-card ${lit?'lit':''} ${done?'done':''}`} aria-label="Today">
-  <div className="today-top">
-   <div className="today-flame" aria-hidden="true"><Flame size={30}/><strong>{streak?.current??'–'}</strong></div>
+  <div className="today-head">
+   <div className="today-flame" aria-hidden="true"><Flame size={22}/><strong>{streak?.current??'–'}</strong></div>
    <div className="today-copy">
     <p className="today-title">{line.title}</p>
     <p className="today-detail">{line.detail}</p>
@@ -66,22 +68,18 @@ export function TodayCard({streak,nextLesson,nextLessonUnit,resume,loading,learn
   </div>
   {streak&&<ol className="today-week" aria-label="Study days this week, Monday to Sunday">
    {streak.week.map(day=><li key={day.date} className={`${day.done?'done ':''}${day.today?'today ':''}${day.future?'future':''}`} aria-label={`${day.label}: ${day.done?'practiced':day.today?'today':day.future?'upcoming':'missed'}`}>
-    <span className="today-day-dot">{day.done?<Check size={13} strokeWidth={3.2}/>:null}</span><span className="today-day-label">{day.label.slice(0,1)}</span>
+    <span className="today-day-dot">{day.done?<Check size={12} strokeWidth={3.4}/>:null}</span><span className="today-day-label">{day.label.slice(0,1)}</span>
    </li>)}
   </ol>}
-  <div className="today-actions">
-   {nextLesson?<button className="primary-button today-continue" disabled={loading} onClick={onContinue}>
-    <span className="today-continue-copy"><small>{loading?'Loading progress…':`${resume?'Resume':done?'Keep going':'Continue'} · ${nextLessonUnit}`}</small><strong>{nextLesson.title}</strong></span>
-    <span className="today-continue-chars" lang="zh-Hant-TW" aria-hidden="true">{nextLesson.chars.slice(0,3).join('')}</span>
-    <ArrowRight size={20}/>
-   </button>:<div className="today-finished"><Trophy size={22}/><span>You’ve finished every lesson so far. Daily 10 keeps it all fresh.</span></div>}
-   {dailyReady&&<button className="secondary-button today-daily" disabled={loading} onClick={onDaily}><Sparkles size={18}/>Daily 10 review</button>}
+  {nextLesson?<button className="primary-button today-continue" disabled={loading} onClick={onContinue}>
+   <span className="today-continue-copy"><small>{loading?'Loading progress…':`${resume?'Resume':'Next lesson'} · ${nextLessonUnit}`}</small><strong>{nextLesson.title}</strong></span>
+   <span className="today-continue-chars" lang="zh-Hant-TW" aria-hidden="true">{nextLesson.chars.slice(0,3).join('')}</span>
+   <ArrowRight size={20}/>
+  </button>:<div className="today-finished"><Trophy size={20}/><span>You’ve finished every lesson so far. Daily 10 keeps it all fresh.</span></div>}
+  <div className="today-links">
+   {dailyReady&&<button className="today-chip" disabled={loading} onClick={onDaily}><Sparkles size={16} aria-hidden="true"/>Daily 10 review</button>}
+   <button className="today-chip" onClick={onWall} aria-label={`Character wall: ${learnedCount} of ${totalCharacters} characters learned`}><PenLine size={16} aria-hidden="true"/><span><strong>{learnedCount}</strong> / {totalCharacters} characters</span><ChevronRight size={15} aria-hidden="true"/></button>
   </div>
-  <button className="today-progress" onClick={onWall} aria-label={`${learnedCount} of ${totalCharacters} characters learned. Open your character wall.`}>
-   <Target size={15} aria-hidden="true"/><span><strong>{learnedCount}</strong> / {totalCharacters} characters</span>
-   <span className="today-progress-bar" aria-hidden="true"><span style={{width:`${totalCharacters?Math.min(100,learnedCount/totalCharacters*100):0}%`}}/></span>
-   <span className="today-wall-link">Character wall<ChevronRight size={15}/></span>
-  </button>
  </section>;
 }
 
