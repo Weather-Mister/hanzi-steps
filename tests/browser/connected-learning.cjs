@@ -7,6 +7,8 @@ let server,browser,page;
  for(let i=0;i<100;i++){try{if((await fetch('http://127.0.0.1:4174/hanzi-steps/')).ok)break}catch{}await new Promise(r=>setTimeout(r,200))}
  browser=await chromium.launch({headless:true,args:['--no-sandbox']});
  const {lessons}=await import('../../course/runtime.ts');
+ // With every lesson complete the app opens on the course's last unit; its number labels the unit challenges.
+ const lastUnit=lessons.at(-1).unitId.match(/(\d+)$/)[1];
  const sessions=lessons.map(l=>({id:crypto.randomUUID(),lessonId:l.id,index:l.steps.length,independent:0,assisted:0,complete:true,updatedAt:Date.now()}));
  const ctx=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
  await ctx.addInitScript(s=>{
@@ -96,8 +98,8 @@ let server,browser,page;
  await page.getByRole('button',{name:'Start reading',exact:true}).first().click();await page.getByRole('dialog').waitFor({state:'hidden'});await page.getByRole('heading',{name:'A plan everyone can enjoy',level:1}).waitFor();assert.equal(await page.locator('.reading-walkthrough').count(),0);
  await page.getByRole('button',{name:'Back to the unit',exact:true}).click();
  // Completed units expose both optional unit-scoped challenges side by side on mobile.
- const unitMega=page.getByRole('button',{name:/^Start Unit 4 Mega Challenge$/});
- const unitPinyin=page.getByRole('button',{name:/^Start Unit 4 Pinyin Gauntlet$/});
+ const unitMega=page.getByRole('button',{name:new RegExp(`^Start Unit ${lastUnit} Mega Challenge$`)});
+ const unitPinyin=page.getByRole('button',{name:new RegExp(`^Start Unit ${lastUnit} Pinyin Gauntlet$`)});
  assert.equal(await unitMega.count(),1);assert.equal(await unitPinyin.count(),1);
  const [megaBox,pinyinBox]=await Promise.all([unitMega.boundingBox(),unitPinyin.boundingBox()]);
  assert.ok(megaBox&&pinyinBox);
@@ -105,12 +107,12 @@ let server,browser,page;
  assert.ok(megaBox.x<pinyinBox.x,'Mega Challenge should sit to the left of Pinyin Gauntlet');
  await page.screenshot({path:'test-results/connected-learning/unit-challenges-mobile.png',fullPage:true});
  await unitMega.click();
- await page.getByRole('heading',{name:'Mega Challenge · Unit 4',exact:true}).waitFor();
- await page.getByText('Unit 4 only.',{exact:false}).waitFor();
+ await page.getByRole('heading',{name:`Mega Challenge · Unit ${lastUnit}`,exact:true}).waitFor();
+ await page.getByText(`Unit ${lastUnit} only.`,{exact:false}).waitFor();
  await page.keyboard.press('Escape');
  await unitPinyin.click();
- await page.getByRole('heading',{name:'Pinyin Gauntlet · Unit 4',exact:true}).waitFor();
- await page.getByText('Unit 4 only.',{exact:false}).waitFor();
+ await page.getByRole('heading',{name:`Pinyin Gauntlet · Unit ${lastUnit}`,exact:true}).waitFor();
+ await page.getByText(`Unit ${lastUnit} only.`,{exact:false}).waitFor();
  await page.keyboard.press('Escape');
  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
  // Every third unit block exposes a compact cumulative reading encounter without changing course progress.
