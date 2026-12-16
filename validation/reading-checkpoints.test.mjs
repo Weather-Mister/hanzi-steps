@@ -31,8 +31,22 @@ for(const r of readingCheckpoints){
    const canonical=index.vocabulary[token.text];
    if(canonical&&order.indexOf(canonical[3])>end){
     const clockOne=token.text==='一點'&&r.unitId==='unit-22';
+    const meetShort=token.text==='見'&&r.unitId==='unit-22'&&order.indexOf(index.vocabulary['見面'][3])<=end;
     const rainVerb=token.text==='下'&&r.unitId==='unit-44'&&order.indexOf(index.vocabulary['下雨'][3])<=end;
-    assert.ok(clockOne||rainVerb||r.glosses[token.text]?.unfamiliar,`Later word ${token.text} needs explicit support`);
+    const yellowRedup=token.text==='黃'&&r.unitId==='unit-30'&&order.indexOf(index.vocabulary['黃色'][3])<=end;
+    // 放…假 splits the known separable verb 放假; the standalone verb 放 (put) is taught in Book 2 unit 23.
+    const holidaySplit=token.text==='放'&&['unit-28','unit-43'].includes(r.unitId)&&order.indexOf(index.vocabulary['放假'][3])<=end;
+    // 不用 (no need) comes from 不用了; the standalone verb 用 (use) is taught in Book 2 unit 24.
+    const noNeed=token.text==='用'&&r.unitId==='unit-47'&&order.indexOf(index.vocabulary['不用了'][3])<=end;
+    // 回去 reads as 回 + 去 beside the known 回來 (every 回 here is followed by 去 or 來); the standalone verb 回 (return to) is taught in Book 2 unit 32.
+    const goBack=token.text==='回'&&['unit-43','unit-46'].includes(r.unitId)&&order.indexOf(index.vocabulary['回來'][3])<=end&&r.lines.every(l=>!/回(?![去來])/u.test(l.text));
+    // 又…又… (both … and) is known from unit 24, and every 又 here sits inside it; the standalone adverb 又 (again) is taught in Book 2 unit 42.
+    const bothAnd=token.text==='又'&&order.indexOf(index.vocabulary['又…又…'][3])<=end&&r.lines.every(l=>!/又/u.test(l.text.replace(/又[^又，。！？、]{1,3}又/gu,'')));
+    // 買票 reads 票 as the ticket of the known 車票; the standalone noun 票 is taught in Book 2 unit 41.
+    const ticket=token.text==='票'&&r.unitId==='unit-28'&&order.indexOf(index.vocabulary['車票'][3])<=end;
+    // 快要…了 (be about to) is taught as grammar in unit 43 (u43-imminent); the word card 快要 comes later, in Book 2 unit 53.
+    const aboutTo=token.text==='快要'&&order.indexOf('unit-43')<=end&&order.indexOf('unit-43')>=0;
+    assert.ok(clockOne||meetShort||rainVerb||yellowRedup||holidaySplit||noNeed||goBack||bothAnd||ticket||aboutTo||r.glosses[token.text]?.unfamiliar,`Later word ${token.text} needs explicit support`);
    }
   }
   assert.ok(unknown.size<=3,`Too many unfamiliar characters: ${[...unknown]}`);

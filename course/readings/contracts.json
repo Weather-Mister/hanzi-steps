@@ -477,6 +477,12 @@
           "點"
         ],
         "note": "Clock time, not the later small-degree lexical sense; u21-clock-time."
+      },
+      "見": {
+        "sourceWords": [
+          "見面"
+        ],
+        "note": "Short for 見面 in 四點見 (see you at four); the standalone verb card comes in Book 2 unit 6."
       }
     }
   },
@@ -1228,6 +1234,13 @@
           "下雨"
         ],
         "note": "Separated rain verb in 下了…的雨, not the later directional word; u43-completed-duration."
+      },
+      "快要": {
+        "sourceWords": [
+          "快",
+          "要"
+        ],
+        "note": "快要…了 (be about to), taught with the soon sense of 快 and the about-to sense of 要 in unit 43 (u43-imminent); 快要 gets its own word card later, in Book 2 unit 53."
       }
     }
   },
@@ -2899,6 +2912,14 @@
         "。"
       ]
     ],
+    "contextualForms": {
+      "又": {
+        "sourceWords": [
+          "又…又…"
+        ],
+        "note": "Part of 又…又… (both … and), taught in unit 24; the standalone adverb 又 (again) is a later word, taught in Book 2 unit 42."
+      }
+    },
     "grammarIds": [
       "u29-calendar-date",
       "u29-yaoshi-jiu",
@@ -3662,6 +3683,14 @@
         "。"
       ]
     ],
+    "contextualForms": {
+      "用": {
+        "sourceWords": [
+          "不用了"
+        ],
+        "note": "Part of 不用 (no need), as in 不用了 from this unit; the standalone verb 用 (use) is a later word, taught in Book 2 unit 24."
+      }
+    },
     "grammarIds": [
       "u47-vle-jiu",
       "u46-noncommittal-question-words",
@@ -3969,6 +3998,14 @@
         "。"
       ]
     ],
+    "contextualForms": {
+      "又": {
+        "sourceWords": [
+          "又…又…"
+        ],
+        "note": "Part of 又…又… (both … and), taught in unit 24; the standalone adverb 又 (again) is a later word, taught in Book 2 unit 42."
+      }
+    },
     "grammarIds": [
       "u24-zuo-transport",
       "u24-gen-company",
@@ -4097,6 +4134,14 @@
         "。"
       ]
     ],
+    "contextualForms": {
+      "黃": {
+        "sourceWords": [
+          "黃色"
+        ],
+        "note": "The color yellow from 黃色, reduplicated in 黃黃的; the surname 黃 (Huáng) is a later word, taught in Book 2 unit 16."
+      }
+    },
     "grammarIds": [
       "u30-ba-guess",
       "u30-vv-kan",

@@ -11,6 +11,9 @@ const hash=v=>createHash('sha256').update(JSON.stringify(v)).digest('hex');
 const selected=new Map(fixture.items.map(r=>[r.stepId,r]));
 const embeddedReadingChecks=new Set(['u12-challenge-reading-21','u18-review-reading-20','u24-review-reading-20','u30-review-reading-23','u36-review-reading-28','u42-review-reading-26','u48-review-reading-59']);
 const han=text=>[...new Set([...text].filter(c=>/\p{Script=Han}/u.test(c)))];
+// Greedy longest-match segmentation, so a word is found only where it is read as a word: 特別的 is 特別 + 的, not 別的.
+const segmentationVocabulary=[...new Set(modules.flatMap(m=>(m.newVocabulary||[]).map(v=>v.text)))].sort((a,b)=>b.length-a.length);
+function segmentWords(text){const found=new Set();for(const run of text.match(/\p{Script=Han}+/gu)||[]){let i=0;while(i<run.length){const word=segmentationVocabulary.find(w=>run.startsWith(w,i));if(word){found.add(word);i+=word.length;}else i++;}}return found;}
 const canonicalMultiCharLexemes=[...new Set(
  modules.flatMap(m=>(m.newVocabulary||[]).map(v=>v.text))
 )].filter(word=>[...word].filter(c=>/\p{Script=Han}/u.test(c)).length>1);
@@ -55,8 +58,9 @@ test('mixed questions use already explained words, characters and grammar, inclu
     assert.ok(s.explanation.length>=40,s.id+' needs corrective feedback');
     const payload=[s.prompt,...s.options,s.explanation].join(' ');
     assert.deepEqual(han(payload).filter(ch=>!taughtText.includes(ch)),[],s.id+': unseen character');
+    const segmented=segmentWords(payload);
     for(const word of canonicalMultiCharLexemes){
-     if(payload.includes(word))assert.ok(taughtText.includes(word),s.id+': canonical multi-character word used before explanation: '+word);
+     if(segmented.has(word))assert.ok(taughtText.includes(word),s.id+': canonical multi-character word used before explanation: '+word);
     }
     for(const word of record.current)assert.ok(taughtText.includes(word),s.id+': target not explained: '+word);
     for(const word of record.review)assert.ok(priorText.includes(word),s.id+': review not taught in an earlier unit: '+word);

@@ -63,8 +63,12 @@ test('shared examples move older grammar into later Book 1 and Book 2 contexts',
 
 test('all reviewed usages are retrievable and family clues never create canonical characters',()=>{
  for(const u of usageLinks){const q=knowledgeQuestions(all,isolate('usage:'+u.id),u.id,1,now)[0];assert.equal(q?.item.id,'usage:'+u.id);}
- assert.equal(characters['青'],undefined);assert.equal(characters['份'],undefined);assert.equal(characters['診'],undefined);
- for(const c of knowledgeConcepts)assert.ok(!c.words.includes('份')&&!c.words.includes('診'));
+ assert.equal(characters['診'],undefined);
+ // 青 is taught from its own card in Book 2 unit 46 (Lesson 12, 青菜), not created by a family clue.
+ assert.equal(characters['青']?.example?.text,'青菜');
+ // 份 is taught in Book 2 unit 15 (Book 2 Lesson 4), never by a Book 1 family clue.
+ assert.ok(characters['份']);for(const f of characterFamilies)assert.ok(!JSON.stringify(f).includes('份'));
+ for(const c of knowledgeConcepts)assert.ok(!c.words.includes('診'));
 });
 
 test('scaffolding fades separately from recognition, pinyin and handwriting; cooldown respects due dates',()=>{

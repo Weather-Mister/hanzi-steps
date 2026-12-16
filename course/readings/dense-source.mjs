@@ -213,3 +213,9 @@ export const denseSpecs=[
  q('Why does Lin decline Mei’s company?',['He decides not to go','Another friend is coming to accompany him','He is already at the pharmacy','He has no insurance'],1,[7],'Lin says another friend will accompany him, so Mei’s help is unnecessary. He does not cancel the health-center plan.')
  ],['Separate a symptom report from a question and from a diagnosis the passage never provides.','In a future sequence, V了…就… can describe what will happen after completing an action, not what has already happened.']),
 ];
+// Reviewed contextual forms: a known word's sense used in a form that is also a later canonical word.
+const contextualForms={
+ 29:{'又':{sourceWords:['又…又…'],note:'Part of 又…又… (both … and), taught in unit 24; the standalone adverb 又 (again) is a later word, taught in Book 2 unit 42.'}},
+ 47:{'用':{sourceWords:['不用了'],note:'Part of 不用 (no need), as in 不用了 from this unit; the standalone verb 用 (use) is a later word, taught in Book 2 unit 24.'}},
+};
+for(const spec of denseSpecs)if(contextualForms[spec.unit])spec.contextualForms=contextualForms[spec.unit];

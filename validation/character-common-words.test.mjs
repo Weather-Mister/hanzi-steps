@@ -37,7 +37,7 @@ test('common-word references are valid, curated, and progression-neutral',()=>{
 });
 
 
-test('the current course character audit leaves only the standalone interjection 喂 without a richer reference path',()=>{
+test('the current course character audit leaves only the standalone interjections 喂, 噢, 欸 and the particle 喔 without a richer reference path',()=>{
  const courseChars=Object.keys(courseIndex.characters);
  const courseWords=Object.keys(courseIndex.vocabulary);
  const uncovered=courseChars.filter(char=>
@@ -45,7 +45,8 @@ test('the current course character audit leaves only the standalone interjection
   !supplementaryCharacterMeanings[char]?.length&&
   !courseWords.some(word=>word!==char&&word.includes(char))
  );
- assert.deepEqual(uncovered,['喂']);
+ // 喔 (ō, unit 50) is a sentence-final particle with no common compound to show.
+ assert.deepEqual(uncovered,['喂','噢','欸','喔']);
  assert.ok(courseChars.length>=486);
 });
 

@@ -326,6 +326,342 @@
           "order": 4,
           "title": "Near the Noodle Shop",
           "path": "course/book2/unit04.ts"
+        },
+        {
+          "id": "book-2-unit-5",
+          "order": 5,
+          "title": "Meet at the Computer Show",
+          "path": "course/book2/unit05.ts"
+        },
+        {
+          "id": "book-2-unit-6",
+          "order": 6,
+          "title": "Take the MRT Instead",
+          "path": "course/book2/unit06.ts"
+        },
+        {
+          "id": "book-2-unit-7",
+          "order": 7,
+          "title": "Flying into Taipei",
+          "path": "course/book2/unit07.ts"
+        },
+        {
+          "id": "book-2-unit-8",
+          "order": 8,
+          "title": "An Island in the East",
+          "path": "course/book2/unit08.ts"
+        },
+        {
+          "id": "book-2-unit-9",
+          "order": 9,
+          "title": "Exam Morning",
+          "path": "course/book2/unit09.ts"
+        },
+        {
+          "id": "book-2-unit-10",
+          "order": 10,
+          "title": "Only Half a Year",
+          "path": "course/book2/unit10.ts"
+        },
+        {
+          "id": "book-2-unit-11",
+          "order": 11,
+          "title": "I Remember Now",
+          "path": "course/book2/unit11.ts"
+        },
+        {
+          "id": "book-2-unit-12",
+          "order": 12,
+          "title": "Learn Chinese Anywhere",
+          "path": "course/book2/unit12.ts"
+        },
+        {
+          "id": "book-2-unit-13",
+          "order": 13,
+          "title": "Tell Me About Yourself",
+          "path": "course/book2/unit13.ts"
+        },
+        {
+          "id": "book-2-unit-14",
+          "order": 14,
+          "title": "Besides French",
+          "path": "course/book2/unit14.ts"
+        },
+        {
+          "id": "book-2-unit-15",
+          "order": 15,
+          "title": "How Is the Pay Worked Out?",
+          "path": "course/book2/unit15.ts"
+        },
+        {
+          "id": "book-2-unit-16",
+          "order": 16,
+          "title": "The Interview Went Smoothly",
+          "path": "course/book2/unit16.ts"
+        },
+        {
+          "id": "book-2-unit-17",
+          "order": 17,
+          "title": "Congratulations!",
+          "path": "course/book2/unit17.ts"
+        },
+        {
+          "id": "book-2-unit-18",
+          "order": 18,
+          "title": "The Groom in the White Suit",
+          "path": "course/book2/unit18.ts"
+        },
+        {
+          "id": "book-2-unit-19",
+          "order": 19,
+          "title": "A Good Day for a Wedding",
+          "path": "course/book2/unit19.ts"
+        },
+        {
+          "id": "book-2-unit-20",
+          "order": 20,
+          "title": "Laughing and Joking",
+          "path": "course/book2/unit20.ts"
+        },
+        {
+          "id": "book-2-unit-21",
+          "order": 21,
+          "title": "Moving Closer to School",
+          "path": "course/book2/unit21.ts"
+        },
+        {
+          "id": "book-2-unit-22",
+          "order": 22,
+          "title": "What Kind of Place?",
+          "path": "course/book2/unit22.ts"
+        },
+        {
+          "id": "book-2-unit-23",
+          "order": 23,
+          "title": "Leave It at My Place",
+          "path": "course/book2/unit23.ts"
+        },
+        {
+          "id": "book-2-unit-24",
+          "order": 24,
+          "title": "Quieter, and Cheaper Too",
+          "path": "course/book2/unit24.ts"
+        },
+        {
+          "id": "book-2-unit-25",
+          "order": 25,
+          "title": "Garbage Night",
+          "path": "course/book2/unit25.ts"
+        },
+        {
+          "id": "book-2-unit-26",
+          "order": 26,
+          "title": "Chasing the Garbage Truck",
+          "path": "course/book2/unit26.ts"
+        },
+        {
+          "id": "book-2-unit-27",
+          "order": 27,
+          "title": "Music in the Street",
+          "path": "course/book2/unit27.ts"
+        },
+        {
+          "id": "book-2-unit-28",
+          "order": 28,
+          "title": "A Clean City",
+          "path": "course/book2/unit28.ts"
+        },
+        {
+          "id": "book-2-unit-29",
+          "order": 29,
+          "title": "Didn’t Hear You",
+          "path": "course/book2/unit29.ts"
+        },
+        {
+          "id": "book-2-unit-30",
+          "order": 30,
+          "title": "A Talent for Tai Chi",
+          "path": "course/book2/unit30.ts"
+        },
+        {
+          "id": "book-2-unit-31",
+          "order": 31,
+          "title": "Too Tired to Get Up",
+          "path": "course/book2/unit31.ts"
+        },
+        {
+          "id": "book-2-unit-32",
+          "order": 32,
+          "title": "Keep On Going",
+          "path": "course/book2/unit32.ts"
+        },
+        {
+          "id": "book-2-unit-33",
+          "order": 33,
+          "title": "Spring Break in Thailand",
+          "path": "course/book2/unit33.ts"
+        },
+        {
+          "id": "book-2-unit-34",
+          "order": 34,
+          "title": "Just Like France",
+          "path": "course/book2/unit34.ts"
+        },
+        {
+          "id": "book-2-unit-35",
+          "order": 35,
+          "title": "Beautiful Beyond Words",
+          "path": "course/book2/unit35.ts"
+        },
+        {
+          "id": "book-2-unit-36",
+          "order": 36,
+          "title": "Can You Afford It?",
+          "path": "course/book2/unit36.ts"
+        },
+        {
+          "id": "book-2-unit-37",
+          "order": 37,
+          "title": "Come to My Place",
+          "path": "course/book2/unit37.ts"
+        },
+        {
+          "id": "book-2-unit-38",
+          "order": 38,
+          "title": "Room for Ten",
+          "path": "course/book2/unit38.ts"
+        },
+        {
+          "id": "book-2-unit-39",
+          "order": 39,
+          "title": "Eat It All Up",
+          "path": "course/book2/unit39.ts"
+        },
+        {
+          "id": "book-2-unit-40",
+          "order": 40,
+          "title": "Easy to Make",
+          "path": "course/book2/unit40.ts"
+        },
+        {
+          "id": "book-2-unit-41",
+          "order": 41,
+          "title": "Where to Go on Holiday",
+          "path": "course/book2/unit41.ts"
+        },
+        {
+          "id": "book-2-unit-42",
+          "order": 42,
+          "title": "Taichung on the Way",
+          "path": "course/book2/unit42.ts"
+        },
+        {
+          "id": "book-2-unit-43",
+          "order": 43,
+          "title": "Watch Your Wallet",
+          "path": "course/book2/unit43.ts"
+        },
+        {
+          "id": "book-2-unit-44",
+          "order": 44,
+          "title": "A Trip Worth Taking",
+          "path": "course/book2/unit44.ts"
+        },
+        {
+          "id": "book-2-unit-45",
+          "order": 45,
+          "title": "A New Vegetarian Place",
+          "path": "course/book2/unit45.ts"
+        },
+        {
+          "id": "book-2-unit-46",
+          "order": 46,
+          "title": "Greasy Food Makes You Fat",
+          "path": "course/book2/unit46.ts"
+        },
+        {
+          "id": "book-2-unit-47",
+          "order": 47,
+          "title": "Not Every Meal",
+          "path": "course/book2/unit47.ts"
+        },
+        {
+          "id": "book-2-unit-48",
+          "order": 48,
+          "title": "The Simpler the Better",
+          "path": "course/book2/unit48.ts"
+        },
+        {
+          "id": "book-2-unit-49",
+          "order": 49,
+          "title": "My Phone Is Missing",
+          "path": "course/book2/unit49.ts"
+        },
+        {
+          "id": "book-2-unit-50",
+          "order": 50,
+          "title": "Don’t Lose It Again",
+          "path": "course/book2/unit50.ts"
+        },
+        {
+          "id": "book-2-unit-51",
+          "order": 51,
+          "title": "Life on the Internet",
+          "path": "course/book2/unit51.ts"
+        },
+        {
+          "id": "book-2-unit-52",
+          "order": 52,
+          "title": "Face to Face",
+          "path": "course/book2/unit52.ts"
+        },
+        {
+          "id": "book-2-unit-53",
+          "order": 53,
+          "title": "Leaving Soon",
+          "path": "course/book2/unit53.ts"
+        },
+        {
+          "id": "book-2-unit-54",
+          "order": 54,
+          "title": "Even Foreigners",
+          "path": "course/book2/unit54.ts"
+        },
+        {
+          "id": "book-2-unit-55",
+          "order": 55,
+          "title": "Learning Chinese",
+          "path": "course/book2/unit55.ts"
+        },
+        {
+          "id": "book-2-unit-56",
+          "order": 56,
+          "title": "Going Home to Teach",
+          "path": "course/book2/unit56.ts"
+        },
+        {
+          "id": "book-2-unit-57",
+          "order": 57,
+          "title": "New Year’s Eve Dinner",
+          "path": "course/book2/unit57.ts"
+        },
+        {
+          "id": "book-2-unit-58",
+          "order": 58,
+          "title": "Red Envelopes",
+          "path": "course/book2/unit58.ts"
+        },
+        {
+          "id": "book-2-unit-59",
+          "order": 59,
+          "title": "Getting Ready for the New Year",
+          "path": "course/book2/unit59.ts"
+        },
+        {
+          "id": "book-2-unit-60",
+          "order": 60,
+          "title": "New Year Visits",
+          "path": "course/book2/unit60.ts"
         }
       ]
     },
