@@ -3,7 +3,7 @@ import {useEffect,useState} from 'react';
 import {Check,Flame,Trophy} from 'lucide-react';
 import {Dialog,DialogContent,DialogDescription,DialogTitle} from '@/components/ui/dialog';
 import type {Session} from '@/lib/curriculum';
-import {completionTimestamp,streakFromDays,taipeiDay} from '@/lib/streak';
+import {streakDays,streakFromDays} from '@/lib/streak';
 
 type Streak=ReturnType<typeof streakFromDays>;
 export function StreakSummary({streak}:{streak:Streak}){
@@ -23,8 +23,8 @@ export function StreakSummary({streak}:{streak:Streak}){
  </>;
 }
 
-type Props={studyDays:string[]|null;sessions:Session[];loading:boolean;loadError:string;needsSignIn:boolean;saveState:'saved'|'saving'|'error';onRetry:()=>void};
-export function StreakCounter({studyDays,sessions,loading,loadError,needsSignIn,saveState,onRetry}:Props){
+type Props={studyDays:string[]|null;sessions:Session[];unsynced:Session[];loading:boolean;loadError:string;needsSignIn:boolean;saveState:'saved'|'saving'|'error';onRetry:()=>void};
+export function StreakCounter({studyDays,sessions,unsynced,loading,loadError,needsSignIn,saveState,onRetry}:Props){
  const [open,setOpen]=useState(false),[now,setNow]=useState<number|null>(null);
  useEffect(()=>{
   const tick=()=>setNow(Date.now());tick();
@@ -33,7 +33,7 @@ export function StreakCounter({studyDays,sessions,loading,loadError,needsSignIn,
   window.addEventListener('focus',tick);document.addEventListener('visibilitychange',visible);
   return()=>{window.clearInterval(timer);window.removeEventListener('focus',tick);document.removeEventListener('visibilitychange',visible)};
  },[]);
- const days=studyDays??(needsSignIn&&now!==null?sessions.filter(s=>s.complete).map(s=>taipeiDay(completionTimestamp(s.updatedAt,now))):null);
+ const days=now===null?null:streakDays(studyDays,sessions,unsynced,needsSignIn,now);
  const ready=now!==null&&days!==null;
  const streak=streakFromDays(days||[],now??0);
  const unavailable=!loading&&!ready;

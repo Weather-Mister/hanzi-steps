@@ -79,7 +79,7 @@ Source: printed pp. 302–303 / PDF pp. 329–330.
 | **B1L14-V009** | 父母 | fùmǔ | N | parents |
 | **B1L14-V010** | 冬天 | dōngtiān | N | winter (season) |
 | **B1L14-V011** | 明年 | míngnián | N | next year |
-| **B1L14-V012** | 秋天 | qiūntiān | N | autumn (season) |
+| **B1L14-V012** | 秋天 | qiūtiān | N | autumn (season) |
 | **B1L14-V013** | 紅葉 | hóngyè | N | red maple leaves |
 | **B1L14-V014** | 只 | zhǐ | Adv | only; merely |
 | **B1L14-V015** | 玉山 | Yùshān | Name | Yu Shan (Mount Jade), tallest mountain in central Taiwan |

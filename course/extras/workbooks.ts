@@ -81,7 +81,7 @@ export function buildWorkbookLessons(kind:'clothing'|'fruits',words:ExtraWord[])
   const wearing=[
    ...sentence('extra-clothing-wear-shirt',words,['我','穿','一','件','T恤'],'Wǒ chuān yí jiàn T xù.','I wear a T-shirt.','穿 is used for garments and footwear: tops, trousers, dresses, shoes, and swimsuits.'),
    ...sentence('extra-clothing-wear-hat',words,['我','戴','一','頂','帽子'],'Wǒ dài yì dǐng màozi.','I wear a hat.','戴 is used for accessories: hats, gloves, scarves, and eyeglasses.'),
-   ...sentence('extra-clothing-carry',words,['我','背','一','個','背包'],'Wǒ bēi yí ge bèibāo.','I carry a backpack on my back.','The verb 背 is bēi; the noun 背包 is bèibāo. Learn the readings in their full contexts.'),
+   ...sentence('extra-clothing-carry',words,['我','背','一','個','背包'],'Wǒ bēi yí ge bēibāo.','I carry a backpack on my back.','Both 背 here are first-tone bēi: the verb 背 and the noun 背包 bēibāo.'),
    question('extra-clothing-wear-q1',get('sneakers'),'Which verb means wear in the sports-shoe example?',['穿','戴','背'],'穿','Use 穿 for footwear. 戴 is for accessories; 背 is for carrying on the back.'),
    question('extra-clothing-wear-q2',get('glasses'),'Which verb means wear for eyeglasses?',['穿','戴','背'],'戴','Eyeglasses are worn with 戴.'),
    ...write('extra-clothing-wear-glyphs',get('tshirt'),['穿','戴','背']),

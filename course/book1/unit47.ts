@@ -2052,7 +2052,7 @@ const unit:UnitData = {
     },
     "u47-confirm-doctor": {
       "text": "你真的不去看病嗎？",
-      "pinyin": "Nǐ zhēnde bù qù kànbìng ma?",
+      "pinyin": "Nǐ zhēnde bú qù kànbìng ma?",
       "meaning": "Are you really not going to see a doctor?",
       "note": "真的 asks whether the refusal really holds. 不去看病 is not going to see a doctor, and 嗎 turns the whole statement into a confirmation question.",
       "tokens": [
@@ -2061,7 +2061,7 @@ const unit:UnitData = {
     },
     "u47-d2t01-07-integrated": {
       "text": "A：你怎麼了？臉色這麼難看。\nB：昨天晚上肚子很不舒服，吃了東西就吐，還吐了好幾次。\nA：你這麼不舒服，我陪你去看病，好不好？\nB：不用了。我在臺灣沒有健康保險。\nA：那麼，我陪你去學校的健康中心。那裡的醫生很好，對學生也很客氣。\nB：謝謝你。我想去藥局買藥就好了。\nA：你真的不去看病嗎？",
-      "pinyin": "A: Nǐ zěnme le? Liǎnsè zhème nánkàn. / B: Zuótiān wǎnshang dùzi hěn bù shūfu, chī le dōngxi jiù tù, hái tù le hǎo jǐ cì. / A: Nǐ zhème bù shūfu, wǒ péi nǐ qù kànbìng, hǎo bu hǎo? / B: Búyòng le. Wǒ zài Táiwān méiyǒu jiànkāng bǎoxiǎn. / A: Nàme, wǒ péi nǐ qù xuéxiào de jiànkāng zhōngxīn. Nàlǐ de yīshēng hěn hǎo, duì xuéshēng yě hěn kèqi. / B: Xièxie nǐ. Wǒ xiǎng qù yàojú mǎi yào jiù hǎo le. / A: Nǐ zhēnde bù qù kànbìng ma?",
+      "pinyin": "A: Nǐ zěnme le? Liǎnsè zhème nánkàn. / B: Zuótiān wǎnshang dùzi hěn bù shūfu, chī le dōngxi jiù tù, hái tù le hǎo jǐ cì. / A: Nǐ zhème bù shūfu, wǒ péi nǐ qù kànbìng, hǎo bu hǎo? / B: Búyòng le. Wǒ zài Táiwān méiyǒu jiànkāng bǎoxiǎn. / A: Nàme, wǒ péi nǐ qù xuéxiào de jiànkāng zhōngxīn. Nàlǐ de yīshēng hěn hǎo, duì xuéshēng yě hěn kèqi. / B: Xièxie nǐ. Wǒ xiǎng qù yàojú mǎi yào jiù hǎo le. / A: Nǐ zhēnde bú qù kànbìng ma?",
       "meaning": "A cumulative health exchange with generic speaker roles.",
       "note": "Cumulative replay. Proper names are replaced by generic roles and direct-address 妳 is normalized to learner-known 你; no proper-name glyph is assessed.",
       "tokens": [

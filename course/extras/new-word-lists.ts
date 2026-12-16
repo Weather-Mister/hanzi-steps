@@ -45,7 +45,7 @@ const countries:Entry[]=[
  ['country-germany','德國','Déguó','Germany','德國 is Germany; 德國人 means a German person.'],
  ['country-italy','義大利','Yìdàlì','Italy','義大利 is the standard Taiwan name. 意大利 is another regional spelling.'],
  ['country-spain','西班牙','Xībānyá','Spain','A transliterated name. Learn the whole word; do not translate its characters literally.'],
- ['country-turkey','土耳其','Tǔěrqí','Türkiye; Turkey','土耳其 names Türkiye. Its last syllable is qí, with second tone.'],
+ ['country-turkey','土耳其','Tǔ\'ěrqí','Türkiye; Turkey','土耳其 names Türkiye. Its last syllable is qí, with second tone.'],
  ['country-greece','希臘','Xīlà','Greece','Keep the Traditional character 臘. Learn the name as a whole.'],
  ['country-australia','澳洲','Àozhōu','Australia','澳洲 is the common Taiwan name for Australia; 澳大利亞 is also used. 澳洲 here is not all of Oceania.'],
  ['country-new-zealand','紐西蘭','Niǔxīlán','New Zealand','紐西蘭 is the standard Taiwan name. 新西蘭 is another regional name.'],

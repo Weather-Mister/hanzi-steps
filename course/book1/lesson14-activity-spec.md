@@ -85,7 +85,7 @@ These exact forms receive one canonical first-teaching row and normal Search/Meg
 | 春天 | chūntiān | spring | u42-spring-winter |
 | 冬天 | dōngtiān | winter | u42-spring-winter |
 | 夏天 | xiàtiān | summer | u42-summer-autumn |
-| 秋天 | qiūntiān | autumn | u42-summer-autumn |
+| 秋天 | qiūtiān | autumn | u42-summer-autumn |
 | 雨 | yǔ | rain | u42-rain |
 | 下雨 | xiàyǔ | to rain | u42-rain |
 

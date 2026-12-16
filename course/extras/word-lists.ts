@@ -140,13 +140,13 @@ export const moreClothingWords:ExtraWord[]=[
   {
     "id": "backpack",
     "text": "背包",
-    "pinyin": "bèibāo",
+    "pinyin": "bēibāo",
     "meaning": "backpack",
     "measure": "個",
     "measurePinyin": "ge",
     "counted": "一個背包",
-    "countedPinyin": "yí ge bèibāo",
-    "note": "背 is bèi in the noun 背包, but bēi in the verb 背, to carry on the back.",
+    "countedPinyin": "yí ge bēibāo",
+    "note": "背 is first-tone bēi in 背包, the same as the verb 背, to carry on the back.",
     "glyphNotes": [
       "背: recognize it inside 背包.",
       "包: recognize it inside 背包."

@@ -53,7 +53,7 @@ function InputQuestion({question,onAnswer}:{question:PracticeQuestion;onAnswer:(
  const [value,setValue]=useState('');const answer=question.item.traditional;
  const submit=()=>onAnswer(normalizeChinese(value)===normalizeChinese(answer),answer);
  return <div className="smart-question"><ModeLabel mode={question.mode}/><div className="smart-prompt"><h2>{question.item.meaning}</h2></div>
-  <label className="smart-input-label">Type the Traditional Chinese<input value={value} onChange={event=>setValue(event.target.value)} lang="zh-Hant-TW" autoComplete="off" autoCapitalize="off" spellCheck={false} onKeyDown={event=>{if(event.key==='Enter'&&value.trim())submit()}}/></label>
+  <label className="smart-input-label">Type the Traditional Chinese<input value={value} onChange={event=>setValue(event.target.value)} lang="zh-Hant-TW" autoComplete="off" autoCapitalize="off" spellCheck={false} onKeyDown={event=>{if(event.key==='Enter'&&!event.nativeEvent.isComposing&&event.keyCode!==229&&value.trim())submit()}}/></label>
   <button className="primary-button" disabled={!value.trim()} onClick={submit}>Check</button>
  </div>;
 }
@@ -66,7 +66,7 @@ function ContextQuestion({question,onAnswer}:{question:PracticeQuestion;onAnswer
  return <div className="smart-question"><ModeLabel mode={question.mode}/><div className="smart-prompt">
   <h2 lang="zh-Hant-TW">{context.sentence}</h2><p>{context.meaning}</p>
  </div>
-  <label className="smart-input-label">Type the missing Traditional Chinese<input value={value} onChange={event=>setValue(event.target.value)} lang="zh-Hant-TW" autoComplete="off" autoCapitalize="off" spellCheck={false} onKeyDown={event=>{if(event.key==='Enter'&&value.trim())submit()}}/></label>
+  <label className="smart-input-label">Type the missing Traditional Chinese<input value={value} onChange={event=>setValue(event.target.value)} lang="zh-Hant-TW" autoComplete="off" autoCapitalize="off" spellCheck={false} onKeyDown={event=>{if(event.key==='Enter'&&!event.nativeEvent.isComposing&&event.keyCode!==229&&value.trim())submit()}}/></label>
   <button className="primary-button" disabled={!value.trim()} onClick={submit}>Check</button>
  </div>;
 }
