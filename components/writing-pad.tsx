@@ -3,6 +3,7 @@ import {useEffect,useId,useRef,useState} from 'react';
 import type HanziWriter from 'hanzi-writer';
 import {Eye,Lightbulb,Play,RotateCcw,Check} from 'lucide-react';
 import {strokeData} from './character-art';
+import {isDarkTheme} from './appearance';
 import {createWriterTarget} from '@/lib/writer-target';
 import {strokeGeometryLooksAligned} from '@/lib/stroke-data-validation';
 import {useInteractionFeedback} from './interaction-feedback';
@@ -24,7 +25,7 @@ export function WritingPad({char,mode,onComplete,strict=false,revealStrokeAfterM
    if(!alive||!host.current)return;host.current.replaceChildren();const width=host.current.clientWidth||320;setSize(width);
    const owned=createWriterTarget(host.current,width,width);dispose=owned.dispose;
    const accent=getComputedStyle(host.current).getPropertyValue('--unit-accent').trim()||'#245ee8';
-   const instance=Hanzi.create(host.current,char,{width,height:width,padding:24,showCharacter:mode==='intro',showOutline:mode==='trace',strokeColor:'#172642',outlineColor:'#dfe6f2',drawingColor:accent,drawingWidth:9,highlightColor:accent,highlightCompleteColor:'#24976a',strokeAnimationSpeed:.9,delayBetweenStrokes:220,strokeFadeDuration:120,rendererOverride:{createRenderTarget:()=>owned.target},...(localStrokeData?{charDataLoader:()=>localStrokeData}:{})});
+   const instance=Hanzi.create(host.current,char,{width,height:width,padding:24,showCharacter:mode==='intro',showOutline:mode==='trace',strokeColor:isDarkTheme()?'#e8edf6':'#172642',outlineColor:isDarkTheme()?'#2c3547':'#dfe6f2',drawingColor:accent,drawingWidth:9,highlightColor:accent,highlightCompleteColor:'#24976a',strokeAnimationSpeed:.9,delayBetweenStrokes:220,strokeFadeDuration:120,rendererOverride:{createRenderTarget:()=>owned.target},...(localStrokeData?{charDataLoader:()=>localStrokeData}:{})});
    writer.current=instance;
    void instance.getCharacterData().then(characterData=>{if(!alive)return;setStrokeCount(characterData.strokes.length);setRuntimeMedians(characterData.strokes.map(stroke=>stroke.points.map(point=>[point.x,point.y])));setReady(true);if(mode!=='intro')quizRef.current()}).catch(()=>{if(alive)setFailed(true)});
    observer=new ResizeObserver(()=>{if(!host.current||!alive)return;const width=host.current.clientWidth;if(width>0){setSize(width);void instance.updateDimensions({width,height:width,padding:24})}});observer.observe(host.current);
