@@ -210,3 +210,18 @@ export function ComboChip({combo}:{combo:number}){
  const label=combo>=10?'Unstoppable':combo>=7?'On fire':combo>=5?'Great run':'Nice';
  return <span key={combo} className={`combo-chip ${combo>=7?'hot':''}`} role="status" aria-live="polite"><Flame size={14} aria-hidden="true"/>{combo} in a row<span className="combo-label"> · {label}</span></span>;
 }
+
+
+type UnitFinishProps={unitNumber:number;bookNumber:number|null;chars:string[];unitsDone:number;unitsTotal:number;animate:boolean;onChar:(char:string)=>void};
+/** The end of a unit: every character it taught, lit, and how far through the book this puts you. */
+export function UnitFinish({unitNumber,bookNumber,chars,unitsDone,unitsTotal,animate,onChar}:UnitFinishProps){
+ const percent=unitsTotal?Math.round(unitsDone/unitsTotal*100):0;
+ return <div className="unit-finish">
+  {chars.length>0&&<><p className="unit-finish-label">{chars.length===1?'The character':`All ${chars.length} characters`} from Unit {unitNumber}</p>
+  <div className="unit-finish-chars" lang="zh-Hant-TW">{chars.map((char,index)=><button key={char} type="button" style={{animationDelay:animate?`${Math.min(index,24)*45}ms`:undefined}} className={animate?'animate':''} onClick={()=>onChar(char)}>{char}</button>)}</div></>}
+  {unitsTotal>0&&<div className="unit-finish-book">
+   <div><strong>{bookNumber?`Book ${bookNumber}`:'Course'}</strong><span><CountUp from={Math.max(0,unitsDone-1)} to={unitsDone} animate={animate} delay={400}/> of {unitsTotal} units</span></div>
+   <i><b style={{width:`${percent}%`}}/></i>
+  </div>}
+ </div>;
+}
