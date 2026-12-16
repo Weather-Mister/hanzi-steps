@@ -17,7 +17,10 @@ export function useStreak(studyDays:string[]|null,sessions:Session[],needsSignIn
   return()=>{window.clearInterval(timer);window.removeEventListener('focus',tick);document.removeEventListener('visibilitychange',visible)};
  },[]);
  if(now===null)return null;
- const days=studyDays??(needsSignIn?sessions.filter(s=>s.complete).map(s=>taipeiDay(completionTimestamp(s.updatedAt,now))):null);
+ const local=sessions.filter(s=>s.complete).map(s=>taipeiDay(completionTimestamp(s.updatedAt,now)));
+ // A lesson finished today counts at once, even before the server confirms it.
+ const today=taipeiDay(now);
+ const days=studyDays?[...studyDays,...local.filter(day=>day===today)]:(needsSignIn?local:null);
  return days?streakFromDays(days,now):null;
 }
 
@@ -34,7 +37,7 @@ function streakLine(streak:Streak|null){
   :{title:'Day one, done!',detail:'Come back tomorrow to make it two.'};
  if(streak.current>0){
   const hours=hoursLeftToday();
-  return {title:`Keep your ${streak.current}-day streak going`,detail:hours<=4?`Only ${Math.max(1,Math.floor(hours))} ${Math.floor(hours)===1?'hour':'hours'} left today. One lesson is enough.`:'One lesson today keeps it alive.'};
+  return {title:`Keep your ${streak.current}-day streak going`,detail:hours<=4?`Only ${Math.max(1,Math.floor(hours))} ${Math.max(1,Math.floor(hours))===1?'hour':'hours'} left today. One lesson is enough.`:'One lesson today keeps it alive.'};
  }
  return {title:'Start a streak today',detail:'One lesson is all it takes.'};
 }

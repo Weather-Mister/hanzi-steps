@@ -33,7 +33,9 @@ export function StreakCounter({studyDays,sessions,loading,loadError,needsSignIn,
   window.addEventListener('focus',tick);document.addEventListener('visibilitychange',visible);
   return()=>{window.clearInterval(timer);window.removeEventListener('focus',tick);document.removeEventListener('visibilitychange',visible)};
  },[]);
- const days=studyDays??(needsSignIn&&now!==null?sessions.filter(s=>s.complete).map(s=>taipeiDay(completionTimestamp(s.updatedAt,now))):null);
+ const local=now===null?[]:sessions.filter(s=>s.complete).map(s=>taipeiDay(completionTimestamp(s.updatedAt,now)));
+ const today=now===null?'':taipeiDay(now);
+ const days=studyDays?[...studyDays,...local.filter(day=>day===today)]:(needsSignIn&&now!==null?local:null);
  const ready=now!==null&&days!==null;
  const streak=streakFromDays(days||[],now??0);
  const unavailable=!loading&&!ready;

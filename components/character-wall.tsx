@@ -2,9 +2,10 @@
 import {useMemo,useState} from 'react';
 import {Lock,Sparkles,Star} from 'lucide-react';
 import {Dialog,DialogContent,DialogDescription,DialogTitle} from '@/components/ui/dialog';
-import {books,characters,units,unitLibraryCharacters} from '@/lib/curriculum';
+import {books,characterOrder,characters,units,unitLibraryCharacters} from '@/lib/curriculum';
 import type {PracticeStateMap} from '@/lib/practice-engine';
 import {vocabularyLookup} from '@/lib/vocabulary-lookup';
+const courseCharacters=new Set(characterOrder);
 
 export type CharacterStars=0|1|2|3;
 
@@ -46,13 +47,15 @@ type Props={
 export function CharacterWall({open,onOpenChange,practiced,practiceStates,mastered,theme,showPinyin,onSelect}:Props){
  const [filter,setFilter]=useState<Filter>('all');
  const masteredChars=useMemo(()=>masteredCharacterSet(mastered),[mastered]);
- const sections=useMemo(()=>books.filter(book=>book.available).flatMap(book=>book.unitIds.flatMap(unitId=>{
+ const sections=useMemo(()=>{const seen=new Set<string>();return books.filter(book=>book.available).flatMap(book=>book.unitIds.flatMap(unitId=>{
   const unit=units.find(candidate=>candidate.id===unitId);
   if(!unit)return [];
-  const chars=unitLibraryCharacters(unit).filter(char=>characters[char]);
+  // Same set and count as the header: each course character once, in the unit that first teaches it.
+  const chars=unitLibraryCharacters(unit).filter(char=>characters[char]&&courseCharacters.has(char)&&!seen.has(char));
+  for(const char of chars)seen.add(char);
   if(!chars.length)return [];
   return [{id:unit.id,label:`${book.number>1?`Book ${book.number} · `:''}Unit ${unit.displayNumber??unit.number}`,title:unit.label,chars:chars.map(char=>({char,stars:characterStars(char,practiced,practiceStates,masteredChars)}))}];
- })),[practiced,practiceStates,masteredChars]);
+ }))},[practiced,practiceStates,masteredChars]);
  const all=sections.flatMap(section=>section.chars);
  const learned=all.filter(item=>item.stars>0).length;
  const starTotal=all.reduce((sum,item)=>sum+item.stars,0);

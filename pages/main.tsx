@@ -5,15 +5,22 @@ import {backend} from './backend';
 import {NotificationSettings} from './notification-settings';
 import '../app/globals.css';
 import '../app/desktop.css';
+import '../app/motivation.css';
 
 const ACTIVE_USERNAME_KEY='hanziSteps.activeUsername';
+const ACCOUNT_KEY_PREFIX='hanziSteps.accountKey.';
 const normalizeUsername=(value:string)=>value.trim().toLowerCase();
 const validUsername=(value:string)=>/^[a-z0-9_]{2,32}$/.test(value);
+const validAccountKey=(value:unknown):value is string=>typeof value==='string'&&/^account-v1-[a-f0-9]{64}$/.test(value);
+function rememberedUsername(){try{const name=normalizeUsername(localStorage.getItem(ACTIVE_USERNAME_KEY)||'');return validUsername(name)?name:''}catch{return ''}}
+// The profile key for a username never changes, so the last one that connected
+// is kept on this device. It opens the profile at once, and works offline.
+function cachedAccountKey(name:string){try{const key=localStorage.getItem(ACCOUNT_KEY_PREFIX+name);return validAccountKey(key)?key:null}catch{return null}}
 
 function App(){
- const [account,setAccount]=useState<{key:string;username:string}|null>(null);
- const [username,setUsername]=useState('');
- const [busy,setBusy]=useState(true),[error,setError]=useState('');
+ const [account,setAccount]=useState<{key:string;username:string}|null>(()=>{const name=rememberedUsername();const key=name?cachedAccountKey(name):null;return name&&key?{key,username:name}:null});
+ const [username,setUsername]=useState(()=>rememberedUsername());
+ const [busy,setBusy]=useState(()=>Boolean(rememberedUsername())),[error,setError]=useState('');
  const attempt=useRef(0);
 
  async function connectUsername(raw:string){
@@ -29,15 +36,24 @@ function App(){
   try{
    const {data,error:claimError}=await backend.rpc('hanzi_claim_username',{p_username:name});
    if(claimError)throw claimError;
-   if(typeof data!=='string'||!/^account-v1-[a-f0-9]{64}$/.test(data))throw new Error('Invalid account');
+   if(!validAccountKey(data))throw new Error('Invalid account');
    if(version!==attempt.current)return;
    localStorage.setItem(ACTIVE_USERNAME_KEY,name);
+   try{localStorage.setItem(ACCOUNT_KEY_PREFIX+name,data)}catch{}
    setUsername(name);
-   setAccount({key:data,username:name});
+   setAccount(current=>current?.key===data&&current.username===name?current:{key:data,username:name});
   }catch{
    if(version===attempt.current){
-    setAccount(null);
-    setError('This profile could not connect right now. Please try again.');
+    const cached=cachedAccountKey(name);
+    if(cached){
+     // Offline or the server is busy: keep using this device's copy of the profile key.
+     localStorage.setItem(ACTIVE_USERNAME_KEY,name);
+     setUsername(name);
+     setAccount(current=>current?.key===cached&&current.username===name?current:{key:cached,username:name});
+    }else{
+     setAccount(null);
+     setError('This profile could not connect right now. Please try again.');
+    }
    }
   }finally{
    if(version===attempt.current)setBusy(false);
@@ -45,11 +61,9 @@ function App(){
  }
 
  useEffect(()=>{
-  const remembered=normalizeUsername(localStorage.getItem(ACTIVE_USERNAME_KEY)||'');
-  if(validUsername(remembered)){
-   setUsername(remembered);
-   void connectUsername(remembered);
-  }else setBusy(false);
+  const remembered=rememberedUsername();
+  if(remembered)void connectUsername(remembered);
+  else setBusy(false);
  },[]);
 
  function submit(event:FormEvent<HTMLFormElement>){
@@ -91,6 +105,10 @@ function App(){
   <div><strong>Signed in</strong><p className="account-email">@{account.username}</p></div>
   <button className="text-button" disabled={busy} onClick={signOut}>Switch user</button>
  </section>:signInPanel;
+
+ // While a remembered profile with no saved key connects, show a short
+ // status instead of the signed-out app, so nothing started there is lost.
+ if(busy&&!account&&rememberedUsername())return <main className="app-restoring" role="status"><span/>Opening your profile…</main>;
 
  return <LearningApp
   key={account?.key||'signed-out'}

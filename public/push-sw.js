@@ -19,7 +19,8 @@ self.addEventListener('notificationclick',event=>{
   const windows=await self.clients.matchAll({type:'window',includeUncontrolled:true});
   for(const client of windows){
    if('focus' in client){
-    if('navigate' in client)await client.navigate(target);
+    // navigate() throws for a window this worker doesn't control yet; still focus it.
+    try{if('navigate' in client)await client.navigate(target)}catch{}
     return client.focus();
    }
   }
@@ -28,23 +29,54 @@ self.addEventListener('notificationclick',event=>{
 });
 
 // ---------------------------------------------------------------------------
-// Offline + instant launch. The page is fetched from the network first so an
-// update always wins when online; built assets have hashed names and are served
-// from the cache. Only same-origin GET requests inside this scope are touched:
-// progress sync and every other API call go straight to the network.
+// Offline + instant launch.
+// - The app page is fetched from the network first, so a new release always
+//   wins when online. If the network takes more than 6 s, or there is none, the
+//   last saved page opens instead, and the download still finishes and is saved.
+// - Built assets have hashed names. asset-manifest.json lists every asset of the
+//   current release; they are all cached (including chunks that only load on
+//   demand, like handwriting) and assets of older releases are removed.
+// - Only same-origin GET requests inside this scope are touched. Progress sync
+//   and every other API call go straight to the network.
 // ---------------------------------------------------------------------------
 const CACHE_PREFIX='hanzi-steps-offline-';
-const CACHE=CACHE_PREFIX+'v1';
-const MAX_ASSETS=40;
+const CACHE=CACHE_PREFIX+'v2';
 const scopeUrl=()=>new URL(self.registration.scope);
 const shellUrl=()=>scopeUrl().href;
+const manifestUrl=()=>new URL('asset-manifest.json',scopeUrl()).href;
+const isAppPage=url=>{const scope=scopeUrl().pathname;return url.pathname===scope||url.pathname===scope+'index.html'};
+const isHtml=response=>(response.headers.get('content-type')||'').includes('text/html');
+
+let syncing=null;
+async function syncAssets(){
+ if(syncing)return syncing;
+ syncing=(async()=>{
+  const response=await fetch(manifestUrl(),{cache:'no-store'});
+  if(!response.ok)return;
+  const {assets}=await response.json();
+  if(!Array.isArray(assets))return;
+  const cache=await caches.open(CACHE);
+  const wanted=new Set(assets.map(path=>new URL(path,scopeUrl()).href));
+  for(const href of wanted){
+   if(await cache.match(href))continue;
+   try{const asset=await fetch(href);if(asset.ok)await cache.put(href,asset)}catch{}
+  }
+  for(const request of await cache.keys()){
+   const url=new URL(request.url);
+   if(url.pathname.startsWith(scopeUrl().pathname+'assets/')&&!wanted.has(url.href))await cache.delete(request);
+  }
+ })().catch(()=>{}).finally(()=>{syncing=null});
+ return syncing;
+}
 
 self.addEventListener('install',event=>{
  event.waitUntil((async()=>{
   try{
    const cache=await caches.open(CACHE);
-   await cache.add(new Request(shellUrl(),{cache:'reload'}));
-  }catch{/* Offline install: the shell is cached on the next online visit. */}
+   const page=await fetch(new Request(shellUrl(),{cache:'reload'}));
+   if(page.ok&&isHtml(page))await cache.put(shellUrl(),page);
+   await syncAssets();
+  }catch{/* Offline install: everything is cached on the next online visit. */}
   await self.skipWaiting();
  })());
 });
@@ -57,24 +89,20 @@ self.addEventListener('activate',event=>{
  })());
 });
 
-async function trimAssets(cache){
- const keys=(await cache.keys()).filter(request=>new URL(request.url).pathname.includes('/assets/'));
- for(const request of keys.slice(0,Math.max(0,keys.length-MAX_ASSETS)))await cache.delete(request);
-}
-
-async function networkFirstPage(request){
+async function networkFirstPage(request,event){
  const cache=await caches.open(CACHE);
- try{
-  const response=await Promise.race([
-   fetch(request),
-   new Promise((_,reject)=>setTimeout(()=>reject(new Error('timeout')),6000)),
-  ]);
-  if(response.ok&&response.type==='basic')await cache.put(shellUrl(),response.clone());
+ const network=fetch(request).then(async response=>{
+  if(response.ok&&response.type==='basic'&&isHtml(response)){
+   await cache.put(shellUrl(),response.clone());
+   event.waitUntil(syncAssets());
+  }
   return response;
+ });
+ event.waitUntil(network.catch(()=>{}));
+ try{
+  return await Promise.race([network,new Promise((_,reject)=>setTimeout(()=>reject(new Error('timeout')),6000))]);
  }catch{
-  const cached=await cache.match(shellUrl());
-  if(cached)return cached;
-  return fetch(request);
+  return (await cache.match(shellUrl()))||network;
  }
 }
 
@@ -83,7 +111,7 @@ async function cacheFirst(request){
  const cached=await cache.match(request);
  if(cached)return cached;
  const response=await fetch(request);
- if(response.ok&&response.type==='basic'){await cache.put(request,response.clone());void trimAssets(cache)}
+ if(response.ok&&response.type==='basic')await cache.put(request,response.clone());
  return response;
 }
 
@@ -104,8 +132,13 @@ self.addEventListener('fetch',event=>{
  const url=new URL(request.url);
  const scope=scopeUrl();
  if(url.origin!==scope.origin||!url.pathname.startsWith(scope.pathname))return;
- if(url.pathname.endsWith('/push-sw.js'))return;
- if(request.mode==='navigate'){event.respondWith(networkFirstPage(request));return}
- if(url.pathname.includes('/assets/')){event.respondWith(cacheFirst(request));return}
- event.respondWith(staleWhileRevalidate(request,event));
+ if(url.pathname.endsWith('/push-sw.js')||url.pathname.endsWith('/asset-manifest.json'))return;
+ if(request.mode==='navigate'){
+  // Only the app itself is cached as the app. Other pages in scope, such as
+  // credits.txt and the licence files, load normally.
+  if(isAppPage(url))event.respondWith(networkFirstPage(request,event));
+  return;
+ }
+ if(url.pathname.startsWith(scope.pathname+'assets/')){event.respondWith(cacheFirst(request));return}
+ if(/\.(png|svg|ico|webmanifest)$/.test(url.pathname))event.respondWith(staleWhileRevalidate(request,event));
 });

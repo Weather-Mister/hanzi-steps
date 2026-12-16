@@ -48,7 +48,6 @@ import {lineExerciseForStep} from '@/lib/line-exercises';
 import {LineMessage} from './line-message';
 import {CharacterWall} from './character-wall';
 import {ComboChip,CompletionCelebration,Confetti,TodayCard,completionHeadline,useStreak,type LessonSnapshot} from './motivation';
-import '@/app/motivation.css';
 
 type Preferences={pinyin:boolean};
 
@@ -119,7 +118,8 @@ function Exercise({step,lesson,prefs,onAdvance,onAttempt,completed,sessionSeed}:
    const target=event.target instanceof HTMLElement?event.target:null;
    if(target?.closest('input,textarea,select,a,summary,[contenteditable="true"]'))return;
    const button=target?.closest('button');
-   if(button&&!button.matches('.choice,.word-tile,.component-tile,.component-slot,.continue-button'))return;
+   // Enter on a tile or an unselected choice presses that button; Enter checks only from Continue or the selected choice.
+   if(button&&!button.matches('.continue-button')&&!(button.matches('.choice')&&button.classList.contains('selected')))return;
    event.preventDefault();
    if(introduction||feedback)proceed();else check();
   }
@@ -237,6 +237,7 @@ function LearningExperience({userKey,accountPanel,signInPanel,notificationSettin
  const finishedBookUnits=bookUnits.filter(u=>isExtras?extraUnitComplete(u,completed):completed.has(u.lessonIds[u.lessonIds.length-1])).length;
  const unitLessons=lessons.filter(l=>l.unitId===unit.id);
  const learned=characterOrder.filter(c=>lessons.some(l=>!l.review&&l.chars.includes(c)&&completed.has(l.id)));
+ const learnedSet=useMemo(()=>new Set(learned),[learned.join("")]);
  const unitCharacters=unitLibraryCharacters(unit);
  const practicedCharacters=new Set([...learned,...sessions.filter(s=>s.complete&&s.lessonId.startsWith('practice-')).map(s=>s.lessonId.slice(9))]);
  const unitLearned=unitCharacters.filter(c=>practicedCharacters.has(c));
@@ -269,7 +270,7 @@ function LearningExperience({userKey,accountPanel,signInPanel,notificationSettin
  const currentBook=navigationBooks.find(b=>b.unitIds.includes(currentUnit.id));
  const currentTheme=visualUnitTheme(currentUnit,currentBook?.number??1);
  const followingUnit=[...units,...extraUnits].find(u=>u.id===currentBook?.unitIds[(currentBook?.unitIds.indexOf(currentUnit.id)??-1)+1]);
- useEffect(()=>{if(loading||unitChosen.current)return;unitChosen.current=true;const done=completedLessonIds(sessions.filter(s=>s.complete).map(s=>s.lessonId));const next=lessons.find(l=>!done.has(l.id));setUnitId(next?.unitId||units[units.length-1].id);setBookId(books.find(b=>b.unitIds.includes(next?.unitId||units[units.length-1].id))?.id||'book-1')},[loading,sessions]);
+ useEffect(()=>{if(loading||unitChosen.current||(loadError&&!sessions.length))return;unitChosen.current=true;const done=completedLessonIds(sessions.filter(s=>s.complete).map(s=>s.lessonId));const next=lessons.find(l=>!done.has(l.id));setUnitId(next?.unitId||units[units.length-1].id);setBookId(books.find(b=>b.unitIds.includes(next?.unitId||units[units.length-1].id))?.id||'book-1')},[loading,sessions,loadError]);
  function chooseUnit(id:string){setBookId(navigationBooks.find(b=>b.unitIds.includes(id))?.id||'book-1');unitChosen.current=true;setUnitId(id)}
  function beginSession(sessionId:string){setCombo(0);setBestRun(0);snapshot.current={sessionId,streak:streakNow,learned:new Set(learned)}}
  function start(lesson:Lesson){if(loading)return;if(lesson.id.startsWith('practice-')){const char=lesson.id.slice(9);if(!characterPracticeAvailable(char,completed))return}else if(!lessonAvailable(lesson.id,completed))return;const checkpoint=sessions.find(s=>s.lessonId===lesson.id&&!s.complete);const s=checkpoint||{id:crypto.randomUUID(),lessonId:lesson.id,index:0,independent:0,assisted:0,complete:false,updatedAt:Date.now()};beginSession(s.id);setDetail(null);setReading(null);setActive(s);if(!checkpoint)save(s);window.scrollTo({top:0,behavior:'instant'})}
@@ -365,7 +366,7 @@ function LearningExperience({userKey,accountPanel,signInPanel,notificationSettin
  <MegaChallenge key={'reverse-mega-'+userKey} open={reverseMegaOpen} onOpenChange={setReverseMegaOpen} completed={completed} theme={currentTheme} mastery={megaMastery} practiceHistory={practiceMastery} mode="pinyin"/>
  <MegaChallenge key={'unit-mega-'+userKey+'-'+(unitMegaTarget?.unitId??'closed')} open={Boolean(unitMegaTarget)} onOpenChange={open=>{if(!open)setUnitMegaTarget(null)}} completed={completed} theme={currentTheme} mastery={megaMastery} practiceHistory={practiceMastery} scopeUnitId={unitMegaTarget?.unitId} scopeUnitLabel={unitMegaTarget?.label}/>
  <MegaChallenge key={'unit-pinyin-'+userKey+'-'+(unitPinyinTarget?.unitId??'closed')} open={Boolean(unitPinyinTarget)} onOpenChange={open=>{if(!open)setUnitPinyinTarget(null)}} completed={completed} theme={currentTheme} mastery={megaMastery} practiceHistory={practiceMastery} mode="pinyin" scopeUnitId={unitPinyinTarget?.unitId} scopeUnitLabel={unitPinyinTarget?.label}/>
- <CharacterWall open={wallOpen} onOpenChange={setWallOpen} practiced={practicedCharacters} practiceStates={practiceMastery.states} mastered={megaMastery.mastered} theme={currentTheme} showPinyin={prefs.pinyin} onSelect={char=>{setWallOpen(false);setDetail(char)}}/>
+ <CharacterWall open={wallOpen} onOpenChange={setWallOpen} practiced={learnedSet} practiceStates={practiceMastery.states} mastered={megaMastery.mastered} theme={currentTheme} showPinyin={prefs.pinyin} onSelect={char=>{setWallOpen(false);setDetail(char)}}/>
  <ExamStudy open={examStudyOpen} onOpenChange={setExamStudyOpen} theme={currentTheme}/>
  <PinyinSearch completed={completed} open={searchOpen} onOpenChange={setSearchOpen} theme={currentTheme} onPracticeCharacter={practiceFromSearch}/>
   <StatisticsScreen open={statsOpen} onOpenChange={setStatsOpen} completed={completed} learnedCharacters={learned.length} completedUnits={completedUnitsTotal} studyDays={studyDays} sessions={sessions} needsSignIn={needsSignIn} practiceStates={practiceMastery.states} mastered={megaMastery.mastered} reverseMastered={megaMastery.reverseMastered} theme={currentTheme} loading={loading||practiceMastery.loading||megaMastery.loading}/>
