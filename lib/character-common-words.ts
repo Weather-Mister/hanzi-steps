@@ -350,7 +350,7 @@ export const supplementaryCharacterCommonWords:Record<string,CharacterCommonWord
     {
       "text": "想法",
       "pinyin": "xiǎngfǎ",
-      "meaning": "idea; way of thinking"
+      "meaning": "idea, way of thinking"
     },
     {
       "text": "想念",
@@ -958,7 +958,7 @@ export const supplementaryCharacterCommonWords:Record<string,CharacterCommonWord
     {
       "text": "使用",
       "pinyin": "shǐyòng",
-      "meaning": "use"
+      "meaning": "to use"
     },
     {
       "text": "有用",
@@ -1331,7 +1331,7 @@ export const supplementaryCharacterCommonWords:Record<string,CharacterCommonWord
     {
       "text": "方法",
       "pinyin": "fāngfǎ",
-      "meaning": "method; way"
+      "meaning": "method, way"
     },
     {
       "text": "方向",
@@ -2548,7 +2548,7 @@ export const supplementaryCharacterCommonWords:Record<string,CharacterCommonWord
     {
       "text": "發音",
       "pinyin": "fāyīn",
-      "meaning": "pronounce; pronunciation"
+      "meaning": "pronunciation"
     },
     {
       "text": "發票",
@@ -2679,7 +2679,7 @@ export const supplementaryCharacterCommonWords:Record<string,CharacterCommonWord
     {
       "text": "能力",
       "pinyin": "nénglì",
-      "meaning": "ability; capability"
+      "meaning": "ability"
     },
     {
       "text": "功能",
@@ -3989,7 +3989,7 @@ export const supplementaryCharacterCommonWords:Record<string,CharacterCommonWord
     {
       "text": "發音",
       "pinyin": "fāyīn",
-      "meaning": "pronounce; pronunciation"
+      "meaning": "pronunciation"
     },
     {
       "text": "音量",
@@ -4599,7 +4599,7 @@ export const supplementaryCharacterCommonWords:Record<string,CharacterCommonWord
     {
       "text": "不但",
       "pinyin": "búdàn",
-      "meaning": "not only"
+      "meaning": "not only (不但…而且…)"
     }
   ],
   "或": [
@@ -5369,7 +5369,7 @@ export const supplementaryCharacterCommonWords:Record<string,CharacterCommonWord
     {
       "text": "當時",
       "pinyin": "dāngshí",
-      "meaning": "at that time"
+      "meaning": "at that time, back then"
     },
     {
       "text": "當天",
@@ -5990,7 +5990,7 @@ export const supplementaryCharacterCommonWords:Record<string,CharacterCommonWord
     {
       "text": "幫助",
       "pinyin": "bāngzhù",
-      "meaning": "help; assist"
+      "meaning": "help"
     },
     {
       "text": "幫我",
@@ -6205,7 +6205,7 @@ export const supplementaryCharacterCommonWords:Record<string,CharacterCommonWord
     {
       "text": "認為",
       "pinyin": "rènwéi",
-      "meaning": "think; consider"
+      "meaning": "to think, be of the opinion that"
     },
     {
       "text": "為了",
@@ -10142,6 +10142,341 @@ export const supplementaryCharacterCommonWords:Record<string,CharacterCommonWord
       "text": "啦啦隊",
       "pinyin": "lālāduì",
       "meaning": "cheerleading squad"
+    }
+  ],
+  "畢": [
+    {
+      "text": "畢竟",
+      "pinyin": "bìjìng",
+      "meaning": "after all"
+    },
+    {
+      "text": "完畢",
+      "pinyin": "wánbì",
+      "meaning": "finished, done"
+    }
+  ],
+  "將": [
+    {
+      "text": "即將",
+      "pinyin": "jíjiāng",
+      "meaning": "about to, soon"
+    },
+    {
+      "text": "將軍",
+      "pinyin": "jiāngjūn",
+      "meaning": "general (military)"
+    }
+  ],
+  "徵": [
+    {
+      "text": "特徵",
+      "pinyin": "tèzhēng",
+      "meaning": "feature, characteristic"
+    },
+    {
+      "text": "象徵",
+      "pinyin": "xiàngzhēng",
+      "meaning": "symbol; to symbolize"
+    }
+  ],
+  "求": [
+    {
+      "text": "要求",
+      "pinyin": "yāoqiú",
+      "meaning": "to demand; requirement"
+    },
+    {
+      "text": "請求",
+      "pinyin": "qǐngqiú",
+      "meaning": "to request"
+    },
+    {
+      "text": "追求",
+      "pinyin": "zhuīqiú",
+      "meaning": "pursue; seek"
+    }
+  ],
+  "連": [
+    {
+      "text": "連續",
+      "pinyin": "liánxù",
+      "meaning": "continuous, in a row"
+    },
+    {
+      "text": "連忙",
+      "pinyin": "liánmáng",
+      "meaning": "hurriedly, at once"
+    }
+  ],
+  "繼": [
+    {
+      "text": "繼承",
+      "pinyin": "jìchéng",
+      "meaning": "to inherit"
+    },
+    {
+      "text": "繼父",
+      "pinyin": "jìfù",
+      "meaning": "stepfather"
+    }
+  ],
+  "續": [
+    {
+      "text": "手續",
+      "pinyin": "shǒuxù",
+      "meaning": "procedure, formalities"
+    },
+    {
+      "text": "陸續",
+      "pinyin": "lùxù",
+      "meaning": "one after another"
+    }
+  ],
+  "使": [
+    {
+      "text": "即使",
+      "pinyin": "jíshǐ",
+      "meaning": "even if"
+    },
+    {
+      "text": "大使",
+      "pinyin": "dàshǐ",
+      "meaning": "ambassador"
+    },
+    {
+      "text": "天使",
+      "pinyin": "tiānshǐ",
+      "meaning": "angel"
+    }
+  ],
+  "實": [
+    {
+      "text": "其實",
+      "pinyin": "qíshí",
+      "meaning": "actually; in fact"
+    },
+    {
+      "text": "事實",
+      "pinyin": "shìshí",
+      "meaning": "fact"
+    },
+    {
+      "text": "誠實",
+      "pinyin": "chéngshí",
+      "meaning": "honest"
+    }
+  ],
+  "捨": [
+    {
+      "text": "捨得",
+      "pinyin": "shěde",
+      "meaning": "to be willing to part with"
+    },
+    {
+      "text": "捨棄",
+      "pinyin": "shěqì",
+      "meaning": "to give up, abandon"
+    }
+  ],
+  "待": [
+    {
+      "text": "等待",
+      "pinyin": "děngdài",
+      "meaning": "to wait"
+    },
+    {
+      "text": "期待",
+      "pinyin": "qídài",
+      "meaning": "look forward to; expect"
+    },
+    {
+      "text": "對待",
+      "pinyin": "duìdài",
+      "meaning": "to treat (someone)"
+    }
+  ],
+  "聚": [
+    {
+      "text": "聚會",
+      "pinyin": "jùhuì",
+      "meaning": "gathering, party"
+    },
+    {
+      "text": "聚集",
+      "pinyin": "jùjí",
+      "meaning": "to gather"
+    }
+  ],
+  "企": [
+    {
+      "text": "企鵝",
+      "pinyin": "qì’é",
+      "meaning": "penguin"
+    },
+    {
+      "text": "企圖",
+      "pinyin": "qìtú",
+      "meaning": "to attempt; attempt"
+    }
+  ],
+  "管": [
+    {
+      "text": "不管",
+      "pinyin": "bùguǎn",
+      "meaning": "no matter (what)"
+    },
+    {
+      "text": "水管",
+      "pinyin": "shuǐguǎn",
+      "meaning": "water pipe"
+    }
+  ],
+  "理": [
+    {
+      "text": "道理",
+      "pinyin": "dàolǐ",
+      "meaning": "reason, sense"
+    },
+    {
+      "text": "整理",
+      "pinyin": "zhěnglǐ",
+      "meaning": "to tidy up"
+    },
+    {
+      "text": "理由",
+      "pinyin": "lǐyóu",
+      "meaning": "reason, grounds"
+    }
+  ],
+  "系": [
+    {
+      "text": "系統",
+      "pinyin": "xìtǒng",
+      "meaning": "system"
+    },
+    {
+      "text": "系主任",
+      "pinyin": "xì zhǔrèn",
+      "meaning": "head of a department"
+    }
+  ],
+  "濟": [
+    {
+      "text": "救濟",
+      "pinyin": "jiùjì",
+      "meaning": "relief, aid"
+    },
+    {
+      "text": "接濟",
+      "pinyin": "jiējì",
+      "meaning": "to give help to"
+    }
+  ],
+  "研": [
+    {
+      "text": "研發",
+      "pinyin": "yánfā",
+      "meaning": "research and development"
+    },
+    {
+      "text": "研討會",
+      "pinyin": "yántǎohuì",
+      "meaning": "seminar"
+    }
+  ],
+  "究": [
+    {
+      "text": "究竟",
+      "pinyin": "jiùjìng",
+      "meaning": "after all; exactly"
+    },
+    {
+      "text": "講究",
+      "pinyin": "jiǎngjiù",
+      "meaning": "to be particular about"
+    }
+  ],
+  "目": [
+    {
+      "text": "題目",
+      "pinyin": "tímù",
+      "meaning": "question; topic; title"
+    },
+    {
+      "text": "目前",
+      "pinyin": "mùqián",
+      "meaning": "at present"
+    },
+    {
+      "text": "節目",
+      "pinyin": "jiémù",
+      "meaning": "program, show"
+    }
+  ],
+  "際": [
+    {
+      "text": "實際",
+      "pinyin": "shíjì",
+      "meaning": "actual; practical"
+    },
+    {
+      "text": "交際",
+      "pinyin": "jiāojì",
+      "meaning": "to socialize"
+    }
+  ],
+  "翻": [
+    {
+      "text": "翻開",
+      "pinyin": "fānkāi",
+      "meaning": "to open (a book)"
+    },
+    {
+      "text": "翻身",
+      "pinyin": "fānshēn",
+      "meaning": "to turn over (in bed)"
+    }
+  ],
+  "譯": [
+    {
+      "text": "口譯",
+      "pinyin": "kǒuyì",
+      "meaning": "interpreting"
+    },
+    {
+      "text": "譯者",
+      "pinyin": "yìzhě",
+      "meaning": "translator (of a book)"
+    }
+  ],
+  "員": [
+    {
+      "text": "店員",
+      "pinyin": "diànyuán",
+      "meaning": "shop assistant"
+    },
+    {
+      "text": "演員",
+      "pinyin": "yǎnyuán",
+      "meaning": "actor"
+    },
+    {
+      "text": "會員",
+      "pinyin": "huìyuán",
+      "meaning": "member"
+    }
+  ],
+  "專": [
+    {
+      "text": "專心",
+      "pinyin": "zhuānxīn",
+      "meaning": "to concentrate"
+    },
+    {
+      "text": "專門",
+      "pinyin": "zhuānmén",
+      "meaning": "specialized; especially"
     }
   ]
 };

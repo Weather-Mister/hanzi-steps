@@ -1456,6 +1456,118 @@
     "b2u52-l7-lesson": {
       "length": 42,
       "stepIdsSha256": "2f3f71063233d71b541e5206ecec6233915c52ca3dc70df9d0030d818024c650"
+    },
+    "b2u53-l1-lesson": {
+      "length": 11,
+      "stepIdsSha256": "6e23a32cef04c892570f6bceee24ef44b09646cac41f41256a789e0ac0c76b9d"
+    },
+    "b2u53-l2-lesson": {
+      "length": 13,
+      "stepIdsSha256": "d75bca212a847aba3bfde41bb37625dea1c8b052d62e5d91cd3455e168c89931"
+    },
+    "b2u53-l3-lesson": {
+      "length": 11,
+      "stepIdsSha256": "c985e8f8c1f8b9512995eade2b6752fb63475c4d8bc260c8fae1587fd5375b24"
+    },
+    "b2u53-l4-lesson": {
+      "length": 10,
+      "stepIdsSha256": "aab753bc3a557c9b45caa579077f8b78e4273a7ae7c24b25bbe4db7cb9151912"
+    },
+    "b2u53-l5-lesson": {
+      "length": 18,
+      "stepIdsSha256": "9cde64fe7448431ce7906aa5cd62a16337109218568a76ba390db569d6f3a930"
+    },
+    "b2u53-l6-lesson": {
+      "length": 8,
+      "stepIdsSha256": "10f39a7228997c3c7f6f90fbc03f81d21c73f4f4493c780d04bccf7a07fafbaf"
+    },
+    "b2u53-l7-lesson": {
+      "length": 33,
+      "stepIdsSha256": "88f20ee98738c4cedc28fc4ebeccf0965bb175e29312d73113ddc4ed9fec51f9"
+    },
+    "b2u54-l1-lesson": {
+      "length": 8,
+      "stepIdsSha256": "64ea72a1e07f205efa9c0accbeb41815f14c909a60de91586a4106418008fd67"
+    },
+    "b2u54-l2-lesson": {
+      "length": 15,
+      "stepIdsSha256": "f681d21ae8b7976e5f5ff863aaa8f4e6312eb1c82e9b049038c8911492b20534"
+    },
+    "b2u54-l3-lesson": {
+      "length": 6,
+      "stepIdsSha256": "39b1e964572f040cb842050b71d801b4279a2b01d16413433d3f2a99440afc30"
+    },
+    "b2u54-l4-lesson": {
+      "length": 29,
+      "stepIdsSha256": "8298aeb107127a36d5362480cd0c988873442361806dd1d706ada8a1032cd511"
+    },
+    "b2u54-l5-lesson": {
+      "length": 11,
+      "stepIdsSha256": "6d4d3916fa04778859a687a690f6decf81f4cd478d5b4d4429e0de649c186e30"
+    },
+    "b2u54-l6-lesson": {
+      "length": 27,
+      "stepIdsSha256": "438b82f3cc6a3a5e935aaea1506d10e0036117c9e2ff33e81d9135bac225588c"
+    },
+    "b2u54-l7-lesson": {
+      "length": 39,
+      "stepIdsSha256": "d93a0d8dcc50763a592735ce4620f2cbf69edb616dbc5c71149a3f618626f4c9"
+    },
+    "b2u55-l1-lesson": {
+      "length": 8,
+      "stepIdsSha256": "e81dbaf8b5fd426fd24c17ab2e94a6a1f1957b73e607ec9b257cebe6a39e7558"
+    },
+    "b2u55-l2-lesson": {
+      "length": 8,
+      "stepIdsSha256": "56d3f5d4172b81303be895337a9a07012fc3c8c434349402fcc339e5c52c01a3"
+    },
+    "b2u55-l3-lesson": {
+      "length": 30,
+      "stepIdsSha256": "492c4cfafdeea6b8d0e68d5baa63372f2753937a8dc9060027736e652efdb3ea"
+    },
+    "b2u55-l4-lesson": {
+      "length": 11,
+      "stepIdsSha256": "6723b48f471886bcc82343761fa56afdfaf8cd378d876926801e6effb645cba3"
+    },
+    "b2u55-l5-lesson": {
+      "length": 12,
+      "stepIdsSha256": "0cecbfc9e83d787b970ad6a6599a5f9c54dc27dc1908061b16026b8cd9d2858b"
+    },
+    "b2u55-l6-lesson": {
+      "length": 20,
+      "stepIdsSha256": "94662f560619827cb8867117f3d947e20b0ae9ad6907cfc8fa0c449ca429bc70"
+    },
+    "b2u55-l7-lesson": {
+      "length": 37,
+      "stepIdsSha256": "f933f7ffd9e82eed418d5f5f54f8988d69e5381e296d1f8a06d77d292b18a48f"
+    },
+    "b2u56-l1-lesson": {
+      "length": 8,
+      "stepIdsSha256": "394ba178becd8f83e1846134364689a820d9919f26938bf30d3d54e5d1f34098"
+    },
+    "b2u56-l2-lesson": {
+      "length": 11,
+      "stepIdsSha256": "a6d85b21e309731da82d69e6c28cf0b4bb290e43d2b888b2064b3fa7606d1b75"
+    },
+    "b2u56-l3-lesson": {
+      "length": 11,
+      "stepIdsSha256": "a6400f3dffe3a04d9b39831d3da82351775305d266d9bd17dde0c817f0cb2d1d"
+    },
+    "b2u56-l4-lesson": {
+      "length": 25,
+      "stepIdsSha256": "7bc91707e49f9b526f6d95af45355687ad2421c2ea0f5688111834c7a0e5a21e"
+    },
+    "b2u56-l5-lesson": {
+      "length": 15,
+      "stepIdsSha256": "bd5080ac2c607538b4235890c1628db04a7c9d021c07d0099856e8029601c153"
+    },
+    "b2u56-l6-lesson": {
+      "length": 12,
+      "stepIdsSha256": "1a6503fb078aa9bd0e8dacf91d352267f05c66d82351aa6b1c7ff566fe086452"
+    },
+    "b2u56-l7-lesson": {
+      "length": 40,
+      "stepIdsSha256": "5f5d922b4ef0247cb64d410712d17a28e89f2cec3154f3a73e6ca24b057f9ffc"
     }
   }
 }

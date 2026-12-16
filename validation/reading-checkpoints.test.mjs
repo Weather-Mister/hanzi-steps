@@ -44,7 +44,9 @@ for(const r of readingCheckpoints){
     const bothAnd=token.text==='又'&&order.indexOf(index.vocabulary['又…又…'][3])<=end&&r.lines.every(l=>!/又/u.test(l.text.replace(/又[^又，。！？、]{1,3}又/gu,'')));
     // 買票 reads 票 as the ticket of the known 車票; the standalone noun 票 is taught in Book 2 unit 41.
     const ticket=token.text==='票'&&r.unitId==='unit-28'&&order.indexOf(index.vocabulary['車票'][3])<=end;
-    assert.ok(clockOne||meetShort||rainVerb||yellowRedup||holidaySplit||noNeed||goBack||bothAnd||ticket||r.glosses[token.text]?.unfamiliar,`Later word ${token.text} needs explicit support`);
+    // 快要…了 (be about to) is taught as grammar in unit 43 (u43-imminent); the word card 快要 comes later, in Book 2 unit 53.
+    const aboutTo=token.text==='快要'&&order.indexOf('unit-43')<=end&&order.indexOf('unit-43')>=0;
+    assert.ok(clockOne||meetShort||rainVerb||yellowRedup||holidaySplit||noNeed||goBack||bothAnd||ticket||aboutTo||r.glosses[token.text]?.unfamiliar,`Later word ${token.text} needs explicit support`);
    }
   }
   assert.ok(unknown.size<=3,`Too many unfamiliar characters: ${[...unknown]}`);

@@ -1234,6 +1234,13 @@
           "下雨"
         ],
         "note": "Separated rain verb in 下了…的雨, not the later directional word; u43-completed-duration."
+      },
+      "快要": {
+        "sourceWords": [
+          "快",
+          "要"
+        ],
+        "note": "快要…了 (be about to), taught with the soon sense of 快 and the about-to sense of 要 in unit 43 (u43-imminent); 快要 gets its own word card later, in Book 2 unit 53."
       }
     }
   },

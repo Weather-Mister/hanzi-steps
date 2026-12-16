@@ -113,6 +113,8 @@ test('Real grammar use has an earlier introduction and meaningful negative/quest
   if(['b2u51-l6-cai-jiu','b2u52-l4-zhiyou-cai'].includes(g.id)){assert.ok(!g.examples.some(e=>/[不沒]/u.test(e.text.replace('是不是',''))));assert.ok(g.examples.some(e=>e.text.endsWith('？')));continue;}
   // The book gives 會…的 (Lesson 13, Grammar V) only the negative 不會…的 and no question form.
   if(g.id==='b2u52-l6-hui-de'){assert.ok(g.examples.some(e=>e.text.includes('不會')));assert.ok(!g.examples.some(e=>e.text.endsWith('？')));assert.match(g.explanation,/negative uses only 不會…的/);continue;}
+  // The book gives 就要…了 (Lesson 14, Grammar I) questions with 是不是 but no negative form.
+  if(g.id==='b2u53-l1-jiuyao-le'){assert.ok(!g.examples.some(e=>/[不沒]/u.test(e.text.replace('是不是',''))));assert.match(g.explanation,/no negative form/);assert.ok(g.examples.some(e=>e.text.endsWith('？')));continue;}
   assert.ok(g.examples.some(e=>/[不沒]/u.test(e.text)),`${g.id}: no negative model`);
   assert.ok(g.examples.some(e=>e.text.endsWith('？')),`${g.id}: no question model`);
  }
