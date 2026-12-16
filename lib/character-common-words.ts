@@ -3532,7 +3532,7 @@ export const supplementaryCharacterCommonWords:Record<string,CharacterCommonWord
     {
       "text": "西方",
       "pinyin": "xīfāng",
-      "meaning": "the west; western"
+      "meaning": "the West, Western countries"
     }
   ],
   "見": [
@@ -7510,7 +7510,7 @@ export const supplementaryCharacterCommonWords:Record<string,CharacterCommonWord
     {
       "text": "食品",
       "pinyin": "shípǐn",
-      "meaning": "food product; food"
+      "meaning": "food, food products"
     },
     {
       "text": "品質",
@@ -9491,6 +9491,409 @@ export const supplementaryCharacterCommonWords:Record<string,CharacterCommonWord
       "text": "散漫",
       "pinyin": "sǎnmàn",
       "meaning": "careless; undisciplined"
+    }
+  ],
+  "素": [
+    {
+      "text": "樸素",
+      "pinyin": "pǔsù",
+      "meaning": "plain; simple"
+    },
+    {
+      "text": "因素",
+      "pinyin": "yīnsù",
+      "meaning": "factor"
+    },
+    {
+      "text": "素描",
+      "pinyin": "sùmiáo",
+      "meaning": "sketch"
+    }
+  ],
+  "速": [
+    {
+      "text": "速度",
+      "pinyin": "sùdù",
+      "meaning": "speed"
+    },
+    {
+      "text": "快速",
+      "pinyin": "kuàisù",
+      "meaning": "fast; rapid"
+    },
+    {
+      "text": "高速公路",
+      "pinyin": "gāosù gōnglù",
+      "meaning": "freeway"
+    }
+  ],
+  "讓": [
+    {
+      "text": "讓步",
+      "pinyin": "ràngbù",
+      "meaning": "give in; make a concession"
+    },
+    {
+      "text": "禮讓",
+      "pinyin": "lǐràng",
+      "meaning": "give way politely"
+    },
+    {
+      "text": "讓座",
+      "pinyin": "ràngzuò",
+      "meaning": "give up your seat"
+    }
+  ],
+  "堡": [
+    {
+      "text": "城堡",
+      "pinyin": "chéngbǎo",
+      "meaning": "castle"
+    },
+    {
+      "text": "堡壘",
+      "pinyin": "bǎolěi",
+      "meaning": "fortress"
+    }
+  ],
+  "變": [
+    {
+      "text": "改變",
+      "pinyin": "gǎibiàn",
+      "meaning": "change"
+    },
+    {
+      "text": "變化",
+      "pinyin": "biànhuà",
+      "meaning": "change; variation"
+    },
+    {
+      "text": "變成",
+      "pinyin": "biànchéng",
+      "meaning": "turn into"
+    }
+  ],
+  "胖": [
+    {
+      "text": "發胖",
+      "pinyin": "fāpàng",
+      "meaning": "put on weight"
+    },
+    {
+      "text": "胖胖的",
+      "pinyin": "pàngpàng de",
+      "meaning": "chubby"
+    },
+    {
+      "text": "肥胖",
+      "pinyin": "féipàng",
+      "meaning": "obese"
+    }
+  ],
+  "膩": [
+    {
+      "text": "細膩",
+      "pinyin": "xìnì",
+      "meaning": "fine; delicate"
+    },
+    {
+      "text": "吃膩",
+      "pinyin": "chīnì",
+      "meaning": "be sick of eating"
+    },
+    {
+      "text": "膩了",
+      "pinyin": "nì le",
+      "meaning": "fed up with it"
+    }
+  ],
+  "青": [
+    {
+      "text": "青年",
+      "pinyin": "qīngnián",
+      "meaning": "young people"
+    },
+    {
+      "text": "青少年",
+      "pinyin": "qīngshàonián",
+      "meaning": "teenager"
+    },
+    {
+      "text": "青春",
+      "pinyin": "qīngchūn",
+      "meaning": "youth"
+    }
+  ],
+  "瘦": [
+    {
+      "text": "瘦身",
+      "pinyin": "shòushēn",
+      "meaning": "slim down"
+    },
+    {
+      "text": "瘦肉",
+      "pinyin": "shòuròu",
+      "meaning": "lean meat"
+    },
+    {
+      "text": "瘦小",
+      "pinyin": "shòuxiǎo",
+      "meaning": "thin and small"
+    }
+  ],
+  "鹹": [
+    {
+      "text": "鹹魚",
+      "pinyin": "xiányú",
+      "meaning": "salted fish"
+    },
+    {
+      "text": "鹹味",
+      "pinyin": "xiánwèi",
+      "meaning": "salty taste"
+    },
+    {
+      "text": "鹹酥雞",
+      "pinyin": "xiánsūjī",
+      "meaning": "Taiwanese fried chicken bites"
+    }
+  ],
+  "炸": [
+    {
+      "text": "炸雞",
+      "pinyin": "zhájī",
+      "meaning": "fried chicken"
+    },
+    {
+      "text": "炸彈",
+      "pinyin": "zhàdàn",
+      "meaning": "bomb"
+    },
+    {
+      "text": "爆炸",
+      "pinyin": "bàozhà",
+      "meaning": "explode"
+    }
+  ],
+  "烤": [
+    {
+      "text": "烤箱",
+      "pinyin": "kǎoxiāng",
+      "meaning": "oven"
+    },
+    {
+      "text": "烤鴨",
+      "pinyin": "kǎoyā",
+      "meaning": "roast duck"
+    },
+    {
+      "text": "燒烤",
+      "pinyin": "shāokǎo",
+      "meaning": "barbecue"
+    }
+  ],
+  "拉": [
+    {
+      "text": "拉麵",
+      "pinyin": "lāmiàn",
+      "meaning": "ramen; pulled noodles"
+    },
+    {
+      "text": "拉開",
+      "pinyin": "lākāi",
+      "meaning": "pull open"
+    },
+    {
+      "text": "拉鍊",
+      "pinyin": "lāliàn",
+      "meaning": "zipper"
+    }
+  ],
+  "宗": [
+    {
+      "text": "祖宗",
+      "pinyin": "zǔzōng",
+      "meaning": "ancestors"
+    },
+    {
+      "text": "正宗",
+      "pinyin": "zhèngzōng",
+      "meaning": "authentic"
+    },
+    {
+      "text": "宗旨",
+      "pinyin": "zōngzhǐ",
+      "meaning": "aim; purpose"
+    }
+  ],
+  "薯": [
+    {
+      "text": "薯片",
+      "pinyin": "shǔpiàn",
+      "meaning": "potato chips"
+    },
+    {
+      "text": "馬鈴薯",
+      "pinyin": "mǎlíngshǔ",
+      "meaning": "potato"
+    },
+    {
+      "text": "番薯",
+      "pinyin": "fānshǔ",
+      "meaning": "sweet potato"
+    }
+  ],
+  "簡": [
+    {
+      "text": "簡直",
+      "pinyin": "jiǎnzhí",
+      "meaning": "simply; just"
+    },
+    {
+      "text": "簡短",
+      "pinyin": "jiǎnduǎn",
+      "meaning": "brief; short"
+    },
+    {
+      "text": "簡化",
+      "pinyin": "jiǎnhuà",
+      "meaning": "simplify"
+    }
+  ],
+  "單": [
+    {
+      "text": "菜單",
+      "pinyin": "càidān",
+      "meaning": "menu"
+    },
+    {
+      "text": "單字",
+      "pinyin": "dānzì",
+      "meaning": "vocabulary word"
+    },
+    {
+      "text": "單位",
+      "pinyin": "dānwèi",
+      "meaning": "unit (of measure or organization)"
+    }
+  ],
+  "蒸": [
+    {
+      "text": "蒸餃",
+      "pinyin": "zhēngjiǎo",
+      "meaning": "steamed dumpling"
+    },
+    {
+      "text": "蒸氣",
+      "pinyin": "zhēngqì",
+      "meaning": "steam"
+    },
+    {
+      "text": "蒸發",
+      "pinyin": "zhēngfā",
+      "meaning": "evaporate"
+    }
+  ],
+  "汙": [
+    {
+      "text": "汙水",
+      "pinyin": "wūshuǐ",
+      "meaning": "dirty water; sewage"
+    },
+    {
+      "text": "貪汙",
+      "pinyin": "tānwū",
+      "meaning": "corruption"
+    },
+    {
+      "text": "汙點",
+      "pinyin": "wūdiǎn",
+      "meaning": "stain; blemish"
+    }
+  ],
+  "染": [
+    {
+      "text": "感染",
+      "pinyin": "gǎnrǎn",
+      "meaning": "infect; infection"
+    },
+    {
+      "text": "染髮",
+      "pinyin": "rǎnfà",
+      "meaning": "dye your hair"
+    },
+    {
+      "text": "傳染",
+      "pinyin": "chuánrǎn",
+      "meaning": "spread (a disease)"
+    }
+  ],
+  "嚴": [
+    {
+      "text": "嚴格",
+      "pinyin": "yángé",
+      "meaning": "strict"
+    },
+    {
+      "text": "嚴肅",
+      "pinyin": "yánsù",
+      "meaning": "serious; solemn"
+    },
+    {
+      "text": "尊嚴",
+      "pinyin": "zūnyán",
+      "meaning": "dignity"
+    }
+  ],
+  "衛": [
+    {
+      "text": "保衛",
+      "pinyin": "bǎowèi",
+      "meaning": "defend"
+    },
+    {
+      "text": "衛星",
+      "pinyin": "wèixīng",
+      "meaning": "satellite"
+    },
+    {
+      "text": "警衛",
+      "pinyin": "jǐngwèi",
+      "meaning": "security guard"
+    }
+  ],
+  "營": [
+    {
+      "text": "經營",
+      "pinyin": "jīngyíng",
+      "meaning": "run (a business)"
+    },
+    {
+      "text": "營業",
+      "pinyin": "yíngyè",
+      "meaning": "be open for business"
+    },
+    {
+      "text": "露營",
+      "pinyin": "lùyíng",
+      "meaning": "go camping"
+    }
+  ],
+  "養": [
+    {
+      "text": "養成",
+      "pinyin": "yǎngchéng",
+      "meaning": "form (a habit)"
+    },
+    {
+      "text": "保養",
+      "pinyin": "bǎoyǎng",
+      "meaning": "take care of; maintain"
+    },
+    {
+      "text": "養狗",
+      "pinyin": "yǎng gǒu",
+      "meaning": "keep a dog"
     }
   ]
 };

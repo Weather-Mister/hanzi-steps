@@ -59,7 +59,9 @@ test('Strict prerequisite learner sees characters and rules before assessed use'
       // 提 appears inside the taught compound 提款機 before the independent verb card.
       // 練 appears inside 練習 (Book 2 unit 11) before the standalone verb card in unit 32.
       const insidePractice=word==='練'&&!payload.replaceAll('練習','').includes('練');
-      assert.ok((word==='提'&&taughtWords.has('提款機'))||insidePractice,`${step.id}: assessed before ${word} was explained`);
+      // 吃素食 (eat vegetarian food, unit 45 lesson 2) is 吃 + 素食, read before the 吃素 card in lesson 5.
+      const insideSushi=word==='吃素'&&!payload.replaceAll('吃素食','').includes('吃素');
+      assert.ok((word==='提'&&taughtWords.has('提款機'))||insidePractice||insideSushi,`${step.id}: assessed before ${word} was explained`);
      }
     }
    }

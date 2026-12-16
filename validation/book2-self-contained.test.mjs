@@ -49,7 +49,10 @@ test('Words are introduced before assessment across unit boundaries, including d
  // AABB reduplication (輕輕鬆鬆, 乾乾淨淨) reads as its known AB base word, not as a new word A.
  const vocabSet=new Set(vocab);
  const unreduplicate=text=>text.replace(/(\p{Script=Han})\1(\p{Script=Han})\2/gu,(m,a,b)=>vocabSet.has(a+b)?a+b:m);
- function missing(text){const result=new Set();for(const run of unreduplicate(text).match(/[\p{Script=Han}]+/gu)||[]){let i=0;while(i<run.length){const word=vocab.find(w=>run.startsWith(w,i));if(word){if(!known.has(word))result.add(word);i+=word.length;}else i++;}}return [...result];}
+ // Read as the generator reads them: 說 + 法文, 有 + 機會, 吃 + 素食, not the later words 說法, 有機 and 吃素.
+ // 起 after 得 or 不 (買得起, 買不起) is the afford complement from unit 36, not the unit 47 word 起 (bring up).
+ const splits=[['說法文','說'],['有機會','有'],['吃素食','吃']];
+ function missing(text){const result=new Set();for(const run of unreduplicate(text).match(/[\p{Script=Han}]+/gu)||[]){let i=0;while(i<run.length){const split=splits.find(([k])=>run.startsWith(k,i));const word=split?split[1]:vocab.find(w=>run.startsWith(w,i));if(word==='起'&&i>0&&'得不'.includes(run[i-1])){i++;continue;}if(word){if(!known.has(word))result.add(word);i+=word.length;}else i++;}}return [...result];}
  for(const u of book2)for(const l of u.lessons)for(const s of l.steps){
   if(s.type==='phrase'){
    const p=u.phrases[s.phrase];if(u.newVocabulary.some(w=>w.text===p.text))known.add(p.text);

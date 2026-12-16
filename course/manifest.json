@@ -566,6 +566,30 @@
           "order": 44,
           "title": "A Trip Worth Taking",
           "path": "course/book2/unit44.ts"
+        },
+        {
+          "id": "book-2-unit-45",
+          "order": 45,
+          "title": "A New Vegetarian Place",
+          "path": "course/book2/unit45.ts"
+        },
+        {
+          "id": "book-2-unit-46",
+          "order": 46,
+          "title": "Greasy Food Makes You Fat",
+          "path": "course/book2/unit46.ts"
+        },
+        {
+          "id": "book-2-unit-47",
+          "order": 47,
+          "title": "Not Every Meal",
+          "path": "course/book2/unit47.ts"
+        },
+        {
+          "id": "book-2-unit-48",
+          "order": 48,
+          "title": "The Simpler the Better",
+          "path": "course/book2/unit48.ts"
         }
       ]
     },
