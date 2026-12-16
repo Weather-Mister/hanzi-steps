@@ -112,7 +112,7 @@ export function StatisticsScreen({
     <article className="statistics-quick-card"><Repeat2 size={20}/><span>Direct attempts</span><strong>{stats.totalPracticeAttempts}</strong><small>{stats.totalCleanTracked?stats.strictAccuracy+'% strict accuracy':'Strict scoring starts now'}</small></article>
    </section>
 
-   <section className="statistics-milestones" aria-label="Streak milestones">
+   <section className="streak-badges" aria-label="Streak milestones">
     {STREAK_MILESTONES.map(m=>{const earned=streakReady&&stats.streak.best>=m.days;return <div key={m.days} className={earned?'earned':''} title={earned?`Earned: ${m.days}-day streak`:`Reach a ${m.days}-day streak`}><span><Flame size={15}/>{m.days}</span><small>{m.name}</small></div>})}
    </section>
 
