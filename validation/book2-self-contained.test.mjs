@@ -50,9 +50,10 @@ test('Words are introduced before assessment across unit boundaries, including d
  const vocabSet=new Set(vocab);
  const unreduplicate=text=>text.replace(/(\p{Script=Han})\1(\p{Script=Han})\2/gu,(m,a,b)=>vocabSet.has(a+b)?a+b:m);
  // Read as the generator reads them: 說 + 法文, 有 + 機會, 吃 + 素食, 就 + 要檢查, 一 + 起床, not the later words 說法, 有機, 吃素 and 就要 'about to', or 一起 (together).
+ // 好了 'OK, all right' (unit 58) opens a clause; inside a run it is verb + 好 (done) + 了 (搬好了, 準備好了, 太好了).
  // 起 after 得 or 不 (買得起, 買不起) is the afford complement from unit 36, not the unit 47 word 起 (bring up).
  const splits=[['說法文','說'],['有機會','有'],['吃素食','吃'],['就要檢查','就'],['一起床','一']];
- function missing(text){const result=new Set();for(const run of unreduplicate(text).match(/[\p{Script=Han}]+/gu)||[]){let i=0;while(i<run.length){const split=splits.find(([k])=>run.startsWith(k,i));const word=split?split[1]:vocab.find(w=>run.startsWith(w,i));if(word==='起'&&i>0&&'得不'.includes(run[i-1])){i++;continue;}if(word){if(!known.has(word))result.add(word);i+=word.length;}else i++;}}return [...result];}
+ function missing(text){const result=new Set();for(const run of unreduplicate(text).match(/[\p{Script=Han}]+/gu)||[]){let i=0;while(i<run.length){const split=splits.find(([k])=>run.startsWith(k,i));const word=i>0&&run.startsWith('好了',i)?'好':split?split[1]:vocab.find(w=>run.startsWith(w,i));if(word==='起'&&i>0&&'得不'.includes(run[i-1])){i++;continue;}if(word){if(!known.has(word))result.add(word);i+=word.length;}else i++;}}return [...result];}
  for(const u of book2)for(const l of u.lessons)for(const s of l.steps){
   if(s.type==='phrase'){
    const p=u.phrases[s.phrase];if(u.newVocabulary.some(w=>w.text===p.text))known.add(p.text);
@@ -79,7 +80,11 @@ test('Words are introduced before assessment across unit boundaries, including d
   // The same frozen rule names the 起來 ending on its own; 起來 (get up) is a Lesson 8 word (unit 30).
   if(s.type==='grammar')assert.deepEqual(missing(strings(u.grammarRules[s.grammar]).join(' ')),s.id==='b2u2-l4-g-evaluative-explain'?['起來','看起來']:[],`${s.id}: future vocabulary in grammar examples`);
   if(['select','listen','order'].includes(s.type)){
-   const payload=[s.prompt,...(s.options||[]),s.audioText,...(s.tokens||[]),s.type==='order'?u.phrases[s.phrase].text:''].filter(Boolean).join(' ');
+   // An order tile 好了 cut from inside a run (搬好了 → 搬 / 好了) is the complement 好 + 了, not the clause-opening word 好了 (OK).
+   const orderText=s.type==='order'?u.phrases[s.phrase].text:'';
+   const complementHaole=/\p{Script=Han}好了/u.test(orderText)&&!/(^|[^\p{Script=Han}])好了/u.test(orderText);
+   const tiles=(s.tokens||[]).map(t=>t==='好了'&&complementHaole?'好':t);
+   const payload=[s.prompt,...(s.options||[]),s.audioText,...tiles,orderText].filter(Boolean).join(' ');
    // Verb + 起來 (吃起來 tastes) is unit 2's taught evaluative pattern, not the Lesson 8 verb 起來 (get up, unit 30).
    const evaluative=/[吃聽看]起來/u.test(payload)&&!/(?<![吃聽看])起來/u.test(payload);
    assert.deepEqual(missing(payload),evaluative&&missing(payload).includes('起來')?['起來']:[],`${s.id}: word assessed before introduction`);

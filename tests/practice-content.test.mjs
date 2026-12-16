@@ -14,7 +14,7 @@ import {
 import {eligibleMegaVocabulary,makeMegaQueue} from '../lib/mega-challenge.ts';
 import {vocabularyLookup} from '../lib/vocabulary-lookup.ts';
 
-const stripSurface=value=>String(value).normalize('NFKC').trim().replace(/[\s，。！？、,.!?;；:：'"“”‘’（）()]/g,'');
+const stripSurface=value=>String(value).normalize('NFKC').trim().replace(/[\s，。！？、,.!?;；:：'"“”‘’（）()「」『』]/g,'');
 const allUnitIds=books.flatMap(book=>book.unitIds);
 const unitById=new Map(units.map(unit=>[unit.id,unit]));
 const lessonById=new Map(lessons.map(lesson=>[lesson.id,lesson]));

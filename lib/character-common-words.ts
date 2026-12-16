@@ -664,7 +664,7 @@ export const supplementaryCharacterCommonWords:Record<string,CharacterCommonWord
     {
       "text": "打掃",
       "pinyin": "dǎsǎo",
-      "meaning": "clean; sweep"
+      "meaning": "to clean (a place)"
     },
     {
       "text": "打字",
@@ -919,7 +919,7 @@ export const supplementaryCharacterCommonWords:Record<string,CharacterCommonWord
     {
       "text": "國外",
       "pinyin": "guówài",
-      "meaning": "abroad; overseas"
+      "meaning": "abroad"
     },
     {
       "text": "外國人",
@@ -1066,7 +1066,7 @@ export const supplementaryCharacterCommonWords:Record<string,CharacterCommonWord
     {
       "text": "孩子",
       "pinyin": "háizi",
-      "meaning": "child"
+      "meaning": "child, children"
     },
     {
       "text": "桌子",
@@ -1919,7 +1919,7 @@ export const supplementaryCharacterCommonWords:Record<string,CharacterCommonWord
     {
       "text": "國外",
       "pinyin": "guówài",
-      "meaning": "abroad; overseas"
+      "meaning": "abroad"
     },
     {
       "text": "美國",
@@ -2294,7 +2294,7 @@ export const supplementaryCharacterCommonWords:Record<string,CharacterCommonWord
     {
       "text": "出門",
       "pinyin": "chūmén",
-      "meaning": "go out; leave home"
+      "meaning": "to go out, leave home"
     }
   ],
   "醫": [
@@ -2389,7 +2389,7 @@ export const supplementaryCharacterCommonWords:Record<string,CharacterCommonWord
     {
       "text": "睡著",
       "pinyin": "shuìzháo",
-      "meaning": "fall asleep; be asleep"
+      "meaning": "to fall asleep"
     },
     {
       "text": "睡眠",
@@ -4385,7 +4385,7 @@ export const supplementaryCharacterCommonWords:Record<string,CharacterCommonWord
     {
       "text": "出門",
       "pinyin": "chūmén",
-      "meaning": "go out; leave home"
+      "meaning": "to go out, leave home"
     },
     {
       "text": "出發",
@@ -5637,7 +5637,7 @@ export const supplementaryCharacterCommonWords:Record<string,CharacterCommonWord
     {
       "text": "年糕",
       "pinyin": "niángāo",
-      "meaning": "rice cake"
+      "meaning": "New Year rice cake"
     }
   ],
   "如": [
@@ -5665,8 +5665,8 @@ export const supplementaryCharacterCommonWords:Record<string,CharacterCommonWord
     },
     {
       "text": "春節",
-      "pinyin": "chūnjié",
-      "meaning": "Lunar New Year; Spring Festival"
+      "pinyin": "Chūnjié",
+      "meaning": "the Lunar New Year, the Spring Festival"
     }
   ],
   "冬": [
@@ -6618,7 +6618,7 @@ export const supplementaryCharacterCommonWords:Record<string,CharacterCommonWord
     {
       "text": "過年",
       "pinyin": "guònián",
-      "meaning": "celebrate the New Year"
+      "meaning": "to celebrate the Lunar New Year"
     },
     {
       "text": "過來",
@@ -7238,7 +7238,7 @@ export const supplementaryCharacterCommonWords:Record<string,CharacterCommonWord
     {
       "text": "平安",
       "pinyin": "píng'ān",
-      "meaning": "safe and sound; peaceful"
+      "meaning": "safe and sound, peaceful"
     },
     {
       "text": "平常",
@@ -7488,7 +7488,7 @@ export const supplementaryCharacterCommonWords:Record<string,CharacterCommonWord
     {
       "text": "睡著",
       "pinyin": "shuìzháo",
-      "meaning": "fall asleep; be asleep"
+      "meaning": "to fall asleep"
     },
     {
       "text": "著名",
@@ -10477,6 +10477,236 @@ export const supplementaryCharacterCommonWords:Record<string,CharacterCommonWord
       "text": "專門",
       "pinyin": "zhuānmén",
       "meaning": "specialized; especially"
+    }
+  ],
+  "夕": [
+    {
+      "text": "夕陽",
+      "pinyin": "xìyáng",
+      "meaning": "setting sun"
+    },
+    {
+      "text": "七夕",
+      "pinyin": "qīxì",
+      "meaning": "Qixi Festival (Chinese Valentine’s Day)"
+    }
+  ],
+  "伯": [
+    {
+      "text": "伯父",
+      "pinyin": "bófù",
+      "meaning": "uncle (father’s older brother)"
+    },
+    {
+      "text": "老伯",
+      "pinyin": "lǎobó",
+      "meaning": "old man; uncle"
+    }
+  ],
+  "擾": [
+    {
+      "text": "干擾",
+      "pinyin": "gānrǎo",
+      "meaning": "to interfere"
+    },
+    {
+      "text": "困擾",
+      "pinyin": "kùnrǎo",
+      "meaning": "to trouble; worry"
+    }
+  ],
+  "圍": [
+    {
+      "text": "周圍",
+      "pinyin": "zhōuwéi",
+      "meaning": "around; surroundings"
+    },
+    {
+      "text": "範圍",
+      "pinyin": "fànwéi",
+      "meaning": "range; scope"
+    },
+    {
+      "text": "包圍",
+      "pinyin": "bāowéi",
+      "meaning": "to surround"
+    }
+  ],
+  "爐": [
+    {
+      "text": "火爐",
+      "pinyin": "huǒlú",
+      "meaning": "stove"
+    },
+    {
+      "text": "微波爐",
+      "pinyin": "wēibōlú",
+      "meaning": "microwave oven"
+    }
+  ],
+  "壓": [
+    {
+      "text": "壓力",
+      "pinyin": "yālì",
+      "meaning": "pressure; stress"
+    },
+    {
+      "text": "血壓",
+      "pinyin": "xiěyā",
+      "meaning": "blood pressure"
+    }
+  ],
+  "吉": [
+    {
+      "text": "吉他",
+      "pinyin": "jítā",
+      "meaning": "guitar"
+    }
+  ],
+  "祥": [
+    {
+      "text": "慈祥",
+      "pinyin": "cíxiáng",
+      "meaning": "kindly (of an older person)"
+    }
+  ],
+  "財": [
+    {
+      "text": "財產",
+      "pinyin": "cáichǎn",
+      "meaning": "property; assets"
+    },
+    {
+      "text": "理財",
+      "pinyin": "lǐcái",
+      "meaning": "to manage money"
+    }
+  ],
+  "紀": [
+    {
+      "text": "世紀",
+      "pinyin": "shìjì",
+      "meaning": "century"
+    },
+    {
+      "text": "紀念",
+      "pinyin": "jìniàn",
+      "meaning": "to commemorate"
+    },
+    {
+      "text": "紀錄",
+      "pinyin": "jìlù",
+      "meaning": "record"
+    }
+  ],
+  "掃": [
+    {
+      "text": "掃地",
+      "pinyin": "sǎodì",
+      "meaning": "to sweep the floor"
+    },
+    {
+      "text": "掃描",
+      "pinyin": "sǎomiáo",
+      "meaning": "to scan"
+    }
+  ],
+  "聯": [
+    {
+      "text": "聯絡",
+      "pinyin": "liánluò",
+      "meaning": "to contact; get in touch"
+    },
+    {
+      "text": "聯合國",
+      "pinyin": "Liánhéguó",
+      "meaning": "the United Nations"
+    }
+  ],
+  "貼": [
+    {
+      "text": "貼紙",
+      "pinyin": "tiēzhǐ",
+      "meaning": "sticker"
+    },
+    {
+      "text": "體貼",
+      "pinyin": "tǐtiē",
+      "meaning": "considerate"
+    }
+  ],
+  "餘": [
+    {
+      "text": "業餘",
+      "pinyin": "yèyú",
+      "meaning": "amateur; spare-time"
+    },
+    {
+      "text": "多餘",
+      "pinyin": "duōyú",
+      "meaning": "extra; unnecessary"
+    }
+  ],
+  "升": [
+    {
+      "text": "升級",
+      "pinyin": "shēngjí",
+      "meaning": "to upgrade"
+    },
+    {
+      "text": "上升",
+      "pinyin": "shàngshēng",
+      "meaning": "to rise"
+    }
+  ],
+  "橘": [
+    {
+      "text": "橘色",
+      "pinyin": "júsè",
+      "meaning": "orange (color)"
+    }
+  ],
+  "守": [
+    {
+      "text": "遵守",
+      "pinyin": "zūnshǒu",
+      "meaning": "to obey; follow (rules)"
+    },
+    {
+      "text": "保守",
+      "pinyin": "bǎoshǒu",
+      "meaning": "conservative"
+    }
+  ],
+  "鞭": [
+    {
+      "text": "鞭子",
+      "pinyin": "biānzi",
+      "meaning": "whip"
+    }
+  ],
+  "炮": [
+    {
+      "text": "大炮",
+      "pinyin": "dàpào",
+      "meaning": "cannon"
+    }
+  ],
+  "初": [
+    {
+      "text": "當初",
+      "pinyin": "dāngchū",
+      "meaning": "at first; originally"
+    },
+    {
+      "text": "初中",
+      "pinyin": "chūzhōng",
+      "meaning": "junior high school"
+    },
+    {
+      "text": "最初",
+      "pinyin": "zuìchū",
+      "meaning": "at first; initially"
     }
   ]
 };

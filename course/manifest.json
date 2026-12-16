@@ -638,6 +638,30 @@
           "order": 56,
           "title": "Going Home to Teach",
           "path": "course/book2/unit56.ts"
+        },
+        {
+          "id": "book-2-unit-57",
+          "order": 57,
+          "title": "New Year’s Eve Dinner",
+          "path": "course/book2/unit57.ts"
+        },
+        {
+          "id": "book-2-unit-58",
+          "order": 58,
+          "title": "Red Envelopes",
+          "path": "course/book2/unit58.ts"
+        },
+        {
+          "id": "book-2-unit-59",
+          "order": 59,
+          "title": "Getting Ready for the New Year",
+          "path": "course/book2/unit59.ts"
+        },
+        {
+          "id": "book-2-unit-60",
+          "order": 60,
+          "title": "New Year Visits",
+          "path": "course/book2/unit60.ts"
         }
       ]
     },

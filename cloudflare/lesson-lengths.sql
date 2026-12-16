@@ -728,6 +728,48 @@ INSERT INTO lesson_lengths(lesson_id,steps,historical_steps) VALUES('b2u56-l6-le
  ON CONFLICT(lesson_id) DO UPDATE SET historical_steps=(SELECT json_group_array(value) FROM (SELECT DISTINCT value FROM json_each(lesson_lengths.historical_steps) UNION SELECT value FROM json_each(excluded.historical_steps) UNION SELECT lesson_lengths.steps WHERE lesson_lengths.steps<>excluded.steps)),steps=excluded.steps;
 INSERT INTO lesson_lengths(lesson_id,steps,historical_steps) VALUES('b2u56-l7-lesson',40,'[]')
  ON CONFLICT(lesson_id) DO UPDATE SET historical_steps=(SELECT json_group_array(value) FROM (SELECT DISTINCT value FROM json_each(lesson_lengths.historical_steps) UNION SELECT value FROM json_each(excluded.historical_steps) UNION SELECT lesson_lengths.steps WHERE lesson_lengths.steps<>excluded.steps)),steps=excluded.steps;
+INSERT INTO lesson_lengths(lesson_id,steps,historical_steps) VALUES('b2u57-l1-lesson',8,'[]')
+ ON CONFLICT(lesson_id) DO UPDATE SET historical_steps=(SELECT json_group_array(value) FROM (SELECT DISTINCT value FROM json_each(lesson_lengths.historical_steps) UNION SELECT value FROM json_each(excluded.historical_steps) UNION SELECT lesson_lengths.steps WHERE lesson_lengths.steps<>excluded.steps)),steps=excluded.steps;
+INSERT INTO lesson_lengths(lesson_id,steps,historical_steps) VALUES('b2u57-l2-lesson',13,'[]')
+ ON CONFLICT(lesson_id) DO UPDATE SET historical_steps=(SELECT json_group_array(value) FROM (SELECT DISTINCT value FROM json_each(lesson_lengths.historical_steps) UNION SELECT value FROM json_each(excluded.historical_steps) UNION SELECT lesson_lengths.steps WHERE lesson_lengths.steps<>excluded.steps)),steps=excluded.steps;
+INSERT INTO lesson_lengths(lesson_id,steps,historical_steps) VALUES('b2u57-l3-lesson',20,'[]')
+ ON CONFLICT(lesson_id) DO UPDATE SET historical_steps=(SELECT json_group_array(value) FROM (SELECT DISTINCT value FROM json_each(lesson_lengths.historical_steps) UNION SELECT value FROM json_each(excluded.historical_steps) UNION SELECT lesson_lengths.steps WHERE lesson_lengths.steps<>excluded.steps)),steps=excluded.steps;
+INSERT INTO lesson_lengths(lesson_id,steps,historical_steps) VALUES('b2u57-l4-lesson',8,'[]')
+ ON CONFLICT(lesson_id) DO UPDATE SET historical_steps=(SELECT json_group_array(value) FROM (SELECT DISTINCT value FROM json_each(lesson_lengths.historical_steps) UNION SELECT value FROM json_each(excluded.historical_steps) UNION SELECT lesson_lengths.steps WHERE lesson_lengths.steps<>excluded.steps)),steps=excluded.steps;
+INSERT INTO lesson_lengths(lesson_id,steps,historical_steps) VALUES('b2u57-l5-lesson',18,'[]')
+ ON CONFLICT(lesson_id) DO UPDATE SET historical_steps=(SELECT json_group_array(value) FROM (SELECT DISTINCT value FROM json_each(lesson_lengths.historical_steps) UNION SELECT value FROM json_each(excluded.historical_steps) UNION SELECT lesson_lengths.steps WHERE lesson_lengths.steps<>excluded.steps)),steps=excluded.steps;
+INSERT INTO lesson_lengths(lesson_id,steps,historical_steps) VALUES('b2u57-l6-lesson',12,'[]')
+ ON CONFLICT(lesson_id) DO UPDATE SET historical_steps=(SELECT json_group_array(value) FROM (SELECT DISTINCT value FROM json_each(lesson_lengths.historical_steps) UNION SELECT value FROM json_each(excluded.historical_steps) UNION SELECT lesson_lengths.steps WHERE lesson_lengths.steps<>excluded.steps)),steps=excluded.steps;
+INSERT INTO lesson_lengths(lesson_id,steps,historical_steps) VALUES('b2u57-l7-lesson',35,'[]')
+ ON CONFLICT(lesson_id) DO UPDATE SET historical_steps=(SELECT json_group_array(value) FROM (SELECT DISTINCT value FROM json_each(lesson_lengths.historical_steps) UNION SELECT value FROM json_each(excluded.historical_steps) UNION SELECT lesson_lengths.steps WHERE lesson_lengths.steps<>excluded.steps)),steps=excluded.steps;
+INSERT INTO lesson_lengths(lesson_id,steps,historical_steps) VALUES('b2u58-l1-lesson',6,'[]')
+ ON CONFLICT(lesson_id) DO UPDATE SET historical_steps=(SELECT json_group_array(value) FROM (SELECT DISTINCT value FROM json_each(lesson_lengths.historical_steps) UNION SELECT value FROM json_each(excluded.historical_steps) UNION SELECT lesson_lengths.steps WHERE lesson_lengths.steps<>excluded.steps)),steps=excluded.steps;
+INSERT INTO lesson_lengths(lesson_id,steps,historical_steps) VALUES('b2u58-l2-lesson',11,'[]')
+ ON CONFLICT(lesson_id) DO UPDATE SET historical_steps=(SELECT json_group_array(value) FROM (SELECT DISTINCT value FROM json_each(lesson_lengths.historical_steps) UNION SELECT value FROM json_each(excluded.historical_steps) UNION SELECT lesson_lengths.steps WHERE lesson_lengths.steps<>excluded.steps)),steps=excluded.steps;
+INSERT INTO lesson_lengths(lesson_id,steps,historical_steps) VALUES('b2u58-l3-lesson',6,'[]')
+ ON CONFLICT(lesson_id) DO UPDATE SET historical_steps=(SELECT json_group_array(value) FROM (SELECT DISTINCT value FROM json_each(lesson_lengths.historical_steps) UNION SELECT value FROM json_each(excluded.historical_steps) UNION SELECT lesson_lengths.steps WHERE lesson_lengths.steps<>excluded.steps)),steps=excluded.steps;
+INSERT INTO lesson_lengths(lesson_id,steps,historical_steps) VALUES('b2u58-l4-lesson',6,'[]')
+ ON CONFLICT(lesson_id) DO UPDATE SET historical_steps=(SELECT json_group_array(value) FROM (SELECT DISTINCT value FROM json_each(lesson_lengths.historical_steps) UNION SELECT value FROM json_each(excluded.historical_steps) UNION SELECT lesson_lengths.steps WHERE lesson_lengths.steps<>excluded.steps)),steps=excluded.steps;
+INSERT INTO lesson_lengths(lesson_id,steps,historical_steps) VALUES('b2u58-l5-lesson',27,'[]')
+ ON CONFLICT(lesson_id) DO UPDATE SET historical_steps=(SELECT json_group_array(value) FROM (SELECT DISTINCT value FROM json_each(lesson_lengths.historical_steps) UNION SELECT value FROM json_each(excluded.historical_steps) UNION SELECT lesson_lengths.steps WHERE lesson_lengths.steps<>excluded.steps)),steps=excluded.steps;
+INSERT INTO lesson_lengths(lesson_id,steps,historical_steps) VALUES('b2u58-l6-lesson',13,'[]')
+ ON CONFLICT(lesson_id) DO UPDATE SET historical_steps=(SELECT json_group_array(value) FROM (SELECT DISTINCT value FROM json_each(lesson_lengths.historical_steps) UNION SELECT value FROM json_each(excluded.historical_steps) UNION SELECT lesson_lengths.steps WHERE lesson_lengths.steps<>excluded.steps)),steps=excluded.steps;
+INSERT INTO lesson_lengths(lesson_id,steps,historical_steps) VALUES('b2u58-l7-lesson',30,'[]')
+ ON CONFLICT(lesson_id) DO UPDATE SET historical_steps=(SELECT json_group_array(value) FROM (SELECT DISTINCT value FROM json_each(lesson_lengths.historical_steps) UNION SELECT value FROM json_each(excluded.historical_steps) UNION SELECT lesson_lengths.steps WHERE lesson_lengths.steps<>excluded.steps)),steps=excluded.steps;
+INSERT INTO lesson_lengths(lesson_id,steps,historical_steps) VALUES('b2u59-l1-lesson',8,'[]')
+ ON CONFLICT(lesson_id) DO UPDATE SET historical_steps=(SELECT json_group_array(value) FROM (SELECT DISTINCT value FROM json_each(lesson_lengths.historical_steps) UNION SELECT value FROM json_each(excluded.historical_steps) UNION SELECT lesson_lengths.steps WHERE lesson_lengths.steps<>excluded.steps)),steps=excluded.steps;
+INSERT INTO lesson_lengths(lesson_id,steps,historical_steps) VALUES('b2u59-l2-lesson',13,'[]')
+ ON CONFLICT(lesson_id) DO UPDATE SET historical_steps=(SELECT json_group_array(value) FROM (SELECT DISTINCT value FROM json_each(lesson_lengths.historical_steps) UNION SELECT value FROM json_each(excluded.historical_steps) UNION SELECT lesson_lengths.steps WHERE lesson_lengths.steps<>excluded.steps)),steps=excluded.steps;
+INSERT INTO lesson_lengths(lesson_id,steps,historical_steps) VALUES('b2u59-l3-lesson',18,'[]')
+ ON CONFLICT(lesson_id) DO UPDATE SET historical_steps=(SELECT json_group_array(value) FROM (SELECT DISTINCT value FROM json_each(lesson_lengths.historical_steps) UNION SELECT value FROM json_each(excluded.historical_steps) UNION SELECT lesson_lengths.steps WHERE lesson_lengths.steps<>excluded.steps)),steps=excluded.steps;
+INSERT INTO lesson_lengths(lesson_id,steps,historical_steps) VALUES('b2u59-l4-lesson',6,'[]')
+ ON CONFLICT(lesson_id) DO UPDATE SET historical_steps=(SELECT json_group_array(value) FROM (SELECT DISTINCT value FROM json_each(lesson_lengths.historical_steps) UNION SELECT value FROM json_each(excluded.historical_steps) UNION SELECT lesson_lengths.steps WHERE lesson_lengths.steps<>excluded.steps)),steps=excluded.steps;
+INSERT INTO lesson_lengths(lesson_id,steps,historical_steps) VALUES('b2u59-l5-lesson',24,'[]')
+ ON CONFLICT(lesson_id) DO UPDATE SET historical_steps=(SELECT json_group_array(value) FROM (SELECT DISTINCT value FROM json_each(lesson_lengths.historical_steps) UNION SELECT value FROM json_each(excluded.historical_steps) UNION SELECT lesson_lengths.steps WHERE lesson_lengths.steps<>excluded.steps)),steps=excluded.steps;
+INSERT INTO lesson_lengths(lesson_id,steps,historical_steps) VALUES('b2u59-l6-lesson',15,'[]')
+ ON CONFLICT(lesson_id) DO UPDATE SET historical_steps=(SELECT json_group_array(value) FROM (SELECT DISTINCT value FROM json_each(lesson_lengths.historical_steps) UNION SELECT value FROM json_each(excluded.historical_steps) UNION SELECT lesson_lengths.steps WHERE lesson_lengths.steps<>excluded.steps)),steps=excluded.steps;
+INSERT INTO lesson_lengths(lesson_id,steps,historical_steps) VALUES('b2u59-l7-lesson',36,'[]')
+ ON CONFLICT(lesson_id) DO UPDATE SET historical_steps=(SELECT json_group_array(value) FROM (SELECT DISTINCT value FROM json_each(lesson_lengths.historical_steps) UNION SELECT value FROM json_each(excluded.historical_steps) UNION SELECT lesson_lengths.steps WHERE lesson_lengths.steps<>excluded.steps)),steps=excluded.steps;
 INSERT INTO lesson_lengths(lesson_id,steps,historical_steps) VALUES('b2u6-l1-lesson',10,'[]')
  ON CONFLICT(lesson_id) DO UPDATE SET historical_steps=(SELECT json_group_array(value) FROM (SELECT DISTINCT value FROM json_each(lesson_lengths.historical_steps) UNION SELECT value FROM json_each(excluded.historical_steps) UNION SELECT lesson_lengths.steps WHERE lesson_lengths.steps<>excluded.steps)),steps=excluded.steps;
 INSERT INTO lesson_lengths(lesson_id,steps,historical_steps) VALUES('b2u6-l2-lesson',9,'[]')
@@ -741,6 +783,20 @@ INSERT INTO lesson_lengths(lesson_id,steps,historical_steps) VALUES('b2u6-l5-les
 INSERT INTO lesson_lengths(lesson_id,steps,historical_steps) VALUES('b2u6-l6-lesson',15,'[]')
  ON CONFLICT(lesson_id) DO UPDATE SET historical_steps=(SELECT json_group_array(value) FROM (SELECT DISTINCT value FROM json_each(lesson_lengths.historical_steps) UNION SELECT value FROM json_each(excluded.historical_steps) UNION SELECT lesson_lengths.steps WHERE lesson_lengths.steps<>excluded.steps)),steps=excluded.steps;
 INSERT INTO lesson_lengths(lesson_id,steps,historical_steps) VALUES('b2u6-l7-lesson',32,'[]')
+ ON CONFLICT(lesson_id) DO UPDATE SET historical_steps=(SELECT json_group_array(value) FROM (SELECT DISTINCT value FROM json_each(lesson_lengths.historical_steps) UNION SELECT value FROM json_each(excluded.historical_steps) UNION SELECT lesson_lengths.steps WHERE lesson_lengths.steps<>excluded.steps)),steps=excluded.steps;
+INSERT INTO lesson_lengths(lesson_id,steps,historical_steps) VALUES('b2u60-l1-lesson',11,'[]')
+ ON CONFLICT(lesson_id) DO UPDATE SET historical_steps=(SELECT json_group_array(value) FROM (SELECT DISTINCT value FROM json_each(lesson_lengths.historical_steps) UNION SELECT value FROM json_each(excluded.historical_steps) UNION SELECT lesson_lengths.steps WHERE lesson_lengths.steps<>excluded.steps)),steps=excluded.steps;
+INSERT INTO lesson_lengths(lesson_id,steps,historical_steps) VALUES('b2u60-l2-lesson',10,'[]')
+ ON CONFLICT(lesson_id) DO UPDATE SET historical_steps=(SELECT json_group_array(value) FROM (SELECT DISTINCT value FROM json_each(lesson_lengths.historical_steps) UNION SELECT value FROM json_each(excluded.historical_steps) UNION SELECT lesson_lengths.steps WHERE lesson_lengths.steps<>excluded.steps)),steps=excluded.steps;
+INSERT INTO lesson_lengths(lesson_id,steps,historical_steps) VALUES('b2u60-l3-lesson',6,'[]')
+ ON CONFLICT(lesson_id) DO UPDATE SET historical_steps=(SELECT json_group_array(value) FROM (SELECT DISTINCT value FROM json_each(lesson_lengths.historical_steps) UNION SELECT value FROM json_each(excluded.historical_steps) UNION SELECT lesson_lengths.steps WHERE lesson_lengths.steps<>excluded.steps)),steps=excluded.steps;
+INSERT INTO lesson_lengths(lesson_id,steps,historical_steps) VALUES('b2u60-l4-lesson',16,'[]')
+ ON CONFLICT(lesson_id) DO UPDATE SET historical_steps=(SELECT json_group_array(value) FROM (SELECT DISTINCT value FROM json_each(lesson_lengths.historical_steps) UNION SELECT value FROM json_each(excluded.historical_steps) UNION SELECT lesson_lengths.steps WHERE lesson_lengths.steps<>excluded.steps)),steps=excluded.steps;
+INSERT INTO lesson_lengths(lesson_id,steps,historical_steps) VALUES('b2u60-l5-lesson',9,'[]')
+ ON CONFLICT(lesson_id) DO UPDATE SET historical_steps=(SELECT json_group_array(value) FROM (SELECT DISTINCT value FROM json_each(lesson_lengths.historical_steps) UNION SELECT value FROM json_each(excluded.historical_steps) UNION SELECT lesson_lengths.steps WHERE lesson_lengths.steps<>excluded.steps)),steps=excluded.steps;
+INSERT INTO lesson_lengths(lesson_id,steps,historical_steps) VALUES('b2u60-l6-lesson',31,'[]')
+ ON CONFLICT(lesson_id) DO UPDATE SET historical_steps=(SELECT json_group_array(value) FROM (SELECT DISTINCT value FROM json_each(lesson_lengths.historical_steps) UNION SELECT value FROM json_each(excluded.historical_steps) UNION SELECT lesson_lengths.steps WHERE lesson_lengths.steps<>excluded.steps)),steps=excluded.steps;
+INSERT INTO lesson_lengths(lesson_id,steps,historical_steps) VALUES('b2u60-l7-lesson',44,'[]')
  ON CONFLICT(lesson_id) DO UPDATE SET historical_steps=(SELECT json_group_array(value) FROM (SELECT DISTINCT value FROM json_each(lesson_lengths.historical_steps) UNION SELECT value FROM json_each(excluded.historical_steps) UNION SELECT lesson_lengths.steps WHERE lesson_lengths.steps<>excluded.steps)),steps=excluded.steps;
 INSERT INTO lesson_lengths(lesson_id,steps,historical_steps) VALUES('b2u7-l1-lesson',20,'[]')
  ON CONFLICT(lesson_id) DO UPDATE SET historical_steps=(SELECT json_group_array(value) FROM (SELECT DISTINCT value FROM json_each(lesson_lengths.historical_steps) UNION SELECT value FROM json_each(excluded.historical_steps) UNION SELECT lesson_lengths.steps WHERE lesson_lengths.steps<>excluded.steps)),steps=excluded.steps;
@@ -1594,6 +1650,8 @@ INSERT INTO lesson_lengths(lesson_id,steps,historical_steps) VALUES('practice-�
  ON CONFLICT(lesson_id) DO UPDATE SET historical_steps=(SELECT json_group_array(value) FROM (SELECT DISTINCT value FROM json_each(lesson_lengths.historical_steps) UNION SELECT value FROM json_each(excluded.historical_steps) UNION SELECT lesson_lengths.steps WHERE lesson_lengths.steps<>excluded.steps)),steps=excluded.steps;
 INSERT INTO lesson_lengths(lesson_id,steps,historical_steps) VALUES('practice-休',5,'[]')
  ON CONFLICT(lesson_id) DO UPDATE SET historical_steps=(SELECT json_group_array(value) FROM (SELECT DISTINCT value FROM json_each(lesson_lengths.historical_steps) UNION SELECT value FROM json_each(excluded.historical_steps) UNION SELECT lesson_lengths.steps WHERE lesson_lengths.steps<>excluded.steps)),steps=excluded.steps;
+INSERT INTO lesson_lengths(lesson_id,steps,historical_steps) VALUES('practice-伯',6,'[]')
+ ON CONFLICT(lesson_id) DO UPDATE SET historical_steps=(SELECT json_group_array(value) FROM (SELECT DISTINCT value FROM json_each(lesson_lengths.historical_steps) UNION SELECT value FROM json_each(excluded.historical_steps) UNION SELECT lesson_lengths.steps WHERE lesson_lengths.steps<>excluded.steps)),steps=excluded.steps;
 INSERT INTO lesson_lengths(lesson_id,steps,historical_steps) VALUES('practice-但',6,'[]')
  ON CONFLICT(lesson_id) DO UPDATE SET historical_steps=(SELECT json_group_array(value) FROM (SELECT DISTINCT value FROM json_each(lesson_lengths.historical_steps) UNION SELECT value FROM json_each(excluded.historical_steps) UNION SELECT lesson_lengths.steps WHERE lesson_lengths.steps<>excluded.steps)),steps=excluded.steps;
 INSERT INTO lesson_lengths(lesson_id,steps,historical_steps) VALUES('practice-位',6,'[]')
@@ -1690,6 +1748,8 @@ INSERT INTO lesson_lengths(lesson_id,steps,historical_steps) VALUES('practice-�
  ON CONFLICT(lesson_id) DO UPDATE SET historical_steps=(SELECT json_group_array(value) FROM (SELECT DISTINCT value FROM json_each(lesson_lengths.historical_steps) UNION SELECT value FROM json_each(excluded.historical_steps) UNION SELECT lesson_lengths.steps WHERE lesson_lengths.steps<>excluded.steps)),steps=excluded.steps;
 INSERT INTO lesson_lengths(lesson_id,steps,historical_steps) VALUES('practice-分',6,'[]')
  ON CONFLICT(lesson_id) DO UPDATE SET historical_steps=(SELECT json_group_array(value) FROM (SELECT DISTINCT value FROM json_each(lesson_lengths.historical_steps) UNION SELECT value FROM json_each(excluded.historical_steps) UNION SELECT lesson_lengths.steps WHERE lesson_lengths.steps<>excluded.steps)),steps=excluded.steps;
+INSERT INTO lesson_lengths(lesson_id,steps,historical_steps) VALUES('practice-初',6,'[]')
+ ON CONFLICT(lesson_id) DO UPDATE SET historical_steps=(SELECT json_group_array(value) FROM (SELECT DISTINCT value FROM json_each(lesson_lengths.historical_steps) UNION SELECT value FROM json_each(excluded.historical_steps) UNION SELECT lesson_lengths.steps WHERE lesson_lengths.steps<>excluded.steps)),steps=excluded.steps;
 INSERT INTO lesson_lengths(lesson_id,steps,historical_steps) VALUES('practice-別',6,'[]')
  ON CONFLICT(lesson_id) DO UPDATE SET historical_steps=(SELECT json_group_array(value) FROM (SELECT DISTINCT value FROM json_each(lesson_lengths.historical_steps) UNION SELECT value FROM json_each(excluded.historical_steps) UNION SELECT lesson_lengths.steps WHERE lesson_lengths.steps<>excluded.steps)),steps=excluded.steps;
 INSERT INTO lesson_lengths(lesson_id,steps,historical_steps) VALUES('practice-利',6,'[]')
@@ -1723,6 +1783,8 @@ INSERT INTO lesson_lengths(lesson_id,steps,historical_steps) VALUES('practice-�
 INSERT INTO lesson_lengths(lesson_id,steps,historical_steps) VALUES('practice-十',5,'[]')
  ON CONFLICT(lesson_id) DO UPDATE SET historical_steps=(SELECT json_group_array(value) FROM (SELECT DISTINCT value FROM json_each(lesson_lengths.historical_steps) UNION SELECT value FROM json_each(excluded.historical_steps) UNION SELECT lesson_lengths.steps WHERE lesson_lengths.steps<>excluded.steps)),steps=excluded.steps;
 INSERT INTO lesson_lengths(lesson_id,steps,historical_steps) VALUES('practice-千',5,'[]')
+ ON CONFLICT(lesson_id) DO UPDATE SET historical_steps=(SELECT json_group_array(value) FROM (SELECT DISTINCT value FROM json_each(lesson_lengths.historical_steps) UNION SELECT value FROM json_each(excluded.historical_steps) UNION SELECT lesson_lengths.steps WHERE lesson_lengths.steps<>excluded.steps)),steps=excluded.steps;
+INSERT INTO lesson_lengths(lesson_id,steps,historical_steps) VALUES('practice-升',6,'[]')
  ON CONFLICT(lesson_id) DO UPDATE SET historical_steps=(SELECT json_group_array(value) FROM (SELECT DISTINCT value FROM json_each(lesson_lengths.historical_steps) UNION SELECT value FROM json_each(excluded.historical_steps) UNION SELECT lesson_lengths.steps WHERE lesson_lengths.steps<>excluded.steps)),steps=excluded.steps;
 INSERT INTO lesson_lengths(lesson_id,steps,historical_steps) VALUES('practice-午',6,'[]')
  ON CONFLICT(lesson_id) DO UPDATE SET historical_steps=(SELECT json_group_array(value) FROM (SELECT DISTINCT value FROM json_each(lesson_lengths.historical_steps) UNION SELECT value FROM json_each(excluded.historical_steps) UNION SELECT lesson_lengths.steps WHERE lesson_lengths.steps<>excluded.steps)),steps=excluded.steps;
@@ -1769,6 +1831,8 @@ INSERT INTO lesson_lengths(lesson_id,steps,historical_steps) VALUES('practice-�
 INSERT INTO lesson_lengths(lesson_id,steps,historical_steps) VALUES('practice-各',6,'[]')
  ON CONFLICT(lesson_id) DO UPDATE SET historical_steps=(SELECT json_group_array(value) FROM (SELECT DISTINCT value FROM json_each(lesson_lengths.historical_steps) UNION SELECT value FROM json_each(excluded.historical_steps) UNION SELECT lesson_lengths.steps WHERE lesson_lengths.steps<>excluded.steps)),steps=excluded.steps;
 INSERT INTO lesson_lengths(lesson_id,steps,historical_steps) VALUES('practice-合',6,'[]')
+ ON CONFLICT(lesson_id) DO UPDATE SET historical_steps=(SELECT json_group_array(value) FROM (SELECT DISTINCT value FROM json_each(lesson_lengths.historical_steps) UNION SELECT value FROM json_each(excluded.historical_steps) UNION SELECT lesson_lengths.steps WHERE lesson_lengths.steps<>excluded.steps)),steps=excluded.steps;
+INSERT INTO lesson_lengths(lesson_id,steps,historical_steps) VALUES('practice-吉',6,'[]')
  ON CONFLICT(lesson_id) DO UPDATE SET historical_steps=(SELECT json_group_array(value) FROM (SELECT DISTINCT value FROM json_each(lesson_lengths.historical_steps) UNION SELECT value FROM json_each(excluded.historical_steps) UNION SELECT lesson_lengths.steps WHERE lesson_lengths.steps<>excluded.steps)),steps=excluded.steps;
 INSERT INTO lesson_lengths(lesson_id,steps,historical_steps) VALUES('practice-同',5,'[]')
  ON CONFLICT(lesson_id) DO UPDATE SET historical_steps=(SELECT json_group_array(value) FROM (SELECT DISTINCT value FROM json_each(lesson_lengths.historical_steps) UNION SELECT value FROM json_each(excluded.historical_steps) UNION SELECT lesson_lengths.steps WHERE lesson_lengths.steps<>excluded.steps)),steps=excluded.steps;
@@ -1846,6 +1910,8 @@ INSERT INTO lesson_lengths(lesson_id,steps,historical_steps) VALUES('practice-�
  ON CONFLICT(lesson_id) DO UPDATE SET historical_steps=(SELECT json_group_array(value) FROM (SELECT DISTINCT value FROM json_each(lesson_lengths.historical_steps) UNION SELECT value FROM json_each(excluded.historical_steps) UNION SELECT lesson_lengths.steps WHERE lesson_lengths.steps<>excluded.steps)),steps=excluded.steps;
 INSERT INTO lesson_lengths(lesson_id,steps,historical_steps) VALUES('practice-國',5,'[]')
  ON CONFLICT(lesson_id) DO UPDATE SET historical_steps=(SELECT json_group_array(value) FROM (SELECT DISTINCT value FROM json_each(lesson_lengths.historical_steps) UNION SELECT value FROM json_each(excluded.historical_steps) UNION SELECT lesson_lengths.steps WHERE lesson_lengths.steps<>excluded.steps)),steps=excluded.steps;
+INSERT INTO lesson_lengths(lesson_id,steps,historical_steps) VALUES('practice-圍',6,'[]')
+ ON CONFLICT(lesson_id) DO UPDATE SET historical_steps=(SELECT json_group_array(value) FROM (SELECT DISTINCT value FROM json_each(lesson_lengths.historical_steps) UNION SELECT value FROM json_each(excluded.historical_steps) UNION SELECT lesson_lengths.steps WHERE lesson_lengths.steps<>excluded.steps)),steps=excluded.steps;
 INSERT INTO lesson_lengths(lesson_id,steps,historical_steps) VALUES('practice-園',6,'[]')
  ON CONFLICT(lesson_id) DO UPDATE SET historical_steps=(SELECT json_group_array(value) FROM (SELECT DISTINCT value FROM json_each(lesson_lengths.historical_steps) UNION SELECT value FROM json_each(excluded.historical_steps) UNION SELECT lesson_lengths.steps WHERE lesson_lengths.steps<>excluded.steps)),steps=excluded.steps;
 INSERT INTO lesson_lengths(lesson_id,steps,historical_steps) VALUES('practice-圖',5,'[]')
@@ -1880,6 +1946,8 @@ INSERT INTO lesson_lengths(lesson_id,steps,historical_steps) VALUES('practice-�
  ON CONFLICT(lesson_id) DO UPDATE SET historical_steps=(SELECT json_group_array(value) FROM (SELECT DISTINCT value FROM json_each(lesson_lengths.historical_steps) UNION SELECT value FROM json_each(excluded.historical_steps) UNION SELECT lesson_lengths.steps WHERE lesson_lengths.steps<>excluded.steps)),steps=excluded.steps;
 INSERT INTO lesson_lengths(lesson_id,steps,historical_steps) VALUES('practice-境',6,'[]')
  ON CONFLICT(lesson_id) DO UPDATE SET historical_steps=(SELECT json_group_array(value) FROM (SELECT DISTINCT value FROM json_each(lesson_lengths.historical_steps) UNION SELECT value FROM json_each(excluded.historical_steps) UNION SELECT lesson_lengths.steps WHERE lesson_lengths.steps<>excluded.steps)),steps=excluded.steps;
+INSERT INTO lesson_lengths(lesson_id,steps,historical_steps) VALUES('practice-壓',6,'[]')
+ ON CONFLICT(lesson_id) DO UPDATE SET historical_steps=(SELECT json_group_array(value) FROM (SELECT DISTINCT value FROM json_each(lesson_lengths.historical_steps) UNION SELECT value FROM json_each(excluded.historical_steps) UNION SELECT lesson_lengths.steps WHERE lesson_lengths.steps<>excluded.steps)),steps=excluded.steps;
 INSERT INTO lesson_lengths(lesson_id,steps,historical_steps) VALUES('practice-壞',6,'[]')
  ON CONFLICT(lesson_id) DO UPDATE SET historical_steps=(SELECT json_group_array(value) FROM (SELECT DISTINCT value FROM json_each(lesson_lengths.historical_steps) UNION SELECT value FROM json_each(excluded.historical_steps) UNION SELECT lesson_lengths.steps WHERE lesson_lengths.steps<>excluded.steps)),steps=excluded.steps;
 INSERT INTO lesson_lengths(lesson_id,steps,historical_steps) VALUES('practice-士',6,'[]')
@@ -1887,6 +1955,8 @@ INSERT INTO lesson_lengths(lesson_id,steps,historical_steps) VALUES('practice-�
 INSERT INTO lesson_lengths(lesson_id,steps,historical_steps) VALUES('practice-壽',6,'[]')
  ON CONFLICT(lesson_id) DO UPDATE SET historical_steps=(SELECT json_group_array(value) FROM (SELECT DISTINCT value FROM json_each(lesson_lengths.historical_steps) UNION SELECT value FROM json_each(excluded.historical_steps) UNION SELECT lesson_lengths.steps WHERE lesson_lengths.steps<>excluded.steps)),steps=excluded.steps;
 INSERT INTO lesson_lengths(lesson_id,steps,historical_steps) VALUES('practice-夏',5,'[]')
+ ON CONFLICT(lesson_id) DO UPDATE SET historical_steps=(SELECT json_group_array(value) FROM (SELECT DISTINCT value FROM json_each(lesson_lengths.historical_steps) UNION SELECT value FROM json_each(excluded.historical_steps) UNION SELECT lesson_lengths.steps WHERE lesson_lengths.steps<>excluded.steps)),steps=excluded.steps;
+INSERT INTO lesson_lengths(lesson_id,steps,historical_steps) VALUES('practice-夕',6,'[]')
  ON CONFLICT(lesson_id) DO UPDATE SET historical_steps=(SELECT json_group_array(value) FROM (SELECT DISTINCT value FROM json_each(lesson_lengths.historical_steps) UNION SELECT value FROM json_each(excluded.historical_steps) UNION SELECT lesson_lengths.steps WHERE lesson_lengths.steps<>excluded.steps)),steps=excluded.steps;
 INSERT INTO lesson_lengths(lesson_id,steps,historical_steps) VALUES('practice-外',6,'[]')
  ON CONFLICT(lesson_id) DO UPDATE SET historical_steps=(SELECT json_group_array(value) FROM (SELECT DISTINCT value FROM json_each(lesson_lengths.historical_steps) UNION SELECT value FROM json_each(excluded.historical_steps) UNION SELECT lesson_lengths.steps WHERE lesson_lengths.steps<>excluded.steps)),steps=excluded.steps;
@@ -1939,6 +2009,8 @@ INSERT INTO lesson_lengths(lesson_id,steps,historical_steps) VALUES('practice-�
 INSERT INTO lesson_lengths(lesson_id,steps,historical_steps) VALUES('practice-孩',6,'[]')
  ON CONFLICT(lesson_id) DO UPDATE SET historical_steps=(SELECT json_group_array(value) FROM (SELECT DISTINCT value FROM json_each(lesson_lengths.historical_steps) UNION SELECT value FROM json_each(excluded.historical_steps) UNION SELECT lesson_lengths.steps WHERE lesson_lengths.steps<>excluded.steps)),steps=excluded.steps;
 INSERT INTO lesson_lengths(lesson_id,steps,historical_steps) VALUES('practice-學',7,'[]')
+ ON CONFLICT(lesson_id) DO UPDATE SET historical_steps=(SELECT json_group_array(value) FROM (SELECT DISTINCT value FROM json_each(lesson_lengths.historical_steps) UNION SELECT value FROM json_each(excluded.historical_steps) UNION SELECT lesson_lengths.steps WHERE lesson_lengths.steps<>excluded.steps)),steps=excluded.steps;
+INSERT INTO lesson_lengths(lesson_id,steps,historical_steps) VALUES('practice-守',6,'[]')
  ON CONFLICT(lesson_id) DO UPDATE SET historical_steps=(SELECT json_group_array(value) FROM (SELECT DISTINCT value FROM json_each(lesson_lengths.historical_steps) UNION SELECT value FROM json_each(excluded.historical_steps) UNION SELECT lesson_lengths.steps WHERE lesson_lengths.steps<>excluded.steps)),steps=excluded.steps;
 INSERT INTO lesson_lengths(lesson_id,steps,historical_steps) VALUES('practice-安',6,'[]')
  ON CONFLICT(lesson_id) DO UPDATE SET historical_steps=(SELECT json_group_array(value) FROM (SELECT DISTINCT value FROM json_each(lesson_lengths.historical_steps) UNION SELECT value FROM json_each(excluded.historical_steps) UNION SELECT lesson_lengths.steps WHERE lesson_lengths.steps<>excluded.steps)),steps=excluded.steps;
@@ -2186,6 +2258,8 @@ INSERT INTO lesson_lengths(lesson_id,steps,historical_steps) VALUES('practice-�
  ON CONFLICT(lesson_id) DO UPDATE SET historical_steps=(SELECT json_group_array(value) FROM (SELECT DISTINCT value FROM json_each(lesson_lengths.historical_steps) UNION SELECT value FROM json_each(excluded.historical_steps) UNION SELECT lesson_lengths.steps WHERE lesson_lengths.steps<>excluded.steps)),steps=excluded.steps;
 INSERT INTO lesson_lengths(lesson_id,steps,historical_steps) VALUES('practice-捷',6,'[]')
  ON CONFLICT(lesson_id) DO UPDATE SET historical_steps=(SELECT json_group_array(value) FROM (SELECT DISTINCT value FROM json_each(lesson_lengths.historical_steps) UNION SELECT value FROM json_each(excluded.historical_steps) UNION SELECT lesson_lengths.steps WHERE lesson_lengths.steps<>excluded.steps)),steps=excluded.steps;
+INSERT INTO lesson_lengths(lesson_id,steps,historical_steps) VALUES('practice-掃',6,'[]')
+ ON CONFLICT(lesson_id) DO UPDATE SET historical_steps=(SELECT json_group_array(value) FROM (SELECT DISTINCT value FROM json_each(lesson_lengths.historical_steps) UNION SELECT value FROM json_each(excluded.historical_steps) UNION SELECT lesson_lengths.steps WHERE lesson_lengths.steps<>excluded.steps)),steps=excluded.steps;
 INSERT INTO lesson_lengths(lesson_id,steps,historical_steps) VALUES('practice-授',6,'[]')
  ON CONFLICT(lesson_id) DO UPDATE SET historical_steps=(SELECT json_group_array(value) FROM (SELECT DISTINCT value FROM json_each(lesson_lengths.historical_steps) UNION SELECT value FROM json_each(excluded.historical_steps) UNION SELECT lesson_lengths.steps WHERE lesson_lengths.steps<>excluded.steps)),steps=excluded.steps;
 INSERT INTO lesson_lengths(lesson_id,steps,historical_steps) VALUES('practice-掉',6,'[]')
@@ -2207,6 +2281,8 @@ INSERT INTO lesson_lengths(lesson_id,steps,historical_steps) VALUES('practice-�
 INSERT INTO lesson_lengths(lesson_id,steps,historical_steps) VALUES('practice-撿',6,'[]')
  ON CONFLICT(lesson_id) DO UPDATE SET historical_steps=(SELECT json_group_array(value) FROM (SELECT DISTINCT value FROM json_each(lesson_lengths.historical_steps) UNION SELECT value FROM json_each(excluded.historical_steps) UNION SELECT lesson_lengths.steps WHERE lesson_lengths.steps<>excluded.steps)),steps=excluded.steps;
 INSERT INTO lesson_lengths(lesson_id,steps,historical_steps) VALUES('practice-擠',6,'[]')
+ ON CONFLICT(lesson_id) DO UPDATE SET historical_steps=(SELECT json_group_array(value) FROM (SELECT DISTINCT value FROM json_each(lesson_lengths.historical_steps) UNION SELECT value FROM json_each(excluded.historical_steps) UNION SELECT lesson_lengths.steps WHERE lesson_lengths.steps<>excluded.steps)),steps=excluded.steps;
+INSERT INTO lesson_lengths(lesson_id,steps,historical_steps) VALUES('practice-擾',6,'[]')
  ON CONFLICT(lesson_id) DO UPDATE SET historical_steps=(SELECT json_group_array(value) FROM (SELECT DISTINCT value FROM json_each(lesson_lengths.historical_steps) UNION SELECT value FROM json_each(excluded.historical_steps) UNION SELECT lesson_lengths.steps WHERE lesson_lengths.steps<>excluded.steps)),steps=excluded.steps;
 INSERT INTO lesson_lengths(lesson_id,steps,historical_steps) VALUES('practice-支',6,'[]')
  ON CONFLICT(lesson_id) DO UPDATE SET historical_steps=(SELECT json_group_array(value) FROM (SELECT DISTINCT value FROM json_each(lesson_lengths.historical_steps) UNION SELECT value FROM json_each(excluded.historical_steps) UNION SELECT lesson_lengths.steps WHERE lesson_lengths.steps<>excluded.steps)),steps=excluded.steps;
@@ -2329,6 +2405,8 @@ INSERT INTO lesson_lengths(lesson_id,steps,historical_steps) VALUES('practice-�
 INSERT INTO lesson_lengths(lesson_id,steps,historical_steps) VALUES('practice-樓',6,'[]')
  ON CONFLICT(lesson_id) DO UPDATE SET historical_steps=(SELECT json_group_array(value) FROM (SELECT DISTINCT value FROM json_each(lesson_lengths.historical_steps) UNION SELECT value FROM json_each(excluded.historical_steps) UNION SELECT lesson_lengths.steps WHERE lesson_lengths.steps<>excluded.steps)),steps=excluded.steps;
 INSERT INTO lesson_lengths(lesson_id,steps,historical_steps) VALUES('practice-樣',6,'[]')
+ ON CONFLICT(lesson_id) DO UPDATE SET historical_steps=(SELECT json_group_array(value) FROM (SELECT DISTINCT value FROM json_each(lesson_lengths.historical_steps) UNION SELECT value FROM json_each(excluded.historical_steps) UNION SELECT lesson_lengths.steps WHERE lesson_lengths.steps<>excluded.steps)),steps=excluded.steps;
+INSERT INTO lesson_lengths(lesson_id,steps,historical_steps) VALUES('practice-橘',6,'[]')
  ON CONFLICT(lesson_id) DO UPDATE SET historical_steps=(SELECT json_group_array(value) FROM (SELECT DISTINCT value FROM json_each(lesson_lengths.historical_steps) UNION SELECT value FROM json_each(excluded.historical_steps) UNION SELECT lesson_lengths.steps WHERE lesson_lengths.steps<>excluded.steps)),steps=excluded.steps;
 INSERT INTO lesson_lengths(lesson_id,steps,historical_steps) VALUES('practice-機',6,'[]')
  ON CONFLICT(lesson_id) DO UPDATE SET historical_steps=(SELECT json_group_array(value) FROM (SELECT DISTINCT value FROM json_each(lesson_lengths.historical_steps) UNION SELECT value FROM json_each(excluded.historical_steps) UNION SELECT lesson_lengths.steps WHERE lesson_lengths.steps<>excluded.steps)),steps=excluded.steps;
@@ -2460,6 +2538,8 @@ INSERT INTO lesson_lengths(lesson_id,steps,historical_steps) VALUES('practice-�
  ON CONFLICT(lesson_id) DO UPDATE SET historical_steps=(SELECT json_group_array(value) FROM (SELECT DISTINCT value FROM json_each(lesson_lengths.historical_steps) UNION SELECT value FROM json_each(excluded.historical_steps) UNION SELECT lesson_lengths.steps WHERE lesson_lengths.steps<>excluded.steps)),steps=excluded.steps;
 INSERT INTO lesson_lengths(lesson_id,steps,historical_steps) VALUES('practice-炎',5,'[]')
  ON CONFLICT(lesson_id) DO UPDATE SET historical_steps=(SELECT json_group_array(value) FROM (SELECT DISTINCT value FROM json_each(lesson_lengths.historical_steps) UNION SELECT value FROM json_each(excluded.historical_steps) UNION SELECT lesson_lengths.steps WHERE lesson_lengths.steps<>excluded.steps)),steps=excluded.steps;
+INSERT INTO lesson_lengths(lesson_id,steps,historical_steps) VALUES('practice-炮',6,'[]')
+ ON CONFLICT(lesson_id) DO UPDATE SET historical_steps=(SELECT json_group_array(value) FROM (SELECT DISTINCT value FROM json_each(lesson_lengths.historical_steps) UNION SELECT value FROM json_each(excluded.historical_steps) UNION SELECT lesson_lengths.steps WHERE lesson_lengths.steps<>excluded.steps)),steps=excluded.steps;
 INSERT INTO lesson_lengths(lesson_id,steps,historical_steps) VALUES('practice-炸',6,'[]')
  ON CONFLICT(lesson_id) DO UPDATE SET historical_steps=(SELECT json_group_array(value) FROM (SELECT DISTINCT value FROM json_each(lesson_lengths.historical_steps) UNION SELECT value FROM json_each(excluded.historical_steps) UNION SELECT lesson_lengths.steps WHERE lesson_lengths.steps<>excluded.steps)),steps=excluded.steps;
 INSERT INTO lesson_lengths(lesson_id,steps,historical_steps) VALUES('practice-為',5,'[]')
@@ -2481,6 +2561,8 @@ INSERT INTO lesson_lengths(lesson_id,steps,historical_steps) VALUES('practice-�
 INSERT INTO lesson_lengths(lesson_id,steps,historical_steps) VALUES('practice-燒',5,'[]')
  ON CONFLICT(lesson_id) DO UPDATE SET historical_steps=(SELECT json_group_array(value) FROM (SELECT DISTINCT value FROM json_each(lesson_lengths.historical_steps) UNION SELECT value FROM json_each(excluded.historical_steps) UNION SELECT lesson_lengths.steps WHERE lesson_lengths.steps<>excluded.steps)),steps=excluded.steps;
 INSERT INTO lesson_lengths(lesson_id,steps,historical_steps) VALUES('practice-營',6,'[]')
+ ON CONFLICT(lesson_id) DO UPDATE SET historical_steps=(SELECT json_group_array(value) FROM (SELECT DISTINCT value FROM json_each(lesson_lengths.historical_steps) UNION SELECT value FROM json_each(excluded.historical_steps) UNION SELECT lesson_lengths.steps WHERE lesson_lengths.steps<>excluded.steps)),steps=excluded.steps;
+INSERT INTO lesson_lengths(lesson_id,steps,historical_steps) VALUES('practice-爐',6,'[]')
  ON CONFLICT(lesson_id) DO UPDATE SET historical_steps=(SELECT json_group_array(value) FROM (SELECT DISTINCT value FROM json_each(lesson_lengths.historical_steps) UNION SELECT value FROM json_each(excluded.historical_steps) UNION SELECT lesson_lengths.steps WHERE lesson_lengths.steps<>excluded.steps)),steps=excluded.steps;
 INSERT INTO lesson_lengths(lesson_id,steps,historical_steps) VALUES('practice-爬',6,'[]')
  ON CONFLICT(lesson_id) DO UPDATE SET historical_steps=(SELECT json_group_array(value) FROM (SELECT DISTINCT value FROM json_each(lesson_lengths.historical_steps) UNION SELECT value FROM json_each(excluded.historical_steps) UNION SELECT lesson_lengths.steps WHERE lesson_lengths.steps<>excluded.steps)),steps=excluded.steps;
@@ -2586,6 +2668,8 @@ INSERT INTO lesson_lengths(lesson_id,steps,historical_steps) VALUES('practice-�
  ON CONFLICT(lesson_id) DO UPDATE SET historical_steps=(SELECT json_group_array(value) FROM (SELECT DISTINCT value FROM json_each(lesson_lengths.historical_steps) UNION SELECT value FROM json_each(excluded.historical_steps) UNION SELECT lesson_lengths.steps WHERE lesson_lengths.steps<>excluded.steps)),steps=excluded.steps;
 INSERT INTO lesson_lengths(lesson_id,steps,historical_steps) VALUES('practice-神',6,'[]')
  ON CONFLICT(lesson_id) DO UPDATE SET historical_steps=(SELECT json_group_array(value) FROM (SELECT DISTINCT value FROM json_each(lesson_lengths.historical_steps) UNION SELECT value FROM json_each(excluded.historical_steps) UNION SELECT lesson_lengths.steps WHERE lesson_lengths.steps<>excluded.steps)),steps=excluded.steps;
+INSERT INTO lesson_lengths(lesson_id,steps,historical_steps) VALUES('practice-祥',6,'[]')
+ ON CONFLICT(lesson_id) DO UPDATE SET historical_steps=(SELECT json_group_array(value) FROM (SELECT DISTINCT value FROM json_each(lesson_lengths.historical_steps) UNION SELECT value FROM json_each(excluded.historical_steps) UNION SELECT lesson_lengths.steps WHERE lesson_lengths.steps<>excluded.steps)),steps=excluded.steps;
 INSERT INTO lesson_lengths(lesson_id,steps,historical_steps) VALUES('practice-票',6,'[]')
  ON CONFLICT(lesson_id) DO UPDATE SET historical_steps=(SELECT json_group_array(value) FROM (SELECT DISTINCT value FROM json_each(lesson_lengths.historical_steps) UNION SELECT value FROM json_each(excluded.historical_steps) UNION SELECT lesson_lengths.steps WHERE lesson_lengths.steps<>excluded.steps)),steps=excluded.steps;
 INSERT INTO lesson_lengths(lesson_id,steps,historical_steps) VALUES('practice-福',6,'[]')
@@ -2648,6 +2732,8 @@ INSERT INTO lesson_lengths(lesson_id,steps,historical_steps) VALUES('practice-�
  ON CONFLICT(lesson_id) DO UPDATE SET historical_steps=(SELECT json_group_array(value) FROM (SELECT DISTINCT value FROM json_each(lesson_lengths.historical_steps) UNION SELECT value FROM json_each(excluded.historical_steps) UNION SELECT lesson_lengths.steps WHERE lesson_lengths.steps<>excluded.steps)),steps=excluded.steps;
 INSERT INTO lesson_lengths(lesson_id,steps,historical_steps) VALUES('practice-系',6,'[]')
  ON CONFLICT(lesson_id) DO UPDATE SET historical_steps=(SELECT json_group_array(value) FROM (SELECT DISTINCT value FROM json_each(lesson_lengths.historical_steps) UNION SELECT value FROM json_each(excluded.historical_steps) UNION SELECT lesson_lengths.steps WHERE lesson_lengths.steps<>excluded.steps)),steps=excluded.steps;
+INSERT INTO lesson_lengths(lesson_id,steps,historical_steps) VALUES('practice-紀',6,'[]')
+ ON CONFLICT(lesson_id) DO UPDATE SET historical_steps=(SELECT json_group_array(value) FROM (SELECT DISTINCT value FROM json_each(lesson_lengths.historical_steps) UNION SELECT value FROM json_each(excluded.historical_steps) UNION SELECT lesson_lengths.steps WHERE lesson_lengths.steps<>excluded.steps)),steps=excluded.steps;
 INSERT INTO lesson_lengths(lesson_id,steps,historical_steps) VALUES('practice-約',6,'[]')
  ON CONFLICT(lesson_id) DO UPDATE SET historical_steps=(SELECT json_group_array(value) FROM (SELECT DISTINCT value FROM json_each(lesson_lengths.historical_steps) UNION SELECT value FROM json_each(excluded.historical_steps) UNION SELECT lesson_lengths.steps WHERE lesson_lengths.steps<>excluded.steps)),steps=excluded.steps;
 INSERT INTO lesson_lengths(lesson_id,steps,historical_steps) VALUES('practice-紅',6,'[]')
@@ -2707,6 +2793,8 @@ INSERT INTO lesson_lengths(lesson_id,steps,historical_steps) VALUES('practice-�
 INSERT INTO lesson_lengths(lesson_id,steps,historical_steps) VALUES('practice-聚',6,'[]')
  ON CONFLICT(lesson_id) DO UPDATE SET historical_steps=(SELECT json_group_array(value) FROM (SELECT DISTINCT value FROM json_each(lesson_lengths.historical_steps) UNION SELECT value FROM json_each(excluded.historical_steps) UNION SELECT lesson_lengths.steps WHERE lesson_lengths.steps<>excluded.steps)),steps=excluded.steps;
 INSERT INTO lesson_lengths(lesson_id,steps,historical_steps) VALUES('practice-聞',5,'[]')
+ ON CONFLICT(lesson_id) DO UPDATE SET historical_steps=(SELECT json_group_array(value) FROM (SELECT DISTINCT value FROM json_each(lesson_lengths.historical_steps) UNION SELECT value FROM json_each(excluded.historical_steps) UNION SELECT lesson_lengths.steps WHERE lesson_lengths.steps<>excluded.steps)),steps=excluded.steps;
+INSERT INTO lesson_lengths(lesson_id,steps,historical_steps) VALUES('practice-聯',6,'[]')
  ON CONFLICT(lesson_id) DO UPDATE SET historical_steps=(SELECT json_group_array(value) FROM (SELECT DISTINCT value FROM json_each(lesson_lengths.historical_steps) UNION SELECT value FROM json_each(excluded.historical_steps) UNION SELECT lesson_lengths.steps WHERE lesson_lengths.steps<>excluded.steps)),steps=excluded.steps;
 INSERT INTO lesson_lengths(lesson_id,steps,historical_steps) VALUES('practice-聲',6,'[]')
  ON CONFLICT(lesson_id) DO UPDATE SET historical_steps=(SELECT json_group_array(value) FROM (SELECT DISTINCT value FROM json_each(lesson_lengths.historical_steps) UNION SELECT value FROM json_each(excluded.historical_steps) UNION SELECT lesson_lengths.steps WHERE lesson_lengths.steps<>excluded.steps)),steps=excluded.steps;
@@ -2894,6 +2982,8 @@ INSERT INTO lesson_lengths(lesson_id,steps,historical_steps) VALUES('practice-�
  ON CONFLICT(lesson_id) DO UPDATE SET historical_steps=(SELECT json_group_array(value) FROM (SELECT DISTINCT value FROM json_each(lesson_lengths.historical_steps) UNION SELECT value FROM json_each(excluded.historical_steps) UNION SELECT lesson_lengths.steps WHERE lesson_lengths.steps<>excluded.steps)),steps=excluded.steps;
 INSERT INTO lesson_lengths(lesson_id,steps,historical_steps) VALUES('practice-貓',6,'[]')
  ON CONFLICT(lesson_id) DO UPDATE SET historical_steps=(SELECT json_group_array(value) FROM (SELECT DISTINCT value FROM json_each(lesson_lengths.historical_steps) UNION SELECT value FROM json_each(excluded.historical_steps) UNION SELECT lesson_lengths.steps WHERE lesson_lengths.steps<>excluded.steps)),steps=excluded.steps;
+INSERT INTO lesson_lengths(lesson_id,steps,historical_steps) VALUES('practice-財',6,'[]')
+ ON CONFLICT(lesson_id) DO UPDATE SET historical_steps=(SELECT json_group_array(value) FROM (SELECT DISTINCT value FROM json_each(lesson_lengths.historical_steps) UNION SELECT value FROM json_each(excluded.historical_steps) UNION SELECT lesson_lengths.steps WHERE lesson_lengths.steps<>excluded.steps)),steps=excluded.steps;
 INSERT INTO lesson_lengths(lesson_id,steps,historical_steps) VALUES('practice-貨',6,'[]')
  ON CONFLICT(lesson_id) DO UPDATE SET historical_steps=(SELECT json_group_array(value) FROM (SELECT DISTINCT value FROM json_each(lesson_lengths.historical_steps) UNION SELECT value FROM json_each(excluded.historical_steps) UNION SELECT lesson_lengths.steps WHERE lesson_lengths.steps<>excluded.steps)),steps=excluded.steps;
 INSERT INTO lesson_lengths(lesson_id,steps,historical_steps) VALUES('practice-貴',6,'[]')
@@ -2901,6 +2991,8 @@ INSERT INTO lesson_lengths(lesson_id,steps,historical_steps) VALUES('practice-�
 INSERT INTO lesson_lengths(lesson_id,steps,historical_steps) VALUES('practice-買',6,'[]')
  ON CONFLICT(lesson_id) DO UPDATE SET historical_steps=(SELECT json_group_array(value) FROM (SELECT DISTINCT value FROM json_each(lesson_lengths.historical_steps) UNION SELECT value FROM json_each(excluded.historical_steps) UNION SELECT lesson_lengths.steps WHERE lesson_lengths.steps<>excluded.steps)),steps=excluded.steps;
 INSERT INTO lesson_lengths(lesson_id,steps,historical_steps) VALUES('practice-費',6,'[]')
+ ON CONFLICT(lesson_id) DO UPDATE SET historical_steps=(SELECT json_group_array(value) FROM (SELECT DISTINCT value FROM json_each(lesson_lengths.historical_steps) UNION SELECT value FROM json_each(excluded.historical_steps) UNION SELECT lesson_lengths.steps WHERE lesson_lengths.steps<>excluded.steps)),steps=excluded.steps;
+INSERT INTO lesson_lengths(lesson_id,steps,historical_steps) VALUES('practice-貼',6,'[]')
  ON CONFLICT(lesson_id) DO UPDATE SET historical_steps=(SELECT json_group_array(value) FROM (SELECT DISTINCT value FROM json_each(lesson_lengths.historical_steps) UNION SELECT value FROM json_each(excluded.historical_steps) UNION SELECT lesson_lengths.steps WHERE lesson_lengths.steps<>excluded.steps)),steps=excluded.steps;
 INSERT INTO lesson_lengths(lesson_id,steps,historical_steps) VALUES('practice-貿',6,'[]')
  ON CONFLICT(lesson_id) DO UPDATE SET historical_steps=(SELECT json_group_array(value) FROM (SELECT DISTINCT value FROM json_each(lesson_lengths.historical_steps) UNION SELECT value FROM json_each(excluded.historical_steps) UNION SELECT lesson_lengths.steps WHERE lesson_lengths.steps<>excluded.steps)),steps=excluded.steps;
@@ -3092,6 +3184,8 @@ INSERT INTO lesson_lengths(lesson_id,steps,historical_steps) VALUES('practice-�
  ON CONFLICT(lesson_id) DO UPDATE SET historical_steps=(SELECT json_group_array(value) FROM (SELECT DISTINCT value FROM json_each(lesson_lengths.historical_steps) UNION SELECT value FROM json_each(excluded.historical_steps) UNION SELECT lesson_lengths.steps WHERE lesson_lengths.steps<>excluded.steps)),steps=excluded.steps;
 INSERT INTO lesson_lengths(lesson_id,steps,historical_steps) VALUES('practice-鞋',6,'[]')
  ON CONFLICT(lesson_id) DO UPDATE SET historical_steps=(SELECT json_group_array(value) FROM (SELECT DISTINCT value FROM json_each(lesson_lengths.historical_steps) UNION SELECT value FROM json_each(excluded.historical_steps) UNION SELECT lesson_lengths.steps WHERE lesson_lengths.steps<>excluded.steps)),steps=excluded.steps;
+INSERT INTO lesson_lengths(lesson_id,steps,historical_steps) VALUES('practice-鞭',6,'[]')
+ ON CONFLICT(lesson_id) DO UPDATE SET historical_steps=(SELECT json_group_array(value) FROM (SELECT DISTINCT value FROM json_each(lesson_lengths.historical_steps) UNION SELECT value FROM json_each(excluded.historical_steps) UNION SELECT lesson_lengths.steps WHERE lesson_lengths.steps<>excluded.steps)),steps=excluded.steps;
 INSERT INTO lesson_lengths(lesson_id,steps,historical_steps) VALUES('practice-韓',6,'[]')
  ON CONFLICT(lesson_id) DO UPDATE SET historical_steps=(SELECT json_group_array(value) FROM (SELECT DISTINCT value FROM json_each(lesson_lengths.historical_steps) UNION SELECT value FROM json_each(excluded.historical_steps) UNION SELECT lesson_lengths.steps WHERE lesson_lengths.steps<>excluded.steps)),steps=excluded.steps;
 INSERT INTO lesson_lengths(lesson_id,steps,historical_steps) VALUES('practice-音',6,'[]')
@@ -3131,6 +3225,8 @@ INSERT INTO lesson_lengths(lesson_id,steps,historical_steps) VALUES('practice-�
 INSERT INTO lesson_lengths(lesson_id,steps,historical_steps) VALUES('practice-餐',6,'[]')
  ON CONFLICT(lesson_id) DO UPDATE SET historical_steps=(SELECT json_group_array(value) FROM (SELECT DISTINCT value FROM json_each(lesson_lengths.historical_steps) UNION SELECT value FROM json_each(excluded.historical_steps) UNION SELECT lesson_lengths.steps WHERE lesson_lengths.steps<>excluded.steps)),steps=excluded.steps;
 INSERT INTO lesson_lengths(lesson_id,steps,historical_steps) VALUES('practice-餓',6,'[]')
+ ON CONFLICT(lesson_id) DO UPDATE SET historical_steps=(SELECT json_group_array(value) FROM (SELECT DISTINCT value FROM json_each(lesson_lengths.historical_steps) UNION SELECT value FROM json_each(excluded.historical_steps) UNION SELECT lesson_lengths.steps WHERE lesson_lengths.steps<>excluded.steps)),steps=excluded.steps;
+INSERT INTO lesson_lengths(lesson_id,steps,historical_steps) VALUES('practice-餘',6,'[]')
  ON CONFLICT(lesson_id) DO UPDATE SET historical_steps=(SELECT json_group_array(value) FROM (SELECT DISTINCT value FROM json_each(lesson_lengths.historical_steps) UNION SELECT value FROM json_each(excluded.historical_steps) UNION SELECT lesson_lengths.steps WHERE lesson_lengths.steps<>excluded.steps)),steps=excluded.steps;
 INSERT INTO lesson_lengths(lesson_id,steps,historical_steps) VALUES('practice-餡',6,'[]')
  ON CONFLICT(lesson_id) DO UPDATE SET historical_steps=(SELECT json_group_array(value) FROM (SELECT DISTINCT value FROM json_each(lesson_lengths.historical_steps) UNION SELECT value FROM json_each(excluded.historical_steps) UNION SELECT lesson_lengths.steps WHERE lesson_lengths.steps<>excluded.steps)),steps=excluded.steps;

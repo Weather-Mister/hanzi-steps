@@ -61,7 +61,9 @@ test('Strict prerequisite learner sees characters and rules before assessed use'
       const insidePractice=word==='練'&&!payload.replaceAll('練習','').includes('練');
       // 吃素食 (eat vegetarian food, unit 45 lesson 2) is 吃 + 素食, read before the 吃素 card in lesson 5.
       const insideSushi=word==='吃素'&&!payload.replaceAll('吃素食','').includes('吃素');
-      assert.ok((word==='提'&&taughtWords.has('提款機'))||insidePractice||insideSushi,`${step.id}: assessed before ${word} was explained`);
+      // 意思 (meaning, unit 57 lesson 6) appears inside 不好意思 (sorry; excuse me), a Book 1 word (unit 33).
+      const insideSorry=word==='意思'&&!payload.replaceAll('不好意思','').includes('意思');
+      assert.ok((word==='提'&&taughtWords.has('提款機'))||insidePractice||insideSushi||insideSorry,`${step.id}: assessed before ${word} was explained`);
      }
     }
    }

@@ -70,4 +70,7 @@ export const grammarExampleLinks:{grammarId:string;example:number;tokens:string[
  {grammarId:'b2u46-l6-kuai-yidian',example:0,tokens:['考試','快','開始了','我們','快','一點']},
  {grammarId:'b2u48-l3-topic-contrast',example:0,tokens:['有機','食品','我','常','買','速食','我','不','吃']},
  {grammarId:'b2u52-l6-hui-de',example:0,tokens:['大家','不','常','見面','關係','會','越來越','遠','的']},
+ {grammarId:'b2u58-l5-yige-yige',example:0,tokens:['以前','我們','孩子','得','一個','一個','跟','爸爸','媽媽','說','吉祥','話','才','拿','得','到','壓歲錢']},
+ {grammarId:'b2u59-l5-yim-bi-yim',example:0,tokens:['希望','大家','工作','功課','一年','比','一年','好']},
+ {grammarId:'b2u60-l6-sizige',example:0,tokens:['大家','一邊','吃飯','一邊','聊天','有說有笑']},
 ];
