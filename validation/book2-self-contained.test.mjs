@@ -96,6 +96,8 @@ test('Real grammar use has an earlier introduction and meaningful negative/quest
   if(g.id==='b2u20-l3-zhezhe-jiu'){assert.ok(!g.examples.some(e=>/[不沒]/u.test(e.text)||e.text.endsWith('？')));assert.match(g.explanation,/no negative or question form/);continue;}
   // The book gives the place + 站/坐 + 了/著 + people pattern (Lesson 7, Grammar) no negative form; its question uses 是不是.
   if(g.id==='b2u27-l4-posture-exist'){assert.ok(!g.examples.some(e=>/[不沒]/u.test(e.text.replace('是不是',''))));assert.match(g.explanation,/no negative form/);assert.ok(g.examples.some(e=>e.text.endsWith('？')));continue;}
+  // The book gives the degree forms 極了 / 得不得了 / 得很 (Lesson 9, Grammar V) questions but no negative form; 不得了 is part of the form.
+  if(['b2u35-l1-jile','b2u35-l2-debuliao-dehen'].includes(g.id)){assert.ok(!g.examples.some(e=>/[不沒]/u.test(e.text.replaceAll('得不得了',''))));assert.match(g.explanation,/no negative form/);assert.ok(g.examples.some(e=>e.text.endsWith('？')));continue;}
   assert.ok(g.examples.some(e=>/[不沒]/u.test(e.text)),`${g.id}: no negative model`);
   assert.ok(g.examples.some(e=>e.text.endsWith('？')),`${g.id}: no question model`);
  }

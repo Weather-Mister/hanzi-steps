@@ -1794,7 +1794,7 @@ export const supplementaryCharacterCommonWords:Record<string,CharacterCommonWord
     {
       "text": "汽車",
       "pinyin": "qìchē",
-      "meaning": "car; automobile"
+      "meaning": "car"
     },
     {
       "text": "車站",
@@ -2127,7 +2127,7 @@ export const supplementaryCharacterCommonWords:Record<string,CharacterCommonWord
     {
       "text": "馬路",
       "pinyin": "mǎlù",
-      "meaning": "road; street"
+      "meaning": "road, street"
     },
     {
       "text": "路口",
@@ -4458,7 +4458,7 @@ export const supplementaryCharacterCommonWords:Record<string,CharacterCommonWord
     {
       "text": "建築",
       "pinyin": "jiànzhú",
-      "meaning": "building; architecture; build"
+      "meaning": "building, architecture"
     },
     {
       "text": "建立",
@@ -4519,7 +4519,7 @@ export const supplementaryCharacterCommonWords:Record<string,CharacterCommonWord
     {
       "text": "特色",
       "pinyin": "tèsè",
-      "meaning": "distinctive feature; characteristic"
+      "meaning": "distinctive feature"
     }
   ],
   "別": [
@@ -4635,7 +4635,7 @@ export const supplementaryCharacterCommonWords:Record<string,CharacterCommonWord
     {
       "text": "汽車",
       "pinyin": "qìchē",
-      "meaning": "car; automobile"
+      "meaning": "car"
     },
     {
       "text": "汽水",
@@ -8192,6 +8192,382 @@ export const supplementaryCharacterCommonWords:Record<string,CharacterCommonWord
       "text": "完好",
       "pinyin": "wánhǎo",
       "meaning": "intact; in good condition"
+    }
+  ],
+  "泰": [
+    {
+      "text": "泰山",
+      "pinyin": "Tàishān",
+      "meaning": "Mount Tai"
+    },
+    {
+      "text": "泰然",
+      "pinyin": "tàirán",
+      "meaning": "calm; composed"
+    },
+    {
+      "text": "泰語",
+      "pinyin": "Tàiyǔ",
+      "meaning": "Thai (language)"
+    }
+  ],
+  "顏": [
+    {
+      "text": "顏料",
+      "pinyin": "yánliào",
+      "meaning": "paint; pigment"
+    },
+    {
+      "text": "顏面",
+      "pinyin": "yánmiàn",
+      "meaning": "face; dignity"
+    },
+    {
+      "text": "顏值",
+      "pinyin": "yánzhí",
+      "meaning": "good looks (slang)"
+    }
+  ],
+  "各": [
+    {
+      "text": "各位",
+      "pinyin": "gèwèi",
+      "meaning": "everyone (polite address)"
+    },
+    {
+      "text": "各地",
+      "pinyin": "gèdì",
+      "meaning": "every place; all over"
+    },
+    {
+      "text": "各自",
+      "pinyin": "gèzì",
+      "meaning": "each one; separately"
+    }
+  ],
+  "廟": [
+    {
+      "text": "寺廟",
+      "pinyin": "sìmiào",
+      "meaning": "temple"
+    },
+    {
+      "text": "廟會",
+      "pinyin": "miàohuì",
+      "meaning": "temple fair"
+    },
+    {
+      "text": "廟宇",
+      "pinyin": "miàoyǔ",
+      "meaning": "temples (formal)"
+    }
+  ],
+  "堂": [
+    {
+      "text": "食堂",
+      "pinyin": "shítáng",
+      "meaning": "canteen; dining hall"
+    },
+    {
+      "text": "禮堂",
+      "pinyin": "lǐtáng",
+      "meaning": "auditorium"
+    },
+    {
+      "text": "天堂",
+      "pinyin": "tiāntáng",
+      "meaning": "heaven; paradise"
+    }
+  ],
+  "潛": [
+    {
+      "text": "潛力",
+      "pinyin": "qiánlì",
+      "meaning": "potential"
+    },
+    {
+      "text": "潛能",
+      "pinyin": "qiánnéng",
+      "meaning": "latent ability"
+    },
+    {
+      "text": "潛艇",
+      "pinyin": "qiántǐng",
+      "meaning": "submarine"
+    }
+  ],
+  "魚": [
+    {
+      "text": "金魚",
+      "pinyin": "jīnyú",
+      "meaning": "goldfish"
+    },
+    {
+      "text": "釣魚",
+      "pinyin": "diàoyú",
+      "meaning": "go fishing"
+    },
+    {
+      "text": "魚湯",
+      "pinyin": "yútāng",
+      "meaning": "fish soup"
+    }
+  ],
+  "酸": [
+    {
+      "text": "酸奶",
+      "pinyin": "suānnǎi",
+      "meaning": "yogurt"
+    },
+    {
+      "text": "酸痛",
+      "pinyin": "suāntòng",
+      "meaning": "sore; aching"
+    },
+    {
+      "text": "酸梅湯",
+      "pinyin": "suānméitāng",
+      "meaning": "sour plum drink"
+    }
+  ],
+  "檸": [
+    {
+      "text": "檸檬茶",
+      "pinyin": "níngméngchá",
+      "meaning": "lemon tea"
+    },
+    {
+      "text": "檸檬水",
+      "pinyin": "níngméngshuǐ",
+      "meaning": "lemon water"
+    },
+    {
+      "text": "檸檬黃",
+      "pinyin": "níngméng huáng",
+      "meaning": "lemon yellow"
+    }
+  ],
+  "檬": [
+    {
+      "text": "檸檬汁",
+      "pinyin": "níngméngzhī",
+      "meaning": "lemon juice"
+    },
+    {
+      "text": "檸檬酸",
+      "pinyin": "níngméngsuān",
+      "meaning": "citric acid"
+    },
+    {
+      "text": "檸檬塔",
+      "pinyin": "níngméngtǎ",
+      "meaning": "lemon tart"
+    }
+  ],
+  "味": [
+    {
+      "text": "美味",
+      "pinyin": "měiwèi",
+      "meaning": "delicious; tasty"
+    },
+    {
+      "text": "口味",
+      "pinyin": "kǒuwèi",
+      "meaning": "taste; flavor preference"
+    },
+    {
+      "text": "氣味",
+      "pinyin": "qìwèi",
+      "meaning": "smell; odor"
+    }
+  ],
+  "鄉": [
+    {
+      "text": "鄉村",
+      "pinyin": "xiāngcūn",
+      "meaning": "village; rural area"
+    },
+    {
+      "text": "同鄉",
+      "pinyin": "tóngxiāng",
+      "meaning": "someone from the same hometown"
+    },
+    {
+      "text": "鄉愁",
+      "pinyin": "xiāngchóu",
+      "meaning": "homesickness"
+    }
+  ],
+  "鎮": [
+    {
+      "text": "城鎮",
+      "pinyin": "chéngzhèn",
+      "meaning": "towns"
+    },
+    {
+      "text": "鎮定",
+      "pinyin": "zhèndìng",
+      "meaning": "calm; composed"
+    },
+    {
+      "text": "鎮長",
+      "pinyin": "zhènzhǎng",
+      "meaning": "town mayor"
+    }
+  ],
+  "氛": [
+    {
+      "text": "氛圍",
+      "pinyin": "fēnwéi",
+      "meaning": "ambience; atmosphere"
+    }
+  ],
+  "黎": [
+    {
+      "text": "黎明",
+      "pinyin": "límíng",
+      "meaning": "dawn; daybreak"
+    },
+    {
+      "text": "黎巴嫩",
+      "pinyin": "Líbānèn",
+      "meaning": "Lebanon"
+    }
+  ],
+  "寓": [
+    {
+      "text": "寓言",
+      "pinyin": "yùyán",
+      "meaning": "fable"
+    },
+    {
+      "text": "寓所",
+      "pinyin": "yùsuǒ",
+      "meaning": "residence"
+    },
+    {
+      "text": "寓意",
+      "pinyin": "yùyì",
+      "meaning": "implied meaning; moral"
+    }
+  ],
+  "寬": [
+    {
+      "text": "寬度",
+      "pinyin": "kuāndù",
+      "meaning": "width"
+    },
+    {
+      "text": "寬大",
+      "pinyin": "kuāndà",
+      "meaning": "roomy; lenient"
+    },
+    {
+      "text": "寬心",
+      "pinyin": "kuānxīn",
+      "meaning": "feel relieved"
+    }
+  ],
+  "築": [
+    {
+      "text": "建築師",
+      "pinyin": "jiànzhùshī",
+      "meaning": "architect"
+    },
+    {
+      "text": "築巢",
+      "pinyin": "zhùcháo",
+      "meaning": "build a nest"
+    },
+    {
+      "text": "構築",
+      "pinyin": "gòuzhù",
+      "meaning": "construct; build up"
+    }
+  ],
+  "層": [
+    {
+      "text": "樓層",
+      "pinyin": "lóucéng",
+      "meaning": "floor (of a building)"
+    },
+    {
+      "text": "層次",
+      "pinyin": "céngcì",
+      "meaning": "level; layer"
+    },
+    {
+      "text": "底層",
+      "pinyin": "dǐcéng",
+      "meaning": "bottom layer; ground floor"
+    }
+  ],
+  "雄": [
+    {
+      "text": "英雄",
+      "pinyin": "yīngxióng",
+      "meaning": "hero"
+    },
+    {
+      "text": "雄偉",
+      "pinyin": "xióngwěi",
+      "meaning": "grand; magnificent"
+    },
+    {
+      "text": "雄性",
+      "pinyin": "xióngxìng",
+      "meaning": "male (animal)"
+    }
+  ],
+  "擠": [
+    {
+      "text": "擁擠",
+      "pinyin": "yōngjǐ",
+      "meaning": "crowded"
+    },
+    {
+      "text": "擠牙膏",
+      "pinyin": "jǐ yágāo",
+      "meaning": "squeeze toothpaste"
+    },
+    {
+      "text": "排擠",
+      "pinyin": "páijǐ",
+      "meaning": "push out; exclude"
+    }
+  ],
+  "飲": [
+    {
+      "text": "飲食",
+      "pinyin": "yǐnshí",
+      "meaning": "food and drink; diet"
+    },
+    {
+      "text": "冷飲",
+      "pinyin": "lěngyǐn",
+      "meaning": "cold drink"
+    },
+    {
+      "text": "飲水機",
+      "pinyin": "yǐnshuǐjī",
+      "meaning": "water dispenser"
+    }
+  ],
+  "貨": [
+    {
+      "text": "貨物",
+      "pinyin": "huòwù",
+      "meaning": "goods; cargo"
+    },
+    {
+      "text": "送貨",
+      "pinyin": "sònghuò",
+      "meaning": "deliver goods"
+    },
+    {
+      "text": "百貨",
+      "pinyin": "bǎihuò",
+      "meaning": "general merchandise"
     }
   ]
 };

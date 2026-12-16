@@ -494,6 +494,30 @@
           "order": 32,
           "title": "Keep On Going",
           "path": "course/book2/unit32.ts"
+        },
+        {
+          "id": "book-2-unit-33",
+          "order": 33,
+          "title": "Spring Break in Thailand",
+          "path": "course/book2/unit33.ts"
+        },
+        {
+          "id": "book-2-unit-34",
+          "order": 34,
+          "title": "Just Like France",
+          "path": "course/book2/unit34.ts"
+        },
+        {
+          "id": "book-2-unit-35",
+          "order": 35,
+          "title": "Beautiful Beyond Words",
+          "path": "course/book2/unit35.ts"
+        },
+        {
+          "id": "book-2-unit-36",
+          "order": 36,
+          "title": "Can You Afford It?",
+          "path": "course/book2/unit36.ts"
         }
       ]
     },
