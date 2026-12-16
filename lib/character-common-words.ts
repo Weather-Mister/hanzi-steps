@@ -90,7 +90,7 @@ export const supplementaryCharacterCommonWords:Record<string,CharacterCommonWord
     {
       "text": "生氣",
       "pinyin": "shēngqì",
-      "meaning": "angry; get angry"
+      "meaning": "to get angry (at)"
     },
     {
       "text": "先生",
@@ -718,7 +718,7 @@ export const supplementaryCharacterCommonWords:Record<string,CharacterCommonWord
     {
       "text": "網路",
       "pinyin": "wǎnglù",
-      "meaning": "internet; network"
+      "meaning": "the internet"
     },
     {
       "text": "網站",
@@ -1717,8 +1717,8 @@ export const supplementaryCharacterCommonWords:Record<string,CharacterCommonWord
   "事": [
     {
       "text": "事情",
-      "pinyin": "shìqing",
-      "meaning": "matter; thing"
+      "pinyin": "shìqíng",
+      "meaning": "event, matter, thing"
     },
     {
       "text": "故事",
@@ -2252,7 +2252,7 @@ export const supplementaryCharacterCommonWords:Record<string,CharacterCommonWord
     {
       "text": "生氣",
       "pinyin": "shēngqì",
-      "meaning": "angry; get angry"
+      "meaning": "to get angry (at)"
     },
     {
       "text": "客氣",
@@ -2538,7 +2538,7 @@ export const supplementaryCharacterCommonWords:Record<string,CharacterCommonWord
     {
       "text": "發生",
       "pinyin": "fāshēng",
-      "meaning": "happen; occur"
+      "meaning": "to happen"
     },
     {
       "text": "出發",
@@ -2684,7 +2684,7 @@ export const supplementaryCharacterCommonWords:Record<string,CharacterCommonWord
     {
       "text": "功能",
       "pinyin": "gōngnéng",
-      "meaning": "function; feature"
+      "meaning": "function, feature"
     }
   ],
   "湯": [
@@ -2974,7 +2974,7 @@ export const supplementaryCharacterCommonWords:Record<string,CharacterCommonWord
     {
       "text": "訂位",
       "pinyin": "dìngwèi",
-      "meaning": "reserve a seat or table"
+      "meaning": "to make a reservation"
     }
   ],
   "祝": [
@@ -3068,7 +3068,7 @@ export const supplementaryCharacterCommonWords:Record<string,CharacterCommonWord
     {
       "text": "拿走",
       "pinyin": "názǒu",
-      "meaning": "take away"
+      "meaning": "to take away"
     },
     {
       "text": "拿來",
@@ -3967,7 +3967,7 @@ export const supplementaryCharacterCommonWords:Record<string,CharacterCommonWord
     {
       "text": "起床",
       "pinyin": "qǐchuáng",
-      "meaning": "get out of bed"
+      "meaning": "to get out of bed, get up"
     },
     {
       "text": "看起來",
@@ -4434,7 +4434,7 @@ export const supplementaryCharacterCommonWords:Record<string,CharacterCommonWord
     {
       "text": "功能",
       "pinyin": "gōngnéng",
-      "meaning": "function; feature"
+      "meaning": "function, feature"
     }
   ],
   "概": [
@@ -5569,7 +5569,7 @@ export const supplementaryCharacterCommonWords:Record<string,CharacterCommonWord
     {
       "text": "上傳",
       "pinyin": "shàngchuán",
-      "meaning": "upload"
+      "meaning": "to upload"
     }
   ],
   "統": [
@@ -5880,8 +5880,8 @@ export const supplementaryCharacterCommonWords:Record<string,CharacterCommonWord
     },
     {
       "text": "消息",
-      "pinyin": "xiāoxi",
-      "meaning": "news; information"
+      "pinyin": "xiāoxí",
+      "meaning": "news"
     },
     {
       "text": "利息",
@@ -7456,7 +7456,7 @@ export const supplementaryCharacterCommonWords:Record<string,CharacterCommonWord
     {
       "text": "郵件",
       "pinyin": "yóujiàn",
-      "meaning": "mail; email"
+      "meaning": "mail, email"
     },
     {
       "text": "郵票",
@@ -7873,7 +7873,7 @@ export const supplementaryCharacterCommonWords:Record<string,CharacterCommonWord
     {
       "text": "郵件",
       "pinyin": "yóujiàn",
-      "meaning": "mail; email"
+      "meaning": "mail, email"
     },
     {
       "text": "條件",
@@ -9894,6 +9894,254 @@ export const supplementaryCharacterCommonWords:Record<string,CharacterCommonWord
       "text": "養狗",
       "pinyin": "yǎng gǒu",
       "meaning": "keep a dog"
+    }
+  ],
+  "掉": [
+    {
+      "text": "忘掉",
+      "pinyin": "wàngdiào",
+      "meaning": "forget (completely)"
+    },
+    {
+      "text": "丟掉",
+      "pinyin": "diūdiào",
+      "meaning": "throw away"
+    },
+    {
+      "text": "掉下來",
+      "pinyin": "diào xiàlái",
+      "meaning": "fall down"
+    }
+  ],
+  "訊": [
+    {
+      "text": "資訊",
+      "pinyin": "zīxùn",
+      "meaning": "information"
+    },
+    {
+      "text": "通訊",
+      "pinyin": "tōngxùn",
+      "meaning": "communication"
+    },
+    {
+      "text": "訊號",
+      "pinyin": "xùnhào",
+      "meaning": "signal"
+    }
+  ],
+  "撿": [
+    {
+      "text": "撿起來",
+      "pinyin": "jiǎn qǐlái",
+      "meaning": "pick up"
+    },
+    {
+      "text": "撿垃圾",
+      "pinyin": "jiǎn lèsè",
+      "meaning": "pick up litter"
+    }
+  ],
+  "罵": [
+    {
+      "text": "罵人",
+      "pinyin": "màrén",
+      "meaning": "scold people; swear"
+    },
+    {
+      "text": "挨罵",
+      "pinyin": "áimà",
+      "meaning": "get scolded"
+    }
+  ],
+  "查": [
+    {
+      "text": "調查",
+      "pinyin": "diàochá",
+      "meaning": "investigate; survey"
+    },
+    {
+      "text": "查字典",
+      "pinyin": "chá zìdiǎn",
+      "meaning": "look up in a dictionary"
+    }
+  ],
+  "充": [
+    {
+      "text": "補充",
+      "pinyin": "bǔchōng",
+      "meaning": "add; supplement"
+    },
+    {
+      "text": "充滿",
+      "pinyin": "chōngmǎn",
+      "meaning": "be full of"
+    },
+    {
+      "text": "充分",
+      "pinyin": "chōngfèn",
+      "meaning": "ample; full"
+    }
+  ],
+  "糊": [
+    {
+      "text": "模糊",
+      "pinyin": "móhú",
+      "meaning": "blurry; vague"
+    },
+    {
+      "text": "漿糊",
+      "pinyin": "jiānghú",
+      "meaning": "paste (glue)"
+    }
+  ],
+  "塗": [
+    {
+      "text": "塗鴉",
+      "pinyin": "túyā",
+      "meaning": "graffiti; doodle"
+    },
+    {
+      "text": "塗改",
+      "pinyin": "túgǎi",
+      "meaning": "alter (by painting over)"
+    }
+  ],
+  "消": [
+    {
+      "text": "取消",
+      "pinyin": "qǔxiāo",
+      "meaning": "cancel"
+    },
+    {
+      "text": "消失",
+      "pinyin": "xiāoshī",
+      "meaning": "disappear"
+    },
+    {
+      "text": "消化",
+      "pinyin": "xiāohuà",
+      "meaning": "digest"
+    }
+  ],
+  "透": [
+    {
+      "text": "透明",
+      "pinyin": "tòumíng",
+      "meaning": "transparent"
+    },
+    {
+      "text": "濕透",
+      "pinyin": "shītòu",
+      "meaning": "soaked through"
+    }
+  ],
+  "界": [
+    {
+      "text": "邊界",
+      "pinyin": "biānjiè",
+      "meaning": "border"
+    },
+    {
+      "text": "外界",
+      "pinyin": "wàijiè",
+      "meaning": "the outside world"
+    }
+  ],
+  "節": [
+    {
+      "text": "季節",
+      "pinyin": "jìjié",
+      "meaning": "season"
+    },
+    {
+      "text": "關節",
+      "pinyin": "guānjié",
+      "meaning": "joint (of the body)"
+    }
+  ],
+  "省": [
+    {
+      "text": "省錢",
+      "pinyin": "shěngqián",
+      "meaning": "save money"
+    },
+    {
+      "text": "省力",
+      "pinyin": "shěnglì",
+      "meaning": "save effort"
+    }
+  ],
+  "檢": [
+    {
+      "text": "體檢",
+      "pinyin": "tǐjiǎn",
+      "meaning": "physical checkup"
+    },
+    {
+      "text": "檢討",
+      "pinyin": "jiǎntǎo",
+      "meaning": "review; reflect on"
+    }
+  ],
+  "立": [
+    {
+      "text": "成立",
+      "pinyin": "chénglì",
+      "meaning": "establish; found"
+    },
+    {
+      "text": "獨立",
+      "pinyin": "dúlì",
+      "meaning": "independent"
+    }
+  ],
+  "刻": [
+    {
+      "text": "時刻",
+      "pinyin": "shíkè",
+      "meaning": "moment; time"
+    },
+    {
+      "text": "深刻",
+      "pinyin": "shēnkè",
+      "meaning": "deep (impression)"
+    },
+    {
+      "text": "雕刻",
+      "pinyin": "diāokè",
+      "meaning": "carve; sculpture"
+    }
+  ],
+  "招": [
+    {
+      "text": "招牌",
+      "pinyin": "zhāopái",
+      "meaning": "shop sign"
+    },
+    {
+      "text": "招手",
+      "pinyin": "zhāoshǒu",
+      "meaning": "wave (to beckon)"
+    }
+  ],
+  "呼": [
+    {
+      "text": "呼吸",
+      "pinyin": "hūxī",
+      "meaning": "breathe"
+    },
+    {
+      "text": "稱呼",
+      "pinyin": "chēnghū",
+      "meaning": "form of address"
+    }
+  ],
+  "啦": [
+    {
+      "text": "啦啦隊",
+      "pinyin": "lālāduì",
+      "meaning": "cheerleading squad"
     }
   ]
 };

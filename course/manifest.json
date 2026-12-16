@@ -590,6 +590,30 @@
           "order": 48,
           "title": "The Simpler the Better",
           "path": "course/book2/unit48.ts"
+        },
+        {
+          "id": "book-2-unit-49",
+          "order": 49,
+          "title": "My Phone Is Missing",
+          "path": "course/book2/unit49.ts"
+        },
+        {
+          "id": "book-2-unit-50",
+          "order": 50,
+          "title": "Don’t Lose It Again",
+          "path": "course/book2/unit50.ts"
+        },
+        {
+          "id": "book-2-unit-51",
+          "order": 51,
+          "title": "Life on the Internet",
+          "path": "course/book2/unit51.ts"
+        },
+        {
+          "id": "book-2-unit-52",
+          "order": 52,
+          "title": "Face to Face",
+          "path": "course/book2/unit52.ts"
         }
       ]
     },

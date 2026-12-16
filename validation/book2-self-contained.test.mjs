@@ -49,9 +49,9 @@ test('Words are introduced before assessment across unit boundaries, including d
  // AABB reduplication (輕輕鬆鬆, 乾乾淨淨) reads as its known AB base word, not as a new word A.
  const vocabSet=new Set(vocab);
  const unreduplicate=text=>text.replace(/(\p{Script=Han})\1(\p{Script=Han})\2/gu,(m,a,b)=>vocabSet.has(a+b)?a+b:m);
- // Read as the generator reads them: 說 + 法文, 有 + 機會, 吃 + 素食, not the later words 說法, 有機 and 吃素.
+ // Read as the generator reads them: 說 + 法文, 有 + 機會, 吃 + 素食, 就 + 要檢查, 一 + 起床, not the later words 說法, 有機, 吃素 and 就要 'about to', or 一起 (together).
  // 起 after 得 or 不 (買得起, 買不起) is the afford complement from unit 36, not the unit 47 word 起 (bring up).
- const splits=[['說法文','說'],['有機會','有'],['吃素食','吃']];
+ const splits=[['說法文','說'],['有機會','有'],['吃素食','吃'],['就要檢查','就'],['一起床','一']];
  function missing(text){const result=new Set();for(const run of unreduplicate(text).match(/[\p{Script=Han}]+/gu)||[]){let i=0;while(i<run.length){const split=splits.find(([k])=>run.startsWith(k,i));const word=split?split[1]:vocab.find(w=>run.startsWith(w,i));if(word==='起'&&i>0&&'得不'.includes(run[i-1])){i++;continue;}if(word){if(!known.has(word))result.add(word);i+=word.length;}else i++;}}return [...result];}
  for(const u of book2)for(const l of u.lessons)for(const s of l.steps){
   if(s.type==='phrase'){
@@ -107,6 +107,12 @@ test('Real grammar use has an earlier introduction and meaningful negative/quest
   if(['b2u35-l1-jile','b2u35-l2-debuliao-dehen'].includes(g.id)){assert.ok(!g.examples.some(e=>/[不沒]/u.test(e.text.replaceAll('得不得了',''))));assert.match(g.explanation,/no negative form/);assert.ok(g.examples.some(e=>e.text.endsWith('？')));continue;}
   // The book gives V了V (Lesson 11, Grammar VI) no negative form, and only a 是不是 question, which the plan leaves out.
   if(g.id==='b2u44-l2-v-le-v'){assert.ok(!g.examples.some(e=>/[不沒]/u.test(e.text)||e.text.endsWith('？')));assert.match(g.explanation,/no negative form/);continue;}
+  // The book gives 別再…了 (Lesson 13, Grammar IV) no negative or question form; 不小心 (careless) is part of an example.
+  if(g.id==='b2u50-l3-bie-zai'){assert.ok(!g.examples.some(e=>/[不沒]/u.test(e.text.replaceAll('不小心',''))||e.text.endsWith('？')));assert.match(g.explanation,/no separate negative or question form/);continue;}
+  // The book gives 才…就… (Lesson 13, Grammar VII) and 只有…才… (Grammar IX) questions with 是不是 but no negative form.
+  if(['b2u51-l6-cai-jiu','b2u52-l4-zhiyou-cai'].includes(g.id)){assert.ok(!g.examples.some(e=>/[不沒]/u.test(e.text.replace('是不是',''))));assert.ok(g.examples.some(e=>e.text.endsWith('？')));continue;}
+  // The book gives 會…的 (Lesson 13, Grammar V) only the negative 不會…的 and no question form.
+  if(g.id==='b2u52-l6-hui-de'){assert.ok(g.examples.some(e=>e.text.includes('不會')));assert.ok(!g.examples.some(e=>e.text.endsWith('？')));assert.match(g.explanation,/negative uses only 不會…的/);continue;}
   assert.ok(g.examples.some(e=>/[不沒]/u.test(e.text)),`${g.id}: no negative model`);
   assert.ok(g.examples.some(e=>e.text.endsWith('？')),`${g.id}: no question model`);
  }

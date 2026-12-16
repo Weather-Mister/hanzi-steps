@@ -69,4 +69,5 @@ export const grammarExampleLinks:{grammarId:string;example:number;tokens:string[
  {grammarId:'b2u43-l2-xian-cai',example:0,tokens:['先','訂','好','旅館','才','不','會','找','不','到','地方','住']},
  {grammarId:'b2u46-l6-kuai-yidian',example:0,tokens:['考試','快','開始了','我們','快','一點']},
  {grammarId:'b2u48-l3-topic-contrast',example:0,tokens:['有機','食品','我','常','買','速食','我','不','吃']},
+ {grammarId:'b2u52-l6-hui-de',example:0,tokens:['大家','不','常','見面','關係','會','越來越','遠','的']},
 ];
