@@ -78,7 +78,7 @@ export function TodayCard({streak,nextLesson,nextLessonUnit,resume,loading,learn
   </button>:<div className="today-finished"><Trophy size={20}/><span>You’ve finished every lesson so far. Daily 10 keeps it all fresh.</span></div>}
   <div className="today-links">
    {dailyReady&&<button className="today-chip" disabled={loading} onClick={onDaily}><Sparkles size={16} aria-hidden="true"/>Daily 10 review</button>}
-   <button className="today-chip" onClick={onWall} aria-label={`Character wall: ${learnedCount} of ${totalCharacters} characters learned`}><PenLine size={16} aria-hidden="true"/><span><strong>{learnedCount}</strong> / {totalCharacters} characters</span><ChevronRight size={15} aria-hidden="true"/></button>
+   <button className="today-chip" onClick={onWall} aria-label={`Character wall: ${learnedCount} of ${totalCharacters} characters learned`}><PenLine size={16} aria-hidden="true"/><span><strong>{learnedCount}</strong> / {totalCharacters}<span className="today-chip-extra"> characters</span></span><ChevronRight size={15} aria-hidden="true"/></button>
   </div>
  </section>;
 }

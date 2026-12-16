@@ -30,11 +30,11 @@ html[data-feedback-motion=on] .today-card.lit:not(.done) .today-flame svg{animat
 .today-continue-chars{font-size:1.45rem;font-weight:500;letter-spacing:.06em;opacity:.9}
 .today-finished{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:14px;background:#fff8df;color:#7d5b0b;font-size:.9rem;font-weight:650}
 .today-links{display:flex;flex-wrap:wrap;gap:8px}
-.today-chip{display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:0 13px;border:1.5px solid var(--unit-border);border-radius:12px;background:#fff;color:var(--unit-text);font-size:.85rem;font-weight:750;cursor:pointer}
+.today-chip{white-space:nowrap;display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:0 13px;border:1.5px solid var(--unit-border);border-radius:12px;background:#fff;color:var(--unit-text);font-size:.85rem;font-weight:750;cursor:pointer}
 .today-chip strong{font-weight:850}
 .today-chip:hover:not(:disabled){border-color:var(--unit-accent)}
 .today-chip:disabled{opacity:.6;cursor:default}
-@media(max-width:520px){.today-links{display:grid;grid-template-columns:1fr 1fr}.today-chip{justify-content:center;padding:0 8px}.today-links .today-chip:only-child{grid-column:1/-1}}
+@media(max-width:520px){.today-chip-extra{display:none}.today-links{display:grid;grid-template-columns:1fr 1fr}.today-chip{justify-content:center;padding:0 8px}.today-links .today-chip:only-child{grid-column:1/-1}}
 @media(min-width:900px){
  .today-card{grid-template-columns:minmax(0,1fr) 230px;align-items:center;column-gap:24px;padding:18px 20px}
  .today-week{grid-column:2;grid-row:1}
