@@ -1,6 +1,6 @@
 'use client';
 import {useEffect,useRef,useState} from 'react';
-import {ArrowRight,Check,Flame,Sparkles,Target,Trophy} from 'lucide-react';
+import {ArrowRight,Check,ChevronRight,Flame,Sparkles,Target,Trophy} from 'lucide-react';
 import type {Lesson,Session} from '@/lib/curriculum';
 import {completionTimestamp,streakFromDays,taipeiDay} from '@/lib/streak';
 
@@ -50,8 +50,9 @@ type TodayProps={
  dailyReady:boolean;
  onContinue:()=>void;
  onDaily:()=>void;
+ onWall:()=>void;
 };
-export function TodayCard({streak,nextLesson,nextLessonUnit,resume,loading,learnedCount,totalCharacters,dailyReady,onContinue,onDaily}:TodayProps){
+export function TodayCard({streak,nextLesson,nextLessonUnit,resume,loading,learnedCount,totalCharacters,dailyReady,onContinue,onDaily,onWall}:TodayProps){
  const line=streakLine(streak);
  const lit=Boolean(streak&&streak.current>0);
  const done=Boolean(streak?.practicedToday);
@@ -76,10 +77,11 @@ export function TodayCard({streak,nextLesson,nextLessonUnit,resume,loading,learn
    </button>:<div className="today-finished"><Trophy size={22}/><span>You’ve finished every lesson so far. Daily 10 keeps it all fresh.</span></div>}
    {dailyReady&&<button className="secondary-button today-daily" disabled={loading} onClick={onDaily}><Sparkles size={18}/>Daily 10 review</button>}
   </div>
-  <div className="today-progress" aria-label={`${learnedCount} of ${totalCharacters} characters learned`}>
+  <button className="today-progress" onClick={onWall} aria-label={`${learnedCount} of ${totalCharacters} characters learned. Open your character wall.`}>
    <Target size={15} aria-hidden="true"/><span><strong>{learnedCount}</strong> / {totalCharacters} characters</span>
    <span className="today-progress-bar" aria-hidden="true"><span style={{width:`${totalCharacters?Math.min(100,learnedCount/totalCharacters*100):0}%`}}/></span>
-  </div>
+   <span className="today-wall-link">Character wall<ChevronRight size={15}/></span>
+  </button>
  </section>;
 }
 
