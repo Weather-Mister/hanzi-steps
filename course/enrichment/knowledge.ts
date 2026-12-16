@@ -59,4 +59,5 @@ export const grammarExampleLinks:{grammarId:string;example:number;tokens:string[
  {grammarId:'u18-go-or-at',example:1,tokens:['我','在','學校','上課']},
  {grammarId:'u25-bi-degree',example:0,tokens:['坐捷運','比','坐火車','快']},
  {grammarId:'u48-a-little-degree',example:1,tokens:['好','一點']},
+ {grammarId:'b2u7-l6-not-very',example:0,tokens:['機場','巴士','的','車票','不','太','貴']},
 ];

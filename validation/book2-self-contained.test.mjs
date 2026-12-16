@@ -29,22 +29,27 @@ test('Book 2 never asks a learner to retrieve an absent source, picture or story
  }
 });
 
-test('All Book 2 first-owned forms are grounded in the supplied Lesson 1 vocabulary lists',()=>{
+test('All Book 2 Lesson 1 first-owned forms are grounded in the supplied Lesson 1 vocabulary lists',()=>{
+ // Units 1-4 are Book 2 Lesson 1; later lessons are checked against their own vocabulary lists.
+ const lesson1=book2.slice(0,4);
  // Printed pp. 4-5 (Vocabulary I / names / phrases), 7-8 (Vocabulary II / phrases).
  const source='走 路人 幫忙 迷路 下 路口 段 過 第 紅綠燈 告訴 提款機 超商 應該 郵局 提 那邊 師大 和平東路 往前 右轉 聽起來 看見 下載 地圖 好用 著 日用品 經過 巷子 餓 一邊 發現 離 背包 正好 最後 枝 筆 本 本子 左轉 師大路上 麵店'.split(' ');
  const canonical=new Map(course.modules.flatMap(u=>u.newVocabulary.map(w=>[w.text,u.bookId])));
  for(const w of source)assert.ok(canonical.has(w),`missing source form ${w}`);
- for(const u of book2)for(const w of u.newVocabulary)assert.ok(source.includes(w.text),`unsupported new target ${w.text}`);
- assert.equal(book2.flatMap(u=>u.newVocabulary).length,41);
- assert.equal(book2[3].newVocabulary.find(w=>w.text==='背包').pinyin,'bēibāo');
- assert.equal(book2[1].characters['段'].example.pinyin,'yī duàn');
- assert.equal(book2[3].newVocabulary.find(w=>w.text==='一邊').meaning,'while; marks simultaneous actions');
+ for(const u of lesson1)for(const w of u.newVocabulary)assert.ok(source.includes(w.text),`unsupported new target ${w.text}`);
+ assert.equal(lesson1.flatMap(u=>u.newVocabulary).length,41);
+ assert.equal(lesson1[3].newVocabulary.find(w=>w.text==='背包').pinyin,'bēibāo');
+ assert.equal(lesson1[1].characters['段'].example.pinyin,'yī duàn');
+ assert.equal(lesson1[3].newVocabulary.find(w=>w.text==='一邊').meaning,'while; marks simultaneous actions');
 });
 
 test('Words are introduced before assessment across unit boundaries, including distractors and order banks',()=>{
  const vocab=course.modules.flatMap(u=>u.newVocabulary.map(w=>w.text)).sort((a,b)=>b.length-a.length);
  const known=new Set(book1.flatMap(u=>u.newVocabulary.map(w=>w.text)));
- function missing(text){const result=new Set();for(const run of text.match(/[\p{Script=Han}]+/gu)||[]){let i=0;while(i<run.length){const word=vocab.find(w=>run.startsWith(w,i));if(word){if(!known.has(word))result.add(word);i+=word.length;}else i++;}}return [...result];}
+ // AABB reduplication (輕輕鬆鬆, 乾乾淨淨) reads as its known AB base word, not as a new word A.
+ const vocabSet=new Set(vocab);
+ const unreduplicate=text=>text.replace(/(\p{Script=Han})\1(\p{Script=Han})\2/gu,(m,a,b)=>vocabSet.has(a+b)?a+b:m);
+ function missing(text){const result=new Set();for(const run of unreduplicate(text).match(/[\p{Script=Han}]+/gu)||[]){let i=0;while(i<run.length){const word=vocab.find(w=>run.startsWith(w,i));if(word){if(!known.has(word))result.add(word);i+=word.length;}else i++;}}return [...result];}
  for(const u of book2)for(const l of u.lessons)for(const s of l.steps){
   if(s.type==='phrase'){
    const p=u.phrases[s.phrase];if(u.newVocabulary.some(w=>w.text===p.text))known.add(p.text);

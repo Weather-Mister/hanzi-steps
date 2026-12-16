@@ -235,7 +235,7 @@ export const supplementaryCharacterCommonWords:Record<string,CharacterCommonWord
     {
       "text": "高中",
       "pinyin": "gāozhōng",
-      "meaning": "senior high school"
+      "meaning": "high school"
     },
     {
       "text": "中國",
@@ -1700,8 +1700,8 @@ export const supplementaryCharacterCommonWords:Record<string,CharacterCommonWord
     },
     {
       "text": "漢字",
-      "pinyin": "Hànzì",
-      "meaning": "Chinese character"
+      "pinyin": "hànzì",
+      "meaning": "Chinese characters"
     },
     {
       "text": "字典",
@@ -1843,7 +1843,7 @@ export const supplementaryCharacterCommonWords:Record<string,CharacterCommonWord
     {
       "text": "高中",
       "pinyin": "gāozhōng",
-      "meaning": "senior high school"
+      "meaning": "high school"
     },
     {
       "text": "高興",
@@ -2727,7 +2727,7 @@ export const supplementaryCharacterCommonWords:Record<string,CharacterCommonWord
     {
       "text": "海邊",
       "pinyin": "hǎibiān",
-      "meaning": "seaside; coast"
+      "meaning": "seaside"
     },
     {
       "text": "海水",
@@ -3331,7 +3331,7 @@ export const supplementaryCharacterCommonWords:Record<string,CharacterCommonWord
     {
       "text": "對面",
       "pinyin": "duìmiàn",
-      "meaning": "opposite; across from"
+      "meaning": "across from; opposite"
     }
   ],
   "邊": [
@@ -3358,7 +3358,7 @@ export const supplementaryCharacterCommonWords:Record<string,CharacterCommonWord
     {
       "text": "海邊",
       "pinyin": "hǎibiān",
-      "meaning": "seaside; coast"
+      "meaning": "seaside"
     }
   ],
   "這": [
@@ -5418,7 +5418,7 @@ export const supplementaryCharacterCommonWords:Record<string,CharacterCommonWord
     {
       "text": "交通",
       "pinyin": "jiāotōng",
-      "meaning": "transportation; traffic"
+      "meaning": "traffic; getting around"
     },
     {
       "text": "交朋友",
@@ -5484,7 +5484,7 @@ export const supplementaryCharacterCommonWords:Record<string,CharacterCommonWord
     {
       "text": "不必",
       "pinyin": "búbì",
-      "meaning": "do not need to; need not"
+      "meaning": "need not"
     }
   ],
   "禮": [
@@ -5501,7 +5501,7 @@ export const supplementaryCharacterCommonWords:Record<string,CharacterCommonWord
     {
       "text": "禮拜",
       "pinyin": "lǐbài",
-      "meaning": "week; Sunday; worship"
+      "meaning": "week"
     }
   ],
   "物": [
@@ -5770,7 +5770,7 @@ export const supplementaryCharacterCommonWords:Record<string,CharacterCommonWord
     {
       "text": "直接",
       "pinyin": "zhíjiē",
-      "meaning": "direct; directly"
+      "meaning": "directly"
     },
     {
       "text": "直走",
@@ -7675,6 +7675,74 @@ export const supplementaryCharacterCommonWords:Record<string,CharacterCommonWord
       "text": "花枝",
       "pinyin": "huāzhī",
       "meaning": "cuttlefish; flowering branch"
+    }
+  ],
+  "約": [
+    {
+      "text": "約會",
+      "pinyin": "yuēhuì",
+      "meaning": "date; appointment"
+    },
+    {
+      "text": "預約",
+      "pinyin": "yùyuē",
+      "meaning": "to book; make a reservation"
+    },
+    {
+      "text": "大約",
+      "pinyin": "dàyuē",
+      "meaning": "about; approximately"
+    }
+  ],
+  "鬆": [
+    {
+      "text": "輕鬆",
+      "pinyin": "qīngsōng",
+      "meaning": "relaxed; easy"
+    },
+    {
+      "text": "放鬆",
+      "pinyin": "fàngsōng",
+      "meaning": "to relax"
+    },
+    {
+      "text": "鬆了一口氣",
+      "pinyin": "sōng le yì kǒu qì",
+      "meaning": "to breathe a sigh of relief"
+    }
+  ],
+  "搭": [
+    {
+      "text": "搭車",
+      "pinyin": "dā chē",
+      "meaning": "to take a car or bus"
+    },
+    {
+      "text": "搭飛機",
+      "pinyin": "dā fēijī",
+      "meaning": "to take a plane"
+    },
+    {
+      "text": "搭配",
+      "pinyin": "dāpèi",
+      "meaning": "to go together; to match"
+    }
+  ],
+  "船": [
+    {
+      "text": "坐船",
+      "pinyin": "zuò chuán",
+      "meaning": "to travel by boat"
+    },
+    {
+      "text": "船票",
+      "pinyin": "chuánpiào",
+      "meaning": "boat ticket"
+    },
+    {
+      "text": "帆船",
+      "pinyin": "fānchuán",
+      "meaning": "sailboat"
     }
   ]
 };

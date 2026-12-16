@@ -326,6 +326,36 @@
           "order": 4,
           "title": "Near the Noodle Shop",
           "path": "course/book2/unit04.ts"
+        },
+        {
+          "id": "book-2-unit-5",
+          "order": 5,
+          "title": "Meet at the Computer Show",
+          "path": "course/book2/unit05.ts"
+        },
+        {
+          "id": "book-2-unit-6",
+          "order": 6,
+          "title": "Take the MRT Instead",
+          "path": "course/book2/unit06.ts"
+        },
+        {
+          "id": "book-2-unit-7",
+          "order": 7,
+          "title": "Flying into Taipei",
+          "path": "course/book2/unit07.ts"
+        },
+        {
+          "id": "book-2-unit-8",
+          "order": 8,
+          "title": "An Island in the East",
+          "path": "course/book2/unit08.ts"
+        },
+        {
+          "id": "book-2-unit-9",
+          "order": 9,
+          "title": "Exam Morning",
+          "path": "course/book2/unit09.ts"
         }
       ]
     },
