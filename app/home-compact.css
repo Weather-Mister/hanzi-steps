@@ -1,0 +1,67 @@
+/* Rearranged home: on phones one unit card holds the unit, its progress and the
+   Continue button, so the unit, streak and character count each show once. */
+@media(max-width:700px){
+ .topbar{flex-wrap:nowrap;gap:10px}
+ .topbar .brand{flex:0 0 auto}
+ .topbar .brand>span:not(.brand-mark){display:none}
+ .topbar .brand-mark{width:40px;height:40px;font-size:1.75rem;border-radius:12px}
+ .topbar .header-tools{order:0;width:auto;flex:1 1 auto;min-width:0}
+
+ .unit-hero-section{margin:0;padding:0}
+ .unit-banner.unit-hero{margin-top:2px;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:14px;padding:18px;border-radius:20px;box-shadow:0 5px 0 var(--unit-depth)}
+ .unit-hero>*{position:relative;z-index:1}
+ .unit-hero-top{display:flex;gap:14px;align-items:flex-start}
+ .unit-hero-copy{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+ .unit-banner.unit-hero h1{margin:4px 0 0;font-size:1.55rem;line-height:1.15;color:var(--unit-on-accent)}
+ .unit-banner.unit-hero .unit-hero-copy>p{max-width:none;font-size:.86rem;line-height:1.4;color:var(--unit-on-accent);opacity:.9}
+ .unit-hero-characters{flex-shrink:0;writing-mode:vertical-rl;text-orientation:upright;font-size:2.05rem;line-height:1.1;letter-spacing:.06em;padding:12px 9px;border:1px solid #ffffff45;border-radius:14px;background:#ffffff1a;color:#fff}
+
+ .unit-hero .unit-picker-trigger.unit-picker-pill{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:6px 11px;border-radius:10px;background:#ffffff26;color:var(--unit-on-accent);font-size:.7rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+ .unit-hero .unit-picker-trigger.unit-picker-pill:focus-visible{outline:3px solid #fff;outline-offset:2px}
+
+ .unit-hero-steps{display:flex;gap:4px}
+ .unit-hero-steps span{flex:1;height:6px;border-radius:3px;background:#ffffff40}
+ .unit-hero-steps span.done{background:#fff}
+
+ .unit-hero-continue{display:flex;align-items:center;gap:10px;width:100%;min-height:60px;padding:11px 14px;border:0;border-radius:15px;background:#fff;color:#172642;box-shadow:0 4px 0 #00000030;text-align:left}
+ .unit-hero-continue:active:not(:disabled){transform:translateY(2px);box-shadow:0 2px 0 #00000030}
+ .unit-hero-continue-copy{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+ .unit-hero-continue small{font-size:.74rem;font-weight:800;color:var(--unit-text)}
+ .unit-hero-continue strong{font-size:1.05rem;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .unit-hero-continue-chars{font-size:1.35rem;letter-spacing:.08em;color:var(--unit-text)}
+ .unit-hero-continue>svg{color:var(--unit-text)}
+
+ .unit-hero-links{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+ .unit-hero-links button{display:flex;align-items:center;justify-content:center;gap:7px;min-height:46px;padding:8px 10px;border:1.5px solid var(--unit-border);border-bottom-width:3px;border-radius:14px;background:#fff;color:var(--unit-text);font-size:.88rem;font-weight:800;white-space:nowrap}
+ .unit-hero-section+.course-navigation-tabs{margin-top:10px}
+
+ /* Same path, just tighter: the unit card already has the Continue button. */
+ .main-lesson-path .path-row{min-height:118px;padding-bottom:14px}
+ .main-lesson-path .path-row.current{min-height:118px}
+ .main-lesson-path .path-row.current .start-button{display:none}
+}
+@media(max-width:360px){
+ .unit-hero-characters{display:none}
+ .unit-hero-links button{font-size:.8rem;gap:5px}
+}
+
+/* Reading cards: one short row each, in the Reading Path and on the phone path. */
+.reading-set-group[data-count="3"]{display:block}
+.reading-set-group .reading-stage+.reading-stage{margin-top:8px}
+.learning-path-group .reading-stage{margin:0;padding:10px 12px;gap:11px;border-radius:14px;align-items:center}
+.learning-path-group .reading-stage>div{flex:1;min-width:0;display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;align-items:center}
+.learning-path-group .reading-stage .eyebrow{display:none}
+.learning-path-group .reading-stage h3{grid-column:1;margin:0;font-size:.95rem;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.learning-path-group .reading-stage p:not(.eyebrow){grid-column:1;font-size:.75rem;line-height:1.35}
+.learning-path-group .reading-stage button{grid-column:2;grid-row:1/3;margin:0;min-height:38px;font-size:.8rem;white-space:nowrap}
+.learning-path-group .reading-stage button:disabled{grid-column:1/-1;grid-row:auto;margin-top:4px;min-height:0;white-space:normal}
+@media(max-width:700px){
+ .main-lesson-path .reading-stage{margin:10px 0;padding:12px 14px;gap:12px;border-radius:16px;align-items:center}
+ .main-lesson-path .reading-stage-icon{width:40px;height:40px;border-radius:12px}
+ .main-lesson-path .reading-stage-icon svg{width:21px;height:21px}
+ .main-lesson-path .reading-stage>div{flex:1;min-width:0}
+ .main-lesson-path .reading-stage .eyebrow{font-size:.6rem}
+ .main-lesson-path .reading-stage h3{font-size:1rem;margin:3px 0 1px}
+ .main-lesson-path .reading-stage p:not(.eyebrow){font-size:.76rem}
+ .main-lesson-path .reading-stage button{margin-top:6px;min-height:36px;font-size:.84rem}
+}

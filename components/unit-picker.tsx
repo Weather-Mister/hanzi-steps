@@ -11,7 +11,7 @@ const bookLabel=(id:string,number:number)=>id==='extras'?'Extras':`Book ${number
 const unitLabel=(u:Unit)=>`${u.id.startsWith('extra-')?'Extra':'Unit'} ${u.displayNumber??u.number}`;
 type BookChoice={id:string;number:number;available:boolean;unitIds:string[]};
 
-export function UnitPicker({unit,units,allUnits,books,bookId,bookNumber,completed,loading,onSelect}:{unit:Unit;units:Unit[];allUnits:Unit[];books:BookChoice[];bookId:string;bookNumber:number;completed:Set<string>;loading:boolean;onSelect:(id:string)=>void}){
+export function UnitPicker({unit,units,allUnits,books,bookId,bookNumber,completed,loading,onSelect,variant='card'}:{unit:Unit;units:Unit[];allUnits:Unit[];books:BookChoice[];bookId:string;bookNumber:number;completed:Set<string>;loading:boolean;onSelect:(id:string)=>void;variant?:'card'|'pill'}){
  const [open,setOpen]=useState(false);
  const [query,setQuery]=useState('');
  const [pickerBookId,setPickerBookId]=useState(bookId);
@@ -35,11 +35,13 @@ export function UnitPicker({unit,units,allUnits,books,bookId,bookNumber,complete
  }
  return <Dialog open={open} onOpenChange={value=>{setOpen(value);if(value){setQuery('');setPickerBookId(bookId);}}}>
   <DialogTrigger asChild>
-   <button type="button" className="unit-picker-trigger" aria-label={`Change book or unit. Current: ${bookLabel(bookId,bookNumber)}, ${unitLabel(unit)}, ${unit.label}`}>
+   {variant==='pill'?<button type="button" className="unit-picker-trigger unit-picker-pill" aria-label={`Change book or unit. Current: ${bookLabel(bookId,bookNumber)}, ${unitLabel(unit)}, ${unit.label}`}>
+    <span>{bookLabel(bookId,bookNumber)} · {unitLabel(unit)} of {units.length}</span><ChevronsUpDown size={15} aria-hidden="true"/>
+   </button>:<button type="button" className="unit-picker-trigger" aria-label={`Change book or unit. Current: ${bookLabel(bookId,bookNumber)}, ${unitLabel(unit)}, ${unit.label}`}>
     <span className="unit-picker-number" aria-hidden="true">{String(unit.displayNumber??unit.number).padStart(2,'0')}</span>
     <span className="unit-picker-summary"><strong><span className="unit-picker-mobile-book">{bookLabel(bookId,bookNumber)} · </span>{unitLabel(unit)} · {unit.label}</strong><small>{progress(unit)}</small></span>
     <span className="unit-picker-change">Change<ChevronsUpDown size={18}/></span>
-   </button>
+   </button>}
   </DialogTrigger>
   <DialogContent data-unit-theme={visualUnitTheme(pickerThemeUnit,pickerBookNumber)} className="unit-picker-dialog" onOpenAutoFocus={event=>{
    event.preventDefault();

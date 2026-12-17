@@ -1,0 +1,38 @@
+name: Home layout captures
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'components/**'
+      - 'app/**'
+      - 'tests/browser/home-capture.cjs'
+      - '.github/workflows/ui-capture.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ui-capture-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+jobs:
+  capture:
+    runs-on: ubuntu-24.04 # Playwright has no Chromium build for ubuntu-latest (26.04) yet
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npm run course:generate
+      - run: npm run build:pages
+      - name: Capture home and Reading Path
+        run: |
+          npm install --prefix /tmp/hanzi-capture-tools --no-save --package-lock=false playwright@1.62.1
+          node /tmp/hanzi-capture-tools/node_modules/playwright/cli.js install --with-deps chromium
+          HANZI_PLAYWRIGHT=/tmp/hanzi-capture-tools/node_modules/playwright node --experimental-strip-types tests/browser/home-capture.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: home-captures
+          path: test-results/home
