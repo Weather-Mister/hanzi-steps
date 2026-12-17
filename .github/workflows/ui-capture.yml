@@ -9,7 +9,7 @@ on:
       - '.github/workflows/ui-capture.yml'
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write
 concurrency:
   group: ui-capture-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
@@ -36,3 +36,14 @@ jobs:
         with:
           name: home-captures
           path: test-results/home
+      - name: Save captures to a review branch
+        if: always() && github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+        run: |
+          branch="ui-captures/pr-${{ github.event.pull_request.number }}"
+          mkdir -p /tmp/captures && cp -r test-results/home/. /tmp/captures/
+          cd /tmp/captures
+          git init -q -b "$branch"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A && git commit -q -m "UI captures for ${{ github.event.pull_request.head.sha }}"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" "HEAD:refs/heads/$branch"
