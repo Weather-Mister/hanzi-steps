@@ -16,12 +16,14 @@ import {CharacterMeanings} from './character-meanings';
 import {characterMeanings} from '@/lib/character-meanings';
 import {WritingPad} from './writing-pad';
 import {UnitPicker} from './unit-picker';
+import {UnitHero,useCompactHome} from './unit-hero';
 import {ReadingPath} from './reading-path';
 import {ListeningPath} from './listening-path';
 import '@/app/learning-paths.css';
 import {ReadingCheckpoint,ReadingStage} from './reading-checkpoint';
 import {readingsForUnit,readingAvailable,type ReadingCheckpoint as Reading} from '@/lib/reading-checkpoints';
 import '@/app/reading.css';
+import '@/app/home-compact.css';
 import {StreakCounter} from './streak-counter';
 import {InteractionFeedback,useInteractionFeedback} from './interaction-feedback';
 import {SmartPractice,type PracticeEntry} from './smart-practice';
@@ -226,6 +228,7 @@ function LearningExperience({userKey,accountPanel,signInPanel,notificationSettin
  const isExtras=bookId==='extras';
  const book=isExtras?extraBook:books.find(b=>b.id===bookId)||books[0];
  const [reading,setReading]=useState<Reading|null>(null);
+ const compactHome=useCompactHome();
  const [readingPathOpen,setReadingPathOpen]=useState(false),[listeningPathOpen,setListeningPathOpen]=useState(false);
  const [unitId,setUnitId]=useState('unit-1');const unitChosen=useRef(false);
  useEffect(()=>{try{const p=JSON.parse(localStorage.getItem('hanzi-steps-preferences')||'null');if(p&&typeof p.pinyin==='boolean')setPrefs({pinyin:p.pinyin})}catch{}},[]);
@@ -304,7 +307,9 @@ function LearningExperience({userKey,accountPanel,signInPanel,notificationSettin
       <p className="course-navigation-label">Book</p>
       <nav className="book-switcher" aria-label="Choose a book">{navigationBooks.map(b=><button key={b.id} aria-pressed={bookId===b.id} className={bookId===b.id?'selected':''} onClick={()=>setBookId(b.id)}><BookOpen size={19}/><span><strong>{b.id==='extras'?'Extras':`Book ${b.number}`}</strong><small>{b.available?`${b.unitIds.length} ${b.unitIds.length===1?'unit':'units'}`:'Coming later'}</small></span></button>)}</nav>
      </section>
-     {book.available&&<section className="course-navigation-section">
+     {book.available&&compactHome&&!isExtras?<section className="course-navigation-section unit-hero-section">
+      <UnitHero unit={unit} lessons={unitLessons} completed={completed} next={nextLesson} nextIndex={Math.max(0,unitLessons.findIndex(l=>l.id===nextLesson.id))} nextAvailable={lessonAvailable(nextLesson.id,completed)} resume={sessions.some(s=>s.lessonId===nextLesson.id&&!s.complete)} loading={loading} onContinue={()=>start(nextLesson)} onDaily={()=>{setPracticeStart('daily');setPracticeOpen(true)}} onReadingPath={()=>setReadingPathOpen(true)} picker={<UnitPicker variant="pill" unit={unit} units={bookUnits} allUnits={[...units,...extraUnits]} books={navigationBooks} bookId={bookId} bookNumber={book.number} completed={completed} loading={loading} onSelect={chooseUnit}/>}/>
+     </section>:     book.available&&<section className="course-navigation-section">
       <p className="course-navigation-label">Unit</p>
       <UnitPicker unit={unit} units={bookUnits} allUnits={[...units,...extraUnits]} books={navigationBooks} bookId={bookId} bookNumber={book.number} completed={completed} loading={loading} onSelect={chooseUnit}/>
       <div className="course-milestone"><div><span>{isExtras?'Extra-unit':`Book ${book.number}`} progress</span><strong>{finishedBookUnits}<small> / {book.unitIds.length}</small></strong></div><Progress value={finishedBookUnits/book.unitIds.length*100} aria-label={isExtras?'Optional units completed':`Available Book ${book.number} units completed`}/></div>
@@ -314,12 +319,12 @@ function LearningExperience({userKey,accountPanel,signInPanel,notificationSettin
     <div className="course-content">
      {isExtras ? <ExtraUnitHome unit={unit} completed={completed} sessions={sessions} loading={loading} pinyin={prefs.pinyin} onStart={start} onSelect={chooseUnit} onNotes={()=>setTab('notes')}/> : book.available ? <>
      <TabsContent value="learn">
-      <TodayCard streak={streakNow} nextLesson={globalNext} nextLessonUnit={globalNextLabel} resume={globalNextResume} loading={loading} learnedCount={learned.length} totalCharacters={characterOrder.length} dailyReady={bonusReady.daily} onContinue={()=>{if(!globalNext)return;if(globalNextUnit)chooseUnit(globalNextUnit.id);start(globalNext)}} onDaily={()=>{setPracticeStart('daily');setPracticeOpen(true)}} onWall={()=>setWallOpen(true)}/>
-      <div className="unit-banner mobile-unit-banner"><div><p className="eyebrow">UNIT {String(unit.displayNumber??unit.number).padStart(2,'0')} <span>·</span> {unit.label.toUpperCase()}</p><h1>{unit.title}</h1><p>{unit.description}</p></div><div className="banner-characters" lang="zh-Hant-TW" aria-hidden="true">{unit.banner.text}<span>{unit.banner.pinyin}</span></div></div>
+      {!compactHome&&<TodayCard streak={streakNow} nextLesson={globalNext} nextLessonUnit={globalNextLabel} resume={globalNextResume} loading={loading} learnedCount={learned.length} totalCharacters={characterOrder.length} dailyReady={bonusReady.daily} onContinue={()=>{if(!globalNext)return;if(globalNextUnit)chooseUnit(globalNextUnit.id);start(globalNext)}} onDaily={()=>{setPracticeStart('daily');setPracticeOpen(true)}} onWall={()=>setWallOpen(true)}/>}
+      {!compactHome&&<div className="unit-banner mobile-unit-banner"><div><p className="eyebrow">UNIT {String(unit.displayNumber??unit.number).padStart(2,'0')} <span>·</span> {unit.label.toUpperCase()}</p><h1>{unit.title}</h1><p>{unit.description}</p></div><div className="banner-characters" lang="zh-Hant-TW" aria-hidden="true">{unit.banner.text}<span>{unit.banner.pinyin}</span></div></div>}
       {sourceReference&&<p className="unit-source-footer mobile-source-footer">{sourceReference}</p>}
       {unit.number>1&&!lessonAvailable(unit.lessonIds[0],completed)&&<div className="unit-prerequisite"><Lock size={17}/><p>Finish the Unit {unit.number-1} review to start these lessons. You can explore the characters and notes now.</p><button className="text-button" onClick={()=>chooseUnit(units[unit.number-2].id)}>Go to Unit {unit.number-1}<ArrowRight size={16}/></button></div>}
       {sessions.some(s=>!s.complete&&Object.hasOwn(previousLessonLengths,s.lessonId)&&s.lessonId.startsWith(unit.id==='unit-7'?'u7-':unit.id==='unit-8'?'u8-':'none-'))&&<p className="book-reference">This unit now has shorter lessons. Completed work is kept; unfinished lessons restart with the new sequence.</p>}
-      <div className="course-layout"><section className="lesson-path" aria-label={`Unit ${unit.displayNumber??unit.number} lessons`}>
+      <div className="course-layout"><section className="lesson-path main-lesson-path" aria-label={`Unit ${unit.displayNumber??unit.number} lessons`}>
        <div className="path-intro"><h2>Your learning path</h2><span>{unitCompleted} / {unitLessons.length} complete</span></div>
        {unitLessons.map((lesson,i)=>{
         const done=completed.has(lesson.id),available=lessonAvailable(lesson.id,completed);
@@ -362,7 +367,7 @@ function LearningExperience({userKey,accountPanel,signInPanel,notificationSettin
   <div className="lesson-topline"><button className="icon-button" aria-label="Pause this lesson" onClick={()=>setExitOpen(true)}><X size={23}/></button><div><div className="lesson-progress-label"><span>{current.title}</span><span className="lesson-progress-right"><ComboChip combo={combo}/><span>{active.index+1} / {current.steps.length}</span></span></div><Progress className={`lesson-progress ${combo>=5?'on-fire':''}`} value={active.index/current.steps.length*100} aria-label="Lesson progress"/></div><button className={`sync-indicator ${saveState}`} disabled={saveState!=='error'} onClick={()=>void retrySave()} aria-label={saveLabel}>{saveState==='saved'?<CloudCheck size={19}/>:<CloudUpload size={19}/>}</button></div>{!needsSignIn&&saveState==='error'&&<div className="save-inline" role="status">{saveError||loadError||'Your progress has not synced yet.'} <button onClick={()=>void retrySave()}>Try again</button></div>}{current.steps[active.index].type==='extra'?<ExtraExercise key={`${active.id}-${active.index}`} step={current.steps[active.index]} sessionSeed={active.id} pinyin={prefs.pinyin} onAdvance={advance}/>:current.steps[active.index].type==='produce'?<ProductionExercise userKey={userKey} key={`${active.id}-${active.index}`} step={current.steps[active.index]} sessionSeed={active.id} onAdvance={advance} onAttempt={recordLessonAttempt}/>: <Exercise completed={completed} key={`${active.id}-${active.index}`} step={current.steps[active.index]} lesson={current} prefs={prefs} sessionSeed={active.id} onAdvance={advance} onAttempt={recordLessonAttempt}/>}
  </main> : null}
  <SmartPractice key={userKey} open={practiceOpen} onOpenChange={setPracticeOpen} completed={completed} theme={currentTheme} mastery={practiceMastery} megaMastery={megaMastery} startMode={practiceStart} onOpenMegaChallenge={()=>setMegaOpen(true)} onOpenReverseMegaChallenge={()=>setReverseMegaOpen(true)} onOpenExamStudy={()=>setExamStudyOpen(true)} onOpenReadingPath={()=>setReadingPathOpen(true)} onOpenListeningPath={()=>setListeningPathOpen(true)}/>
- <ReadingPath key={userKey+'-readings'} open={readingPathOpen} onOpenChange={setReadingPathOpen} completed={completed} userKey={userKey} theme={currentTheme} onRead={openReading}/>
+ <ReadingPath key={userKey+'-readings'} open={readingPathOpen} onOpenChange={setReadingPathOpen} completed={completed} userKey={userKey} theme={currentTheme} currentUnitId={unit.id} onRead={openReading}/>
  <ListeningPath key={userKey+'-listening'} open={listeningPathOpen} onOpenChange={setListeningPathOpen} completed={completed} userKey={userKey} theme={currentTheme} mastery={practiceMastery}/>
  <MegaChallenge key={'legacy-mega-'+userKey} open={megaOpen} onOpenChange={setMegaOpen} completed={completed} theme={currentTheme} mastery={megaMastery} practiceHistory={practiceMastery}/>
  <MegaChallenge key={'reverse-mega-'+userKey} open={reverseMegaOpen} onOpenChange={setReverseMegaOpen} completed={completed} theme={currentTheme} mastery={megaMastery} practiceHistory={practiceMastery} mode="pinyin"/>
