@@ -1,5 +1,15 @@
 # Optional reading checkpoints
 
+## Book 2 reading path (2026-12-17)
+
+**161 readings total.** Book 2 Units 5–60 now follow Book 1's rhythm: a dense
+eight-line reading, then a four-line mini reading, then a three-reading set
+(an authored opener plus phrase-backed `-b`/`-c` partners), repeating. That adds
+92 readings. Authoring source: `book2-source.mjs` and `book2/*.mjs`; the same
+generation command below writes them into the single registry. Plan:
+`book2-reading-plan.md`. Review: `book2-reading-review.md`. The earlier 69
+payloads and all canonical lessons remain unchanged.
+
 ## Current expansion (2026-10-03)
 
 Follow-up: **69 readings total**, with at least one reading in every Book 1 unit
