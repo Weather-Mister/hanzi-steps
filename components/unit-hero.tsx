@@ -26,7 +26,7 @@ export function UnitHero({unit,picker,lessons,completed,next,nextIndex,nextAvail
   <section className="unit-banner unit-hero" aria-label={`Unit ${unit.displayNumber??unit.number}: ${unit.title}`}>
    <div className="unit-hero-top">
     <div className="unit-hero-copy">{picker}<h1>{unit.title}</h1><p>{unit.label}</p></div>
-    <div className="unit-hero-characters" lang="zh-Hant-TW" aria-hidden="true">{unit.banner.text}</div>
+    <div className="unit-hero-characters" lang="zh-Hant-TW" aria-hidden="true">{Array.from(unit.banner.text.replace(/\s/g,'')).slice(0,4).map((c,i)=><span key={i}>{c}</span>)}</div>
    </div>
    <div className="unit-hero-steps" role="img" aria-label={`${done} of ${lessons.length} lessons complete`}>{lessons.map(lesson=><span key={lesson.id} className={completed.has(lesson.id)?'done':''}/>)}</div>
    {nextAvailable&&<button type="button" className="unit-hero-continue" disabled={loading} onClick={onContinue}>
