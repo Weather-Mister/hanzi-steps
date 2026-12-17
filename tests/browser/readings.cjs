@@ -54,6 +54,9 @@ for(const n of [10,13,16,19,22,25,28,31,34,37,40,43,46])await checkUnitReadings(
 await checkUnitReadings(48,1);
 await checkUnitReadings(44,2);
 for(const n of [11,12,14,15,17,18,20,21,23,24,26,27,29,30,32,33,35,36,38,39,41,42,45,47])await checkUnitReadings(n,1);
+await checkUnitReadings(4,3,2);
+// Book 2 path: a dense reading, a mini reading, then a three-reading set, repeating from Unit 5 to Unit 60.
+for(let n=5;n<=60;n++)await checkUnitReadings(n,(n-7)%3===0?3:1,2);
 // Exercise each richer presentation on phone and desktop without changing lesson drafts.
 const lessonDraftsBefore=await page.evaluate(()=>localStorage.getItem('hanzi-steps-unsynced-v1-signed-out'));
 for(const [n,format] of [[11,'dialogue'],[17,'messages'],[23,'schedule'],[32,'notice']]){
@@ -136,6 +139,6 @@ await cp.reload();await openCloudReading();await cp.getByRole('heading',{name:'F
 assert.equal(await cp.locator('.reading-pinyin').count(),0);assert.equal(saved.length,1);
 assert.equal(JSON.stringify([...remote.values()]),cloudBefore,'cloud lesson progress is unchanged after reading completion and reload');
 assert.deepEqual(errors,[]);
-console.log('PASS: all 69 reading stages; four dense layouts; mobile/desktop; hidden pinyin; evidence; resume; replay; locks; offline queue preserved; mocked RPC lesson sync and reading isolation.');
+console.log('PASS: all 161 reading stages; four dense layouts; mobile/desktop; hidden pinyin; evidence; resume; replay; locks; offline queue preserved; mocked RPC lesson sync and reading isolation.');
 await browser.close();server.kill();
 })().catch(async e=>{console.error(e);if(activePage){console.error(await activePage.locator('body').innerText().catch(()=>''));await activePage.screenshot({path:'test-results/readings/failure.png',fullPage:true}).catch(()=>{});}server?.kill();process.exit(1)});

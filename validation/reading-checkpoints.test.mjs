@@ -7,14 +7,16 @@ import {readingPrerequisites} from '../lib/curriculum-relations.ts';
 const index=JSON.parse(readFileSync(new URL('../course/index.json',import.meta.url),'utf8'));
 const order=index.order.map(row=>row[1]);
 const han=/\p{Script=Han}/u;
-test('69 unique checkpoints preserve milestone sets and add dense interleaved readings',()=>{
- assert.equal(readingCheckpoints.length,69);
- assert.equal(new Set(readingCheckpoints.map(r=>r.id)).size,69);
+test('161 unique checkpoints preserve milestone sets and add dense interleaved readings',()=>{
+ assert.equal(readingCheckpoints.length,161);
+ assert.equal(new Set(readingCheckpoints.map(r=>r.id)).size,161);
  const milestones=[10,13,16,19,22,25,28,31,34,37,40,43,46].map(n=>`unit-${n}`);
  for(const unitId of milestones)assert.equal(readingCheckpoints.filter(r=>r.unitId===unitId).length,3,unitId);
  assert.equal(readingCheckpoints.filter(r=>r.unitId==='unit-44').length,2);
  assert.equal(readingCheckpoints.filter(r=>r.unitId==='unit-48').length,1);
  assert.equal(readingCheckpoints.filter(r=>r.unitId==='book-2-unit-4').length,3);
+ for(const n of [7,10,13,16,19,22,25,28,31,34,37,40,43,46,49,52,55,58])assert.equal(readingCheckpoints.filter(r=>r.unitId==='book-2-unit-'+n).length,3,'book-2-unit-'+n);
+ for(const n of [...[5,8,11,14,17,20,23,26,29,32,35,38,41,44,47,50,53,56,59],...[6,9,12,15,18,21,24,27,30,33,36,39,42,45,48,51,54,57,60]])assert.equal(readingCheckpoints.filter(r=>r.unitId==='book-2-unit-'+n).length,1,'book-2-unit-'+n);
 });
 for(const r of readingCheckpoints){
  test(`${r.id}: all text has help, unknown language is explicitly supported, questions have evidence`,()=>{
