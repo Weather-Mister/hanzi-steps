@@ -45,16 +45,32 @@
  .unit-hero-links button{font-size:.8rem;gap:5px}
 }
 
-/* Reading cards: one short row each, in the Reading Path and on the phone path. */
-.reading-set-group[data-count="3"]{display:block}
-.reading-set-group .reading-stage+.reading-stage{margin-top:8px}
-.learning-path-group .reading-stage{margin:0;padding:10px 12px;gap:11px;border-radius:14px;align-items:center}
-.learning-path-group .reading-stage>div{flex:1;min-width:0;display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;align-items:center}
-.learning-path-group .reading-stage .eyebrow{display:none}
-.learning-path-group .reading-stage h3{grid-column:1;margin:0;font-size:.95rem;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.learning-path-group .reading-stage p:not(.eyebrow){grid-column:1;font-size:.75rem;line-height:1.35}
-.learning-path-group .reading-stage button{grid-column:2;grid-row:1/3;margin:0;min-height:38px;font-size:.8rem;white-space:nowrap}
-.learning-path-group .reading-stage button:disabled{grid-column:1/-1;grid-row:auto;margin-top:4px;min-height:0;white-space:normal}
+/* Reading Path dialog: one short row per reading. */
+.reading-path-dialog.learning-path-dialog{width:min(560px,calc(100vw - 24px));max-width:560px;padding:20px 18px 24px}
+.reading-path-dialog [data-slot=dialog-title]{font-size:1.25rem;font-weight:800;margin-bottom:10px}
+.reading-path-dialog [data-slot=dialog-description]{font-size:.78rem;font-weight:600;color:#64748b;margin:10px 0 0}
+.reading-path-books{display:flex;padding:3px;border-radius:12px;background:#edf1f7}
+.reading-path-books button{flex:1;min-height:34px;border-radius:9px;font-size:.82rem;font-weight:700;color:#56657a;cursor:pointer}
+.reading-path-books button:hover{background:#fff;color:#1f2a44}
+.reading-path-books button:focus-visible{outline:2px solid var(--unit-accent);outline-offset:1px}
+.reading-path-dialog .learning-path-group{margin-top:14px}
+.reading-path-dialog .learning-path-group>h2{font-size:.95rem;margin:0 0 2px;color:#56657a}
+.reading-path-dialog .reading-set-group,.reading-path-dialog .reading-set-group[data-count="3"]{display:block;margin:0;padding-top:12px;scroll-margin-top:12px}
+.reading-path-dialog .reading-set-group>h3{font-size:.7rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:#64748b;margin:0 0 6px}
+.reading-path-dialog .reading-set-group[data-current]>h3{color:var(--unit-text)}
+.reading-row{display:flex;align-items:center;gap:12px;padding:10px 12px;margin-bottom:8px;border-radius:16px;border:1px solid var(--unit-border);background:var(--unit-tint)}
+.reading-row-icon{display:grid;place-items:center;width:36px;height:36px;flex-shrink:0;border-radius:11px;background:#fff;color:var(--unit-text)}
+.reading-row-copy{flex:1;min-width:0}
+.reading-row-copy h3{margin:0;font-size:.9rem;font-weight:800;line-height:1.3;color:#1f2a44;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.reading-row-copy p{margin:1px 0 0;font-size:.75rem;line-height:1.3;color:#546279;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.reading-row-action{display:inline-flex;align-items:center;gap:4px;flex-shrink:0;min-height:36px;padding:0 2px;font-size:.8rem;font-weight:800;white-space:nowrap;color:var(--unit-text);cursor:pointer}
+.reading-row-action:focus-visible{outline:2px solid var(--unit-accent);outline-offset:2px;border-radius:6px}
+.reading-row[data-state=done]{background:#f4fbf7;border-color:#d3ecdd}
+.reading-row[data-state=done] .reading-row-icon,.reading-row[data-state=done] .reading-row-action{color:#248257}
+.reading-row[data-state=locked]{background:#f6f7fa;border-color:#e7ecf4}
+.reading-row[data-state=locked] .reading-row-icon,.reading-row[data-state=locked] .reading-row-action{color:#94a3b8}
+.reading-row[data-state=locked] .reading-row-copy h3{color:#8492a9}
+.reading-row-action:disabled{opacity:1;cursor:default}
 @media(max-width:700px){
  .main-lesson-path .reading-stage{margin:10px 0;padding:12px 14px;gap:12px;border-radius:16px;align-items:center}
  .main-lesson-path .reading-stage-icon{width:40px;height:40px;border-radius:12px}
