@@ -23,8 +23,8 @@ export function StreakSummary({streak}:{streak:Streak}){
  </>;
 }
 
-type Props={studyDays:string[]|null;sessions:Session[];unsynced:Session[];loading:boolean;loadError:string;needsSignIn:boolean;saveState:'saved'|'saving'|'error';onRetry:()=>void};
-export function StreakCounter({studyDays,sessions,unsynced,loading,loadError,needsSignIn,saveState,onRetry}:Props){
+type Props={studyDays:string[]|null;sessions:Session[];unsynced:Session[];loading:boolean;loadError:string;needsSignIn:boolean;saveState:'saved'|'saving'|'error';onRetry:()=>void;offline?:boolean};
+export function StreakCounter({studyDays,sessions,unsynced,loading,loadError,needsSignIn,saveState,onRetry,offline=false}:Props){
  const [open,setOpen]=useState(false),[now,setNow]=useState<number|null>(null);
  useEffect(()=>{
   const tick=()=>setNow(Date.now());tick();
@@ -47,8 +47,8 @@ export function StreakCounter({studyDays,sessions,unsynced,loading,loadError,nee
     <DialogTitle>Your daily streak</DialogTitle>
     <DialogDescription>Finish one lesson, review, or character-practice session each day. More practice on the same day still counts as one day.</DialogDescription>
     {ready?<StreakSummary streak={streak}/>:<p className="streak-message" role="status">{loading?'Loading your study days…':'Your streak could not load. Your saved work has not been reset.'}</p>}
-    {(unavailable||loadError)&&!needsSignIn&&<button className="secondary-button" onClick={onRetry}>Retry loading</button>}
-    {!needsSignIn&&saveState!=='saved'&&<p className="streak-sync" role="status">{saveState==='saving'?'Syncing your practice. The counter updates after saving.':'Your latest practice is waiting to sync. Your streak updates when it saves.'}</p>}
+    {(unavailable||loadError)&&!needsSignIn&&!offline&&<button className="secondary-button" onClick={onRetry}>Retry loading</button>}
+    {!needsSignIn&&saveState!=='saved'&&<p className="streak-sync" role="status">{offline&&saveState==='error'?'You’re offline. Today’s practice is saved on this phone and already counts. It syncs when you’re back online.':saveState==='saving'?'Syncing your practice. The counter updates after saving.':'Your latest practice is waiting to sync. Your streak updates when it saves.'}</p>}
     <p className="streak-timezone">A new day starts at midnight in Taiwan (UTC+8). Missing a full day resets the current streak.</p>
     {needsSignIn&&<p className="streak-sync">Sign in to save your streak across devices.</p>}
    </DialogContent>
