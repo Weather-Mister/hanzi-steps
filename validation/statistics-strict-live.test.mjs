@@ -25,13 +25,17 @@ test('live statistics merge local completed sessions before remote study-day syn
  assert.ok(source.includes('statistics-live'));
 });
 
-test('mastery changes update local state before the network save and roll back on failure',async()=>{
+test('mastery changes update local state first, wait offline, and roll back only when the server refuses',async()=>{
  const source=await readFile(root+'lib/use-mega-mastery.ts','utf8');
- const apply=source.indexOf('applyLocal(id,value);');
- const rpc=source.indexOf("backend.rpc('hanzi_set_mastered'");
- const rollback=source.indexOf('applyLocal(id,!value);');
- assert.ok(apply>=0&&rpc>apply,'mastery should update locally before saving');
- assert.ok(rollback>rpc,'failed mastery saves should roll back the optimistic state');
+ const save=source.slice(source.indexOf('const setMasteredValue='));
+ const apply=save.indexOf('applyLocal(id,value);');
+ const queue=save.indexOf('pending.current.set(id,value);');
+ const send=save.indexOf('await flush()');
+ const rollback=save.indexOf('applyLocal(id,!value);');
+ assert.ok(apply>=0&&queue>apply&&send>queue,'mastery should update locally, then queue, then save');
+ assert.ok(rollback>send&&save.includes('refusedIds.includes(id)'),'refused mastery saves should roll back the optimistic state');
+ assert.ok(source.includes("backend.rpc('hanzi_set_mastered'"),'mastery changes are sent to the server');
+ assert.ok(source.includes('writePending(userKey,pending.current)')&&source.includes("addEventListener('online'"),'offline changes are kept on the device and sent when back online');
 });
 
 test('Mega Challenge and Pinyin Gauntlet feed scored results into live practice statistics',async()=>{

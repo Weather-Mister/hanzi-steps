@@ -1,6 +1,7 @@
 import {defineConfig,type Plugin} from 'vite';
 import react from '@vitejs/plugin-react';
 import {fileURLToPath} from 'node:url';
+import fs from 'node:fs';
 const cloudflare=Boolean(process.env.VITE_HANZI_API_URL);
 const local=(path:string)=>fileURLToPath(new URL(path,import.meta.url));
 // Lists every built asset so the offline worker can keep exactly the current
@@ -10,7 +11,12 @@ const assetManifest=():Plugin=>({
  apply:'build',
  generateBundle(_options,bundle){
   const assets=Object.keys(bundle).filter(file=>file.startsWith('assets/')&&!file.endsWith('.map')).sort();
-  this.emitFile({type:'asset',fileName:'asset-manifest.json',source:JSON.stringify({assets})});
+  // Icons, the app manifest and the country flags live in public/, outside the
+  // bundle. They are listed too, so the whole app is ready offline after one visit.
+  const publicDir=local('./public/');
+  const walk=(dir:string):string[]=>fs.readdirSync(publicDir+dir,{withFileTypes:true}).flatMap(entry=>entry.isDirectory()?walk(dir+entry.name+'/'):[dir+entry.name]);
+  const files=walk('').filter(file=>/\.(png|svg|ico|webmanifest)$/.test(file)).sort();
+  this.emitFile({type:'asset',fileName:'asset-manifest.json',source:JSON.stringify({assets,files})});
  },
 });
 export default defineConfig({

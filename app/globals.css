@@ -2538,3 +2538,5 @@ body { padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) en
 
 /* Keep the existing header tools on screen at intermediate tablet widths. */
 @media(min-width:701px) and (max-width:1000px){.topbar{flex-wrap:wrap;gap:14px}.header-tools{flex:1 1 100%;justify-content:flex-end;flex-wrap:wrap}.header-tools .streak-button{margin-right:auto}}
+.offline-badge{display:inline-flex;align-items:center;gap:6px;font-size:.78rem;font-weight:650;border-radius:999px;padding:5px 11px;white-space:nowrap}.offline-badge.ready{color:#23804e;background:#ecf7f0}.offline-badge.preparing{color:#4b70af;background:#eef3fc}.offline-badge.offline{color:#5d6e88;background:#eef1f6}.sync-state.offline,.sync-indicator.offline{color:#5d6e88}[data-theme=dark] .offline-badge.ready{color:#7fd1a5;background:rgba(60,160,105,.16)}[data-theme=dark] .offline-badge.preparing{color:#9db8f0;background:rgba(80,120,200,.18)}[data-theme=dark] .offline-badge.offline,[data-theme=dark] .sync-state.offline{color:#aab6c9;background:rgba(150,165,190,.14)}[data-theme=dark] .sync-state.offline{background:none}
+@media(max-width:700px){.offline-badge{font-size:.7rem;padding:4px 9px}}

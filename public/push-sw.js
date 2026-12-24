@@ -41,6 +41,29 @@ self.addEventListener('notificationclick',event=>{
 // ---------------------------------------------------------------------------
 const CACHE_PREFIX='hanzi-steps-offline-';
 const CACHE=CACHE_PREFIX+'v2';
+// The app asks whether everything it needs is saved, to show "Ready offline".
+self.addEventListener('message',event=>{
+ if(event.data?.type!=='offline-status')return;
+ event.waitUntil((async()=>{
+  let ready=false;
+  try{
+   if(syncing)await syncing;
+   const cache=await caches.open(CACHE);
+   if(await cache.match(shellUrl())){
+    const response=await fetch(manifestUrl(),{cache:'no-store'}).catch(()=>null);
+    if(response?.ok){
+     const {assets}=await response.json();
+     ready=true;
+     for(const path of assets)if(!await cache.match(new URL(path,scopeUrl()).href)){ready=false;break}
+    }else{
+     // Offline: the saved page only replaced the old one once all its assets were stored.
+     ready=true;
+    }
+   }
+  }catch{}
+  event.ports[0]?.postMessage({ready});
+ })());
+});
 const scopeUrl=()=>new URL(self.registration.scope);
 const shellUrl=()=>scopeUrl().href;
 const manifestUrl=()=>new URL('asset-manifest.json',scopeUrl()).href;
@@ -56,10 +79,17 @@ async function syncAssets(shell){
  syncing=(async()=>{
   const response=await fetch(manifestUrl(),{cache:'no-store'});
   if(!response.ok)throw new Error('manifest');
-  const {assets}=await response.json();
+  const {assets,files}=await response.json();
   if(!Array.isArray(assets))throw new Error('manifest');
   const cache=await caches.open(CACHE);
   const wanted=new Set(assets.map(path=>new URL(path,scopeUrl()).href));
+  // Icons and flags: cached once and refreshed in the background when used,
+  // so a flight never meets a missing picture.
+  if(Array.isArray(files))for(const path of files){
+   const href=new URL(path,scopeUrl()).href;
+   if(await cache.match(href))continue;
+   try{const file=await fetch(href);if(file.ok)await cache.put(href,file)}catch{}
+  }
   let html='';
   if(shell){
    html=await shell.clone().text();
@@ -106,7 +136,11 @@ async function networkFirstPage(request,event){
  });
  event.waitUntil(network.catch(()=>{}));
  try{
-  return await Promise.race([network,new Promise((_,reject)=>setTimeout(()=>reject(new Error('timeout')),6000))]);
+  const response=await Promise.race([network,new Promise((_,reject)=>setTimeout(()=>reject(new Error('timeout')),6000))]);
+  // A failed or odd answer (for example in-flight wifi before it is paid for)
+  // opens the saved app instead.
+  if(response.ok&&isHtml(response))return response;
+  return (await cache.match(shellUrl()))||response;
  }catch{
   return (await cache.match(shellUrl()))||network;
  }
@@ -132,10 +166,23 @@ async function staleWhileRevalidate(request,event){
  return refresh;
 }
 
+// Handwriting data is bundled with the app. If a character ever falls back to
+// the public stroke-data CDN, the answer is kept so it also works offline.
+const STROKE_CDN=url=>url.hostname==='cdn.jsdelivr.net'&&url.pathname.includes('/hanzi-writer-data');
+async function cachedCdn(request){
+ const cache=await caches.open(CACHE);
+ const cached=await cache.match(request.url);
+ if(cached)return cached;
+ const response=await fetch(request);
+ if(response.ok)await cache.put(request.url,response.clone());
+ return response;
+}
+
 self.addEventListener('fetch',event=>{
  const request=event.request;
  if(request.method!=='GET')return;
  const url=new URL(request.url);
+ if(STROKE_CDN(url)){event.respondWith(cachedCdn(request));return}
  const scope=scopeUrl();
  if(url.origin!==scope.origin||!url.pathname.startsWith(scope.pathname))return;
  if(url.pathname.endsWith('/push-sw.js')||url.pathname.endsWith('/asset-manifest.json'))return;
