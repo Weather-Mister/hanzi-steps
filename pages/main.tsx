@@ -6,6 +6,7 @@ import {NotificationSettings} from './notification-settings';
 import '../app/globals.css';
 import '../app/desktop.css';
 import '../app/motivation.css';
+import '../app/style-apple.css';
 
 const ACTIVE_USERNAME_KEY='hanziSteps.activeUsername';
 const ACCOUNT_KEY_PREFIX='hanziSteps.accountKey.';

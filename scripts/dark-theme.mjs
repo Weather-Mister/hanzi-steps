@@ -149,7 +149,8 @@ export function addDarkTheme(css){
 export function applyDarkTheme(root){
  if(root.toString().includes(DARK+'{color-scheme:dark}'))return;
  const rules=[];
- root.walkRules(rule=>{if(!insideKeyframes(rule)&&!rule.selector.includes(DARK))rules.push(rule)});
+ // Hand-written Apple-style rules (marked :not(#apple)) define their own dark values.
+ root.walkRules(rule=>{if(!insideKeyframes(rule)&&!rule.selector.includes(DARK)&&!rule.selector.includes(':not(#apple)'))rules.push(rule)});
  for(const rule of rules){
   const decls=[];
   rule.each(node=>{
