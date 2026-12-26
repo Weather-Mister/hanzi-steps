@@ -1,0 +1,537 @@
+/* Hanzi Steps: Apple style (optional).
+   Built from Apple's Human Interface Guidelines. Spec: docs/APPLE_STYLE.md.
+   Only active when <html data-style="apple">. The classic style is untouched.
+
+   How it fits together:
+   1. This file defines the tokens (colours, type, radii, motion) for light and
+      dark, and hand-tunes the main surfaces and controls.
+   2. scripts/apple-style.mjs copies every classic rule onto these tokens at
+      build time (greys → labels/fills, hues → system colours, depth shadows
+      dropped, corners and spacing snapped to the scales below).
+   Hand rules use the prefix html[data-style="apple"]:not(#apple) so they win
+   over the generated twins; the generators skip them. */
+
+/* ---- 1. Tokens: light ---------------------------------------------------- */
+html[data-style="apple"]:not(#apple) {
+  /* Type: SF Pro on Apple devices, PingFang TC for Chinese. */
+  --a-font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro", "Helvetica Neue", system-ui, sans-serif;
+  --a-font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro", "Helvetica Neue", system-ui, sans-serif;
+  --a-font-rounded: ui-rounded, "SF Pro Rounded", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --a-font-hanzi: "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+
+  /* Type scale (iOS Dynamic Type, Large default, in px = pt). */
+  --a-large-title: 700 2.125rem/1.206 var(--a-font-display);  /* 34/41 */
+  --a-title-1: 700 1.75rem/1.214 var(--a-font-display);       /* 28/34 */
+  --a-title-2: 700 1.375rem/1.273 var(--a-font-display);      /* 22/28 */
+  --a-title-3: 600 1.25rem/1.25 var(--a-font-display);        /* 20/25 */
+  --a-headline: 600 1.0625rem/1.294 var(--a-font);            /* 17/22 */
+  --a-body: 400 1.0625rem/1.294 var(--a-font);                /* 17/22 */
+  --a-callout: 400 1rem/1.3125 var(--a-font);                 /* 16/21 */
+  --a-subhead: 400 .9375rem/1.333 var(--a-font);              /* 15/20 */
+  --a-footnote: 400 .8125rem/1.385 var(--a-font);             /* 13/18 */
+  --a-caption-1: 400 .75rem/1.333 var(--a-font);              /* 12/16 */
+  --a-caption-2: 400 .6875rem/1.182 var(--a-font);            /* 11/13 */
+
+  /* Spacing: one 4-pt scale. */
+  --a-space-1: 4px; --a-space-2: 8px; --a-space-3: 12px; --a-space-4: 16px;
+  --a-space-5: 20px; --a-space-6: 24px; --a-space-8: 32px; --a-space-11: 44px;
+  --a-margin: 16px;           /* screen edge on compact width */
+  --a-touch: 44px;            /* minimum control size */
+
+  /* Corners: continuous-feeling radii. */
+  --a-radius-xs: 6px; --a-radius-s: 10px; --a-radius-m: 14px; --a-radius-l: 20px; --a-radius-xl: 26px;
+  --a-radius-capsule: 999px;
+
+  /* Backgrounds (grouped set). */
+  --a-bg: #f2f2f7;            /* systemGroupedBackground */
+  --a-surface: #ffffff;       /* secondarySystemGroupedBackground */
+  --a-surface-2: #f2f2f7;     /* tertiarySystemGroupedBackground */
+  --a-raised: #ffffff;        /* selected segment, floating controls */
+  --a-bar: rgba(249, 249, 249, .78);   /* bar material */
+  --a-scrim: rgba(0, 0, 0, .32);
+
+  /* Labels. Secondary and tertiary use the Increase Contrast greys so small
+     text meets 4.5:1 (secondary) and 3:1 (tertiary, large/decorative only). */
+  --a-label: #000000;
+  --a-label-2: #6c6c70;
+  --a-label-3: #8e8e93;
+  --a-label-4: #c7c7cc;
+
+  /* Fills and separators. */
+  --a-fill: rgba(118, 118, 128, .12);    /* tertiarySystemFill */
+  --a-fill-2: rgba(118, 118, 128, .2);   /* secondarySystemFill */
+  --a-hairline: rgba(60, 60, 67, .16);
+  --a-separator: rgba(60, 60, 67, .29);
+
+  /* Elevation (only for things that float). */
+  --a-shadow-1: 0 1px 2px rgba(0, 0, 0, .05), 0 1px 1px rgba(0, 0, 0, .03);
+  --a-shadow-2: 0 4px 16px rgba(0, 0, 0, .08), 0 1px 3px rgba(0, 0, 0, .05);
+  --a-shadow-3: 0 12px 40px rgba(0, 0, 0, .16), 0 2px 8px rgba(0, 0, 0, .06);
+
+  /* System colours. Fills use the Increase Contrast values so white text on
+     them stays at about 4.5:1; *-text is the tinted-text colour. */
+  --a-red: #e9152d;    --a-red-text: #d70f28;
+  --a-orange: #c55300; --a-orange-text: #c55300;
+  --a-yellow: #a16a00; --a-yellow-text: #976300;
+  --a-green: #008932;  --a-green-text: #007f2e;
+  --a-mint: #008575;   --a-mint-text: #007d6e;
+  --a-teal: #008198;   --a-teal-text: #00788d;
+  --a-cyan: #007eae;   --a-cyan-text: #0076a3;
+  --a-blue: #1e6ef4;   --a-blue-text: #1a63de;
+  --a-indigo: #564ade; --a-indigo-text: #5045d6;
+  --a-purple: #b02fc2; --a-purple-text: #a12bb2;
+  --a-pink: #e7124d;   --a-pink-text: #d51047;
+  --a-brown: #956d51;  --a-brown-text: #8a644a;
+
+  /* Motion. */
+  --a-ease: cubic-bezier(.32, .72, 0, 1);        /* iOS sheet / navigation curve */
+  --a-ease-spring: cubic-bezier(.34, 1.36, .64, 1);
+  --a-dur-fast: .16s; --a-dur: .28s; --a-dur-slow: .42s;
+
+  /* Classic theme variables moved onto the tokens. */
+  --background: var(--a-bg);
+  --foreground: var(--a-label);
+  --card: var(--a-surface);
+  --card-foreground: var(--a-label);
+  --popover: var(--a-surface);
+  --popover-foreground: var(--a-label);
+  --muted: var(--a-fill);
+  --muted-foreground: var(--a-label-2);
+  --border: var(--a-hairline);
+  --input: var(--a-hairline);
+  --destructive: var(--a-red);
+  --radius: var(--a-radius-m);
+  --ink: var(--a-label);
+  --green: var(--a-green-text);
+  --orange: var(--a-orange-text);
+  --flame: #ff8d28;
+  --flame-deep: var(--a-orange);
+  --font-sans: var(--a-font);
+  --sidebar: var(--a-surface);
+  --sidebar-foreground: var(--a-label);
+  --sidebar-border: var(--a-hairline);
+  color-scheme: light;
+}
+
+/* ---- 1b. Tokens: dark ---------------------------------------------------- */
+html[data-style="apple"][data-theme="dark"]:not(#apple) {
+  --a-bg: #000000;
+  --a-surface: #1c1c1e;
+  --a-surface-2: #2c2c2e;
+  --a-raised: #636366;
+  --a-bar: rgba(22, 22, 23, .78);
+  --a-scrim: rgba(0, 0, 0, .56);
+  --a-label: #ffffff;
+  --a-label-2: #aeaeb2;
+  --a-label-3: #8e8e93;
+  --a-label-4: #48484a;
+  --a-fill: rgba(118, 118, 128, .24);
+  --a-fill-2: rgba(118, 118, 128, .32);
+  --a-hairline: rgba(84, 84, 88, .55);
+  --a-separator: rgba(84, 84, 88, .65);
+  --a-shadow-1: 0 1px 2px rgba(0, 0, 0, .4);
+  --a-shadow-2: 0 4px 16px rgba(0, 0, 0, .45);
+  --a-shadow-3: 0 12px 40px rgba(0, 0, 0, .6);
+  /* Fills keep the deeper values (white text on them must stay legible);
+     tinted text uses the bright Increase Contrast dark values. */
+  --a-red-text: #ff6165;
+  --a-orange-text: #ffa056;
+  --a-yellow-text: #fedf43;
+  --a-green-text: #4ad968;
+  --a-mint-text: #54dfcb;
+  --a-teal-text: #3bddec;
+  --a-cyan-text: #6dd9ff;
+  --a-blue-text: #5cb8ff;
+  --a-indigo-text: #a7aaff;
+  --a-purple-text: #ea8dff;
+  --a-pink-text: #ff8ac4;
+  --a-brown-text: #dba679;
+  --a-blue: #0a6cf0;
+  --a-indigo: #5e52f0;
+  --flame: #ff9230;
+  color-scheme: dark;
+}
+
+/* ---- 2. Unit colours: each unit keeps its own hue, as an iOS system colour --- */
+html[data-style="apple"]:not(#apple),
+html[data-style="apple"]:not(#apple) [data-unit-theme] {
+  --a-tint: var(--a-blue);
+  --a-tint-text: var(--a-blue-text);
+  --unit-accent: var(--a-tint);
+  --unit-hover: color-mix(in srgb, var(--a-tint) 88%, #000);
+  --unit-depth: color-mix(in srgb, var(--a-tint) 78%, #000);
+  --unit-edge: var(--a-tint);
+  --unit-focus: var(--a-tint);
+  --unit-on-accent: #ffffff;
+  --unit-tint: color-mix(in srgb, var(--a-tint) 12%, var(--a-surface));
+  --unit-tint-hover: color-mix(in srgb, var(--a-tint) 18%, var(--a-surface));
+  --unit-surface: color-mix(in srgb, var(--a-tint) 5%, var(--a-surface));
+  --unit-border: color-mix(in srgb, var(--a-tint) 22%, var(--a-surface));
+  --unit-line: color-mix(in srgb, var(--a-tint) 45%, var(--a-surface));
+  --unit-text: var(--a-tint-text);
+  --blue: var(--unit-accent);
+  --primary: var(--unit-accent);
+  --ring: var(--unit-focus);
+  --secondary: var(--unit-tint);
+  --secondary-foreground: var(--unit-text);
+  --accent: var(--unit-tint);
+  --accent-foreground: var(--unit-text);
+  --primary-foreground: #ffffff;
+}
+html[data-style="apple"]:not(#apple) [data-unit-theme="sky"],
+html[data-style="apple"]:not(#apple) [data-unit-theme="cyan"] { --a-tint: var(--a-cyan); --a-tint-text: var(--a-cyan-text); }
+html[data-style="apple"]:not(#apple) [data-unit-theme="teal"] { --a-tint: var(--a-teal); --a-tint-text: var(--a-teal-text); }
+html[data-style="apple"]:not(#apple) [data-unit-theme="forest"] { --a-tint: var(--a-mint); --a-tint-text: var(--a-mint-text); }
+html[data-style="apple"]:not(#apple) [data-unit-theme="emerald"] { --a-tint: var(--a-green); --a-tint-text: var(--a-green-text); }
+html[data-style="apple"]:not(#apple) [data-unit-theme="gold"] { --a-tint: var(--a-yellow); --a-tint-text: var(--a-yellow-text); }
+html[data-style="apple"]:not(#apple) [data-unit-theme="amber"],
+html[data-style="apple"]:not(#apple) [data-unit-theme="orange"] { --a-tint: var(--a-orange); --a-tint-text: var(--a-orange-text); }
+html[data-style="apple"]:not(#apple) [data-unit-theme="coral"],
+html[data-style="apple"]:not(#apple) [data-unit-theme="cherry"] { --a-tint: var(--a-red); --a-tint-text: var(--a-red-text); }
+html[data-style="apple"]:not(#apple) [data-unit-theme="rose"],
+html[data-style="apple"]:not(#apple) [data-unit-theme="magenta"] { --a-tint: var(--a-pink); --a-tint-text: var(--a-pink-text); }
+html[data-style="apple"]:not(#apple) [data-unit-theme="plum"],
+html[data-style="apple"]:not(#apple) [data-unit-theme="violet"] { --a-tint: var(--a-purple); --a-tint-text: var(--a-purple-text); }
+html[data-style="apple"]:not(#apple) [data-unit-theme="indigo"] { --a-tint: var(--a-indigo); --a-tint-text: var(--a-indigo-text); }
+
+/* ---- 3. Page, type ---------------------------------------------------------- */
+html[data-style="apple"]:not(#apple) body {
+  background: var(--a-bg);
+  color: var(--a-label);
+  font-family: var(--a-font);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+html[data-style="apple"]:not(#apple) :is(h1, h2, h3) { font-family: var(--a-font-display); letter-spacing: -.01em; }
+html[data-style="apple"]:not(#apple) :is([lang^=zh], .hanzi) { font-family: var(--a-font-hanzi); }
+html[data-style="apple"]:not(#apple) ::selection { background: color-mix(in srgb, var(--unit-accent) 24%, transparent); }
+html[data-style="apple"]:not(#apple) :is(button, a, [role="button"], input):focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--unit-accent) 55%, transparent);
+  outline-offset: 2px;
+}
+
+/* ---- 4. Top bar: bar material over the content (navigation layer) ---------- */
+html[data-style="apple"]:not(#apple) .topbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: var(--a-bar);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  backdrop-filter: saturate(180%) blur(20px);
+  border-bottom: .5px solid var(--a-separator);
+}
+html[data-style="apple"]:not(#apple) .brand-mark {
+  background: var(--unit-accent);
+  border-radius: var(--a-radius-s);
+  box-shadow: var(--a-shadow-1);
+}
+html[data-style="apple"]:not(#apple) .icon-button { color: var(--unit-text); border-radius: var(--a-radius-capsule); }
+html[data-style="apple"]:not(#apple) .icon-button:hover { background: var(--a-fill); color: var(--unit-text); }
+
+/* ---- 5. Buttons ------------------------------------------------------------ */
+/* Prominent: filled capsule with the unit tint (one per screen). */
+html[data-style="apple"]:not(#apple) .primary-button {
+  min-height: 50px;
+  border-radius: var(--a-radius-capsule);
+  background: var(--unit-accent);
+  color: #fff;
+  box-shadow: none;
+  font: var(--a-headline);
+  letter-spacing: -.01em;
+  transition: transform var(--a-dur-fast) var(--a-ease), opacity var(--a-dur-fast) var(--a-ease), background var(--a-dur-fast) linear;
+}
+html[data-style="apple"]:not(#apple) .primary-button:hover:not(:disabled) { background: var(--unit-hover); transform: none; }
+html[data-style="apple"]:not(#apple) .primary-button:active:not(:disabled) { transform: scale(.97); opacity: .85; box-shadow: none; }
+html[data-style="apple"]:not(#apple) .primary-button:disabled { background: var(--a-fill); color: var(--a-label-3); box-shadow: none; }
+html[data-style="apple"]:not(#apple) .start-button { min-height: var(--a-touch); font: var(--a-subhead); font-weight: 600; }
+
+/* Secondary: grey filled capsule, tinted label. */
+html[data-style="apple"]:not(#apple) .secondary-button {
+  min-height: var(--a-touch);
+  border: 0;
+  border-radius: var(--a-radius-capsule);
+  background: var(--a-fill);
+  color: var(--unit-text);
+  box-shadow: none;
+  font-weight: 600;
+  transition: transform var(--a-dur-fast) var(--a-ease), background var(--a-dur-fast) linear;
+}
+html[data-style="apple"]:not(#apple) .secondary-button:hover:not(:disabled) { background: var(--a-fill-2); border-color: transparent; }
+html[data-style="apple"]:not(#apple) .secondary-button:active:not(:disabled) { transform: scale(.97); }
+html[data-style="apple"]:not(#apple) .text-button { color: var(--unit-text); border-radius: var(--a-radius-capsule); min-height: var(--a-touch); }
+html[data-style="apple"]:not(#apple) .text-button:hover:not(:disabled) { background: var(--a-fill); }
+html[data-style="apple"]:not(#apple) :is(.audio-button, .practice-header-button) {
+  background: var(--unit-tint);
+  color: var(--unit-text);
+  border-radius: var(--a-radius-capsule);
+  min-height: var(--a-touch);
+}
+
+/* ---- 6. Segmented controls (main tabs, appearance and style pickers) ------- */
+html[data-style="apple"]:not(#apple) .main-tabs {
+  height: auto;
+  min-height: 40px;
+  padding: 2px;
+  gap: 0;
+  border-radius: var(--a-radius-capsule);
+  background: var(--a-fill);
+  border: 0;
+}
+html[data-style="apple"]:not(#apple) .main-tabs button {
+  flex: 1 1 0;
+  justify-content: center;
+  min-height: 36px;
+  padding: 6px 10px;
+  border: 0;
+  border-radius: var(--a-radius-capsule);
+  color: var(--a-label);
+  font: var(--a-subhead);
+  font-weight: 500;
+  transition: background var(--a-dur) var(--a-ease), box-shadow var(--a-dur) var(--a-ease);
+}
+html[data-style="apple"]:not(#apple) .main-tabs button[data-state=active] {
+  background: var(--a-raised);
+  color: var(--a-label);
+  font-weight: 600;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, .12), 0 3px 1px rgba(0, 0, 0, .04) !important;
+}
+html[data-style="apple"]:not(#apple) :is(.appearance-options, .style-options) {
+  padding: 2px;
+  gap: 0;
+  border-radius: var(--a-radius-capsule);
+  background: var(--a-fill);
+  border: 0;
+}
+html[data-style="apple"]:not(#apple) :is(.appearance-options, .style-options) button {
+  min-height: 32px;
+  border-radius: var(--a-radius-capsule);
+  color: var(--a-label);
+  font: var(--a-subhead);
+  font-weight: 500;
+  box-shadow: none;
+  background: transparent;
+}
+html[data-style="apple"]:not(#apple) :is(.appearance-options, .style-options) button.selected {
+  background: var(--a-raised);
+  color: var(--a-label);
+  font-weight: 600;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, .12), 0 3px 1px rgba(0, 0, 0, .04);
+}
+
+/* On wide screens the tabs stack in the sidebar: a vertical list, not a capsule. */
+@media (min-width: 1100px) {
+  html[data-style="apple"]:not(#apple) .main-tabs { border-radius: 0; padding: 0; gap: 2px; background: none; }
+  html[data-style="apple"]:not(#apple) .main-tabs button { flex: 0 0 auto; border-radius: var(--a-radius-s); justify-content: flex-start; min-height: var(--a-touch); }
+  html[data-style="apple"]:not(#apple) .main-tabs button:hover { background: var(--a-fill); }
+  html[data-style="apple"]:not(#apple) .main-tabs button[data-state=active] { background: var(--unit-tint); color: var(--unit-text); box-shadow: none !important; }
+}
+
+/* ---- 7. Switch (iOS toggle) ------------------------------------------------- */
+html[data-style="apple"]:not(#apple) .settings-state-toggle {
+  position: relative;
+  width: 51px;
+  min-width: 51px;
+  height: 31px;
+  min-height: 31px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--a-radius-capsule);
+  background: var(--a-fill-2);
+  box-shadow: none;
+  transition: background var(--a-dur) var(--a-ease);
+  /* keep a 44pt hit area */
+  margin: 6px 0;
+}
+html[data-style="apple"]:not(#apple) .settings-state-toggle::after { content: ''; position: absolute; inset: -7px -2px; }
+html[data-style="apple"]:not(#apple) .settings-state-toggle.is-on { background: var(--a-green); }
+html[data-style="apple"]:not(#apple) .settings-state-toggle .settings-state-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+html[data-style="apple"]:not(#apple) .settings-state-toggle .settings-state-dot {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 27px;
+  height: 27px;
+  border-radius: 50%;
+  background: #fff;
+  color: transparent;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, .15), 0 3px 1px rgba(0, 0, 0, .06);
+  border: 0;
+  transition: transform var(--a-dur) var(--a-ease-spring);
+}
+html[data-style="apple"]:not(#apple) .settings-state-toggle.is-on .settings-state-dot { transform: translateX(20px); }
+html[data-style="apple"]:not(#apple) .settings-state-toggle .settings-state-dot svg { display: none; }
+html[data-style="apple"]:not(#apple) .settings-state-toggle:disabled { opacity: .4; }
+
+/* ---- 8. Cards and grouped surfaces ------------------------------------------ */
+html[data-style="apple"]:not(#apple) :is(.sidebar-card, .account-panel, .first-lesson, .phrase-card, .translation-prompt, .character-parts, .library-card, .unit-picker-trigger:not(.unit-picker-pill), .bonus-stage-card, .unit-challenge-card) {
+  border-color: transparent;
+  background: var(--a-surface);
+  box-shadow: var(--a-shadow-1);
+}
+html[data-style="apple"]:not(#apple) .account-panel { border-radius: var(--a-radius-l); }
+html[data-style="apple"]:not(#apple) .account-panel.signed-in { background: transparent; box-shadow: none; }
+html[data-style="apple"]:not(#apple) .unit-picker-trigger:not(.unit-picker-pill) { color: var(--a-label); }
+html[data-style="apple"]:not(#apple) .unit-picker-number { background: var(--unit-accent); color: #fff; border-radius: var(--a-radius-s); }
+html[data-style="apple"]:not(#apple) :is(.bonus-stage-card, .unit-challenge-card) { background: var(--a-surface); border-style: solid; }
+html[data-style="apple"]:not(#apple) .bonus-stage-card { border: 0; }
+html[data-style="apple"]:not(#apple) .unit-challenge-card { border: 0; }
+html[data-style="apple"]:not(#apple) .unit-challenge-icon { border: 0; background: color-mix(in srgb, var(--challenge-accent) 12%, var(--a-surface)); box-shadow: none; }
+html[data-style="apple"]:not(#apple) .book-switcher button { background: var(--a-surface); border-color: transparent; box-shadow: var(--a-shadow-1); }
+html[data-style="apple"]:not(#apple) .book-switcher button.selected { background: var(--unit-tint); box-shadow: inset 0 0 0 2px var(--unit-accent); }
+
+/* Unit hero: a tinted card with a soft depth gradient, no hard edge. */
+html[data-style="apple"]:not(#apple) .unit-banner {
+  background: linear-gradient(160deg, color-mix(in srgb, var(--unit-accent) 82%, #fff) 0%, var(--unit-accent) 55%, color-mix(in srgb, var(--unit-accent) 82%, #000) 100%);
+  border-radius: var(--a-radius-xl);
+  box-shadow: 0 10px 30px color-mix(in srgb, var(--unit-accent) 28%, transparent), var(--a-shadow-1);
+}
+
+/* Daily review / Reading Path shortcuts under the hero: plain grouped cells. */
+html[data-style="apple"]:not(#apple) .unit-hero-links button {
+  border: 0;
+  border-radius: var(--a-radius-m);
+  background: var(--a-surface);
+  box-shadow: var(--a-shadow-1);
+  color: var(--unit-text);
+  font-weight: 600;
+  transition: transform var(--a-dur-fast) var(--a-ease);
+}
+html[data-style="apple"]:not(#apple) .unit-hero-links button:active { transform: scale(.97); }
+html[data-style="apple"]:not(#apple) .unit-hero-links button { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+html[data-style="apple"]:not(#apple) .unit-hero-continue { box-shadow: var(--a-shadow-2); border-radius: var(--a-radius-l); transition: transform var(--a-dur-fast) var(--a-ease); }
+html[data-style="apple"]:not(#apple) .unit-hero-continue:active:not(:disabled) { transform: scale(.98); box-shadow: var(--a-shadow-1); }
+html[data-style="apple"]:not(#apple) .unit-hero .unit-picker-trigger.unit-picker-pill { border-radius: var(--a-radius-capsule); padding-inline: 12px; background: rgba(255, 255, 255, .2); color: #fff; border: 0; }
+/* Highlights on the coloured hero stay white in light and dark. */
+html[data-style="apple"]:not(#apple) .unit-hero-characters { background: rgba(255, 255, 255, .16); border-color: rgba(255, 255, 255, .28); color: #fff; }
+html[data-style="apple"]:not(#apple) .unit-hero-steps span { background: rgba(255, 255, 255, .3); }
+html[data-style="apple"]:not(#apple) .unit-hero-steps span.done { background: #fff; }
+
+/* ---- 9. Lesson path: same winding path, glass-like nodes -------------------- */
+html[data-style="apple"]:not(#apple) .path-node {
+  border: 0;
+  border-radius: 24px;
+  background: var(--a-surface);
+  color: var(--a-label-3);
+  box-shadow: var(--a-shadow-1);
+  transition: transform var(--a-dur) var(--a-ease-spring), box-shadow var(--a-dur) var(--a-ease);
+}
+html[data-style="apple"]:not(#apple) .path-row.current .path-node {
+  background: linear-gradient(160deg, color-mix(in srgb, var(--unit-accent) 80%, #fff), var(--unit-accent) 60%);
+  color: #fff;
+  border: 0;
+  box-shadow: 0 8px 22px color-mix(in srgb, var(--unit-accent) 40%, transparent), 0 0 0 6px var(--unit-tint);
+}
+html[data-style="apple"]:not(#apple) .path-row.completed .path-node {
+  background: color-mix(in srgb, var(--a-green) 14%, var(--a-surface));
+  color: var(--a-green-text);
+  border: 0;
+  box-shadow: var(--a-shadow-1);
+}
+html[data-style="apple"]:not(#apple) .path-node:not(:disabled):hover { transform: scale(1.04); }
+html[data-style="apple"]:not(#apple) .path-node:not(:disabled):active { transform: scale(.96); }
+html[data-style="apple"]:not(#apple) .path-track::after { border-left: 3px dotted var(--a-label-4); }
+html[data-style="apple"]:not(#apple) .bonus-stage-node {
+  border: 0 !important;
+  background: var(--a-surface) !important;
+  box-shadow: var(--a-shadow-1), 0 0 0 5px color-mix(in srgb, var(--bonus-accent) 14%, transparent) !important;
+}
+html[data-style="apple"]:not(#apple) .path-step { font: var(--a-caption-1); font-weight: 600; letter-spacing: .06em; color: var(--a-label-2); }
+html[data-style="apple"]:not(#apple) .path-row.current .path-step { color: var(--unit-text); }
+html[data-style="apple"]:not(#apple) .path-copy h3 { font: var(--a-headline); letter-spacing: -.01em; }
+html[data-style="apple"]:not(#apple) .path-copy > p:not(.path-step) { font: var(--a-subhead); color: var(--a-label-2); }
+
+/* ---- 10. Lesson: tiles as grouped cells ------------------------------------- */
+html[data-style="apple"]:not(#apple) :is(.choice, .match-tile, .component-tile, .part-card) {
+  background: var(--a-surface);
+  border: 1.5px solid transparent;
+  box-shadow: var(--a-shadow-1);
+  transition: transform var(--a-dur-fast) var(--a-ease), background var(--a-dur-fast) linear, border-color var(--a-dur-fast) linear;
+}
+html[data-style="apple"]:not(#apple) :is(.choice, .match-tile, .component-tile):active:not(:disabled) { transform: scale(.98); }
+html[data-style="apple"]:not(#apple) :is(.choice, .component-tile):hover:not(:disabled) { background: var(--a-surface); border-color: var(--unit-line); }
+html[data-style="apple"]:not(#apple) :is(.choice, .match-tile, .part-card).selected,
+html[data-style="apple"]:not(#apple) .part-card:hover {
+  background: var(--unit-tint);
+  border-color: var(--unit-accent);
+  color: var(--unit-text);
+  box-shadow: none;
+}
+html[data-style="apple"]:not(#apple) :is(.choice.correct, .match-tile.matched) {
+  background: color-mix(in srgb, var(--a-green) 12%, var(--a-surface));
+  border-color: var(--a-green);
+  color: var(--a-green-text);
+  box-shadow: none;
+}
+html[data-style="apple"]:not(#apple) :is(.choice.wrong, .match-tile.wrong) {
+  background: color-mix(in srgb, var(--a-red) 10%, var(--a-surface));
+  border-color: var(--a-red);
+  color: var(--a-red-text);
+  box-shadow: none;
+}
+html[data-style="apple"]:not(#apple) .component-tile.used { opacity: .3; }
+html[data-style="apple"]:not(#apple) .choice-key { border-color: var(--a-hairline); color: var(--a-label-3); border-radius: var(--a-radius-xs); }
+html[data-style="apple"]:not(#apple) .exercise-prompt { font: var(--a-title-1); letter-spacing: -.015em; }
+html[data-style="apple"]:not(#apple) .exercise-kind { font: var(--a-footnote); font-weight: 600; color: var(--unit-text); }
+html[data-style="apple"]:not(#apple) .lesson-progress { height: 8px; background: var(--a-fill); }
+html[data-style="apple"]:not(#apple) .lesson-progress [data-slot=progress-indicator] { background: var(--unit-accent); transition: transform var(--a-dur-slow) var(--a-ease); }
+html[data-style="apple"]:not(#apple) .writing-frame {
+  border: 0;
+  border-radius: var(--a-radius-l);
+  box-shadow: var(--a-shadow-1), inset 0 0 0 1px var(--a-hairline);
+  background:
+    linear-gradient(90deg, transparent calc(50% - .5px), var(--a-hairline) calc(50% - .5px), var(--a-hairline) calc(50% + .5px), transparent calc(50% + .5px)),
+    linear-gradient(transparent calc(50% - .5px), var(--a-hairline) calc(50% - .5px), var(--a-hairline) calc(50% + .5px), transparent calc(50% + .5px)),
+    var(--a-surface);
+}
+html[data-style="apple"]:not(#apple) .writing-frame.is-done { box-shadow: var(--a-shadow-1), inset 0 0 0 2px var(--a-green); background-color: var(--a-surface); }
+html[data-style="apple"]:not(#apple) .pad-overlay { background: var(--a-surface); color: var(--a-label-2); }
+html[data-style="apple"]:not(#apple) .pad-check { background: var(--a-green); }
+
+/* ---- 11. Sheets and dialogs -------------------------------------------------- */
+html[data-style="apple"]:not(#apple) [data-slot="dialog-overlay"] {
+  background: var(--a-scrim);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+/* Sheets use the grouped background, so the cards inside read as iOS cells. */
+html[data-style="apple"]:not(#apple) [data-slot="dialog-content"] {
+  background: var(--a-bg);
+  border: 0;
+  border-radius: var(--a-radius-xl);
+  box-shadow: var(--a-shadow-3);
+  color: var(--a-label);
+}
+html[data-style="apple"]:not(#apple) .reading-path-books button { color: var(--unit-text); font-weight: 600; border-radius: var(--a-radius-capsule); min-height: var(--a-touch); }
+html[data-style="apple"]:not(#apple) .settings-dialog .preference-row {
+  border-color: var(--a-hairline);
+}
+html[data-style="apple"]:not(#apple) [data-slot="dialog-title"] { font: var(--a-title-2); letter-spacing: -.01em; }
+html[data-style="apple"]:not(#apple) [data-slot="dialog-description"] { font: var(--a-subhead); color: var(--a-label-2); }
+
+/* ---- 12. Small things -------------------------------------------------------- */
+html[data-style="apple"]:not(#apple) .eyebrow { letter-spacing: .06em; font-weight: 600; }
+html[data-style="apple"]:not(#apple) :is(input[type="text"], input:not([type]), input[type="search"], textarea) {
+  border-radius: var(--a-radius-s);
+  font-size: 1.0625rem; /* 17pt: also stops iOS zooming into the field */
+  min-width: 0;
+}
+html[data-style="apple"]:not(#apple) .offline-badge.ready { color: var(--a-green-text); background: color-mix(in srgb, var(--a-green) 12%, var(--a-surface)); }
+html[data-style="apple"]:not(#apple) .offline-badge.preparing { color: var(--a-blue-text); background: color-mix(in srgb, var(--a-blue) 12%, var(--a-surface)); }
+
+/* Panels that sit inside a card get the grouped grey, so they stay visible. */
+html[data-style="apple"]:not(#apple) :is(.memory-note, .character-parts .parts-main, .sidebar-card .character-mini-grid button:not(.learned)) { background: var(--a-surface-2); }
+html[data-style="apple"]:not(#apple) .username-login input { width: 0; flex: 1 1 200px; }
+@media (min-width: 700px) { html[data-style="apple"]:not(#apple) .username-login input { min-width: 200px; } }
+
+/* ---- 13. Accessibility: Reduce Motion, Reduce Transparency, contrast --------- */
+@media (prefers-reduced-motion: reduce) {
+  html[data-style="apple"]:not(#apple) * { transition-duration: .01ms !important; }
+}
+@media (prefers-reduced-transparency: reduce) {
+  html[data-style="apple"]:not(#apple) .topbar { background: var(--a-surface); -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+@media (prefers-contrast: more) {
+  html[data-style="apple"]:not(#apple) { --a-label-2: #3c3c43; --a-label-3: #6c6c70; --a-hairline: rgba(60, 60, 67, .36); }
+  html[data-style="apple"][data-theme="dark"]:not(#apple) { --a-label-2: #ebebf5; --a-label-3: #aeaeb2; --a-hairline: rgba(120, 120, 128, .7); }
+}
