@@ -221,6 +221,19 @@ html[data-style="apple"]:not(#apple) .topbar {
   backdrop-filter: saturate(180%) blur(20px);
   border-bottom: .5px solid var(--a-separator);
 }
+@media (max-width: 700px) {
+  html[data-style="apple"]:not(#apple) .topbar {
+    /* Extend the sticky bar through the body's top inset, keeping controls below it.
+       With a separate iOS status bar, the top edge matches the theme colour. */
+    --safe-top: env(safe-area-inset-top, 0px);
+    margin-top: calc(0px - var(--safe-top));
+    padding-top: calc(var(--safe-top) + var(--a-space-4));
+    background: linear-gradient(var(--a-bg) var(--safe-top), var(--a-bar));
+    flex-wrap: wrap;
+  }
+  html[data-style="apple"]:not(#apple) .topbar .brand > span:not(.brand-mark) { display: block; }
+  html[data-style="apple"]:not(#apple) .topbar .header-tools { flex-basis: 100%; }
+}
 html[data-style="apple"]:not(#apple) .brand-mark {
   background: var(--unit-accent);
   border-radius: var(--a-radius-s);
@@ -529,7 +542,7 @@ html[data-style="apple"]:not(#apple) .username-login input { width: 0; flex: 1 1
   html[data-style="apple"]:not(#apple) * { transition-duration: .01ms !important; }
 }
 @media (prefers-reduced-transparency: reduce) {
-  html[data-style="apple"]:not(#apple) .topbar { background: var(--a-surface); -webkit-backdrop-filter: none; backdrop-filter: none; }
+  html[data-style="apple"]:not(#apple) .topbar { background: var(--a-bg); -webkit-backdrop-filter: none; backdrop-filter: none; }
 }
 @media (prefers-contrast: more) {
   html[data-style="apple"]:not(#apple) { --a-label-2: #3c3c43; --a-label-3: #6c6c70; --a-hairline: rgba(60, 60, 67, .36); }
