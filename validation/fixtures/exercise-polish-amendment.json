@@ -1,0 +1,47 @@
+{
+  "reason": "Exercise polish: drop the \"Start with …\" hints from unit 7 and 8 meanings, because both word orders are accepted and the hint made the English read like an instruction. Text, pinyin, tokens and IDs are unchanged.",
+  "records": {
+    "phrases": {
+      "u7-weekend-ask": {
+        "before": "4aefbf15bb23bd22059cad14f9503a44a3b732c63730a29407ecd6404582a65f",
+        "after": "80114e79ce9ee7bcb5c8fba966eb820bc26e293bf9b854485ad16b413be0302a"
+      },
+      "u7-weekend-photo": {
+        "before": "b5af3fcc61f6187801001183526b0cbbe44b0490923b803f1fd7487cf5aefd68",
+        "after": "409a429acc1f7bc97b3b6007496796ef226c32e9b71f4b00bcbf5a3a38caf24f"
+      },
+      "u7-go-swim": {
+        "before": "633e797995e0d1ed52cfb3978e1e07e39f32fd4de2710a50d4e22f4cf51bdc9e",
+        "after": "83a7ffcea97dc2943d3f02ead205ef14c196ce3117a4995bc036abdd888a8b20"
+      },
+      "u7-sister-weekend": {
+        "before": "fcaca15fa320baa31d579acbd83a96cc3759375bad4c34a3208135af75046520",
+        "after": "a46fcda861f1756a77d2fb868db515058ec665cdaae5e45066714fb8268bac37"
+      },
+      "u7-weekend-often": {
+        "before": "c1198077f1d9980199603ea187fa4e48ce6e1929a0575a6235dd66b3773ec60b",
+        "after": "f2f430f27505a4664f686ed4bd8c56cee0ad432c10413029512f48538d4dd8f8"
+      },
+      "u8-together": {
+        "before": "15ab795a193b8646f4eb466ad6d281571075a3905b0ea35d3de2907c68907fc4",
+        "after": "01520d2a4e57fd67a1223a6845882c6d8d10c715d90fd9a31cac4a14ff113b92"
+      },
+      "u8-invite": {
+        "before": "64595a83d2ec621574e029123e614ed470aba9dec65d80acc11a5f4cdff436ba",
+        "after": "98c056e7a8772b3caadc33df472c048ee4e40c645b90cfeea8ef7e14fbad248c"
+      },
+      "u8-tomorrow": {
+        "before": "382d8f904e533c8fd609f10f7708e94230676fea2b9e65e76085e10d67efd72c",
+        "after": "7d19fe6219a2dc50ad5ab91ce6d0ec793d969c4059b2fad8d1b03ac7491f1430"
+      },
+      "u8-today": {
+        "before": "a60be1b97da330bea654e9aa23a2fddf9ab8f6f9da71d7a36652bfdea2f897e6",
+        "after": "4cdae832bd8e0fad7e6019876cefa7d6b4f50747c99708afdc03759c28a33f5f"
+      },
+      "u8-final-plan": {
+        "before": "e607ce6c8d0fb8c46fec984e26c28c06977020e32bfa9ca8bc9afb6c71de552d",
+        "after": "a758cf1489c6e11b721b00fd1fa9b3f7bd679f8148671ad4e02aa6425d1958dc"
+      }
+    }
+  }
+}

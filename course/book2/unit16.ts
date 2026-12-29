@@ -2312,7 +2312,7 @@ const unit:UnitData = {
       "practice": true
     },
     "b2u16-smoothly-context": {
-      "text": "false), adapted from the book’s reading: 我在台灣住了一年了，按照台灣的法律，我可以打工了。朋友給我介紹了一份在語言中心教法文的工作。我帶著履歷表去跟主任面談。主任問我在台灣學中文的情形，覺得我的經驗很適合這份工作。薪水按照鐘點費算，每個月的月底發。我馬上就答應了。沒想到面談這麼順利！",
+      "text": "我在台灣住了一年了，按照台灣的法律，我可以打工了。朋友給我介紹了一份在語言中心教法文的工作。我帶著履歷表去跟主任面談。主任問我在台灣學中文的情形，覺得我的經驗很適合這份工作。薪水按照鐘點費算，每個月的月底發。我馬上就答應了。沒想到面談這麼順利！",
       "pinyin": "Wǒ zài Táiwān zhù le yì nián le, ànzhào Táiwān de fǎlǜ, wǒ kěyǐ dǎgōng le. Péngyǒu gěi wǒ jièshào le yí fèn zài yǔyán zhōngxīn jiāo Fǎwén de gōngzuò. Wǒ dài zhe lǚlìbiǎo qù gēn zhǔrèn miàntán. Zhǔrèn wèn wǒ zài Táiwān xué Zhōngwén de qíngxíng, juéde wǒ de jīngyàn hěn shìhé zhè fèn gōngzuò. Xīnshuǐ ànzhào zhōngdiǎnfèi suàn, měi ge yuè de yuèdǐ fā. Wǒ mǎshàng jiù dāyìng le. Méi xiǎngdào miàntán zhème shùnlì!",
       "meaning": "I’ve lived in Taiwan for a year, so under Taiwan’s law I can now work part-time. A friend introduced me to a job teaching French at a language center. I took my résumé to an interview with the director. He asked how my Chinese studies in Taiwan were going and felt my experience suited the job. The pay is worked out by the hour and paid at the end of every month. I said yes right away. I didn’t expect the interview to go so smoothly!",
       "note": "The whole job story, adapted from the book’s reading. 按照台灣的法律 gives the rule, 給我介紹 says who the job was introduced to, and 沒想到…這麼順利 closes with the surprise.",

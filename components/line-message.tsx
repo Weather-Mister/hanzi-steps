@@ -1,11 +1,10 @@
 'use client';
 import {useState} from 'react';
 import {MessageCircle} from 'lucide-react';
-import type {Phrase} from '../course/schema';
-import type {LineExercise} from '../lib/line-exercises';
+import type {LineExercise,LineIncoming} from '../lib/line-exercises';
 import '@/app/line-message.css';
 
-export function LineMessage({exercise,incoming,onHelp,sentReply}:{exercise:LineExercise;incoming:Phrase;onHelp:()=>void;sentReply?:{text:string;pinyin?:string}}){
+export function LineMessage({exercise,incoming,onHelp,sentReply}:{exercise:LineExercise;incoming:LineIncoming;onHelp:()=>void;sentReply?:{text:string;pinyin?:string}}){
  const [showHelp,setShowHelp]=useState(false);
  return <section className="line-message" aria-label="LINE message exercise">
   <header><MessageCircle size={19} aria-hidden="true"/><strong>LINE practice</strong><span>{exercise.sender}</span></header>
