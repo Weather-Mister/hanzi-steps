@@ -190,12 +190,12 @@ const unit:UnitData = {
           "type": "select",
           "prompt": "What does 吃了年夜飯，我們也給你們壓歲錢。 mean?",
           "options": [
-            "After New Year’s Eve dinner, we’ll give you New Year money too.",
+            "After dinner we’ll give you New Year money too.",
             "With so much good food around, how could they fall asleep?",
             "The children are all waiting for their New Year money."
           ],
-          "answer": "After New Year’s Eve dinner, we’ll give you New Year money too.",
-          "explanation": "吃了年夜飯，我們也給你們壓歲錢。 (Chī le niányèfàn, wǒmen yě gěi nǐmen yāsuìqián.) means “After New Year’s Eve dinner, we’ll give you New Year money too.”"
+          "answer": "After dinner we’ll give you New Year money too.",
+          "explanation": "吃了年夜飯，我們也給你們壓歲錢。 (Chī le niányèfàn, wǒmen yě gěi nǐmen yāsuìqián.) means “After dinner we’ll give you New Year money too.”"
         },
         {
           "id": "b2u58-l2-application",
@@ -519,7 +519,7 @@ const unit:UnitData = {
           "options": [
             "Before you take a red envelope, you have to say gongxi facai.",
             "The teacher has the students practice pronunciation one at a time.",
-            "After New Year’s Eve dinner, we’ll give you New Year money too."
+            "After dinner we’ll give you New Year money too."
           ],
           "answer": "Before you take a red envelope, you have to say gongxi facai.",
           "explanation": "拿紅包以前，得先說「恭喜發財」。 (Ná hóngbāo yǐqián, děi xiān shuō \"gōngxǐ fācái\".) means “Before you take a red envelope, you have to say gongxi facai.”"
@@ -769,24 +769,24 @@ const unit:UnitData = {
           "audioText": "吃了年夜飯，我們也給你們壓歲錢。",
           "semanticAnswer": true,
           "options": [
-            "After New Year’s Eve dinner, we’ll give you New Year money too.",
+            "After dinner we’ll give you New Year money too.",
             "Before buying a phone, do you always try them out one by one?",
             "OK, the food’s ready; let’s eat and chat!"
           ],
-          "answer": "After New Year’s Eve dinner, we’ll give you New Year money too.",
-          "explanation": "The full utterance means: After New Year’s Eve dinner, we’ll give you New Year money too."
+          "answer": "After dinner we’ll give you New Year money too.",
+          "explanation": "The full utterance means: After dinner we’ll give you New Year money too."
         },
         {
           "id": "b2u58-l7-understand-2",
           "type": "select",
           "prompt": "What does 吃了年夜飯，我們也給你們壓歲錢。 mean?",
           "options": [
-            "After New Year’s Eve dinner, we’ll give you New Year money too.",
+            "After dinner we’ll give you New Year money too.",
             "Before buying a phone, do you always try them out one by one?",
             "OK, the food’s ready; let’s eat and chat!"
           ],
-          "answer": "After New Year’s Eve dinner, we’ll give you New Year money too.",
-          "explanation": "吃了年夜飯，我們也給你們壓歲錢。 (Chī le niányèfàn, wǒmen yě gěi nǐmen yāsuìqián.) means “After New Year’s Eve dinner, we’ll give you New Year money too.”"
+          "answer": "After dinner we’ll give you New Year money too.",
+          "explanation": "吃了年夜飯，我們也給你們壓歲錢。 (Chī le niányèfàn, wǒmen yě gěi nǐmen yāsuìqián.) means “After dinner we’ll give you New Year money too.”"
         },
         {
           "id": "b2u58-l7-source-3",
@@ -1401,7 +1401,7 @@ const unit:UnitData = {
     "b2u58-l2-model": {
       "text": "吃了年夜飯，我們也給你們壓歲錢。",
       "pinyin": "Chī le niányèfàn, wǒmen yě gěi nǐmen yāsuìqián.",
-      "meaning": "After New Year’s Eve dinner, we’ll give you New Year money too.",
+      "meaning": "After dinner we’ll give you New Year money too.",
       "note": "壓歲錢 (yāsuìqián) means New Year money (given to children). Read it as Chī le niányèfàn, wǒmen yě gěi nǐmen yāsuìqián.",
       "tokens": [
         "吃了",
@@ -1645,7 +1645,7 @@ const unit:UnitData = {
     "b2u58-l7-cumulative-2": {
       "text": "吃了年夜飯，我們也給你們壓歲錢。",
       "pinyin": "Chī le niányèfàn, wǒmen yě gěi nǐmen yāsuìqián.",
-      "meaning": "After New Year’s Eve dinner, we’ll give you New Year money too.",
+      "meaning": "After dinner we’ll give you New Year money too.",
       "note": "壓歲錢 (yāsuìqián) means New Year money (given to children). Read it as Chī le niányèfàn, wǒmen yě gěi nǐmen yāsuìqián.",
       "tokens": [
         "吃了",

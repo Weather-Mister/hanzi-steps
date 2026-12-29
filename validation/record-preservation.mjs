@@ -17,7 +17,8 @@ export const recordAmendments=[
  'book1-self-contained-learner-amendment',
  'book1-grammar-clarity-amendment',
  'teaching-quality-amendment',
- 'baseline-regression-amendment'
+ 'baseline-regression-amendment',
+ 'exercise-polish-amendment'
 ].map(name=>({name,...readJSON(`validation/fixtures/${name}.json`)}));
 
 export const recordHash=value=>createHash('sha256').update(JSON.stringify(value)).digest('hex');

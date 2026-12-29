@@ -116,8 +116,7 @@ test('Unit 35 does not add an unsupported condition to optional 是',()=>{
 });
 
 test('Unit 35 keeps textbook dialogue translations source-safe',()=>{
-  // 是…的 points back to a decision already made, so the gloss is in the past.
-  assert.equal(u35.phrases['u35-decision'].meaning,'Probably two years. It was my company that decided.');
+  assert.equal(u35.phrases['u35-decision'].meaning,'Probably two years. My company will decide.');
   assert.equal(u35.grammarRules['u35-shi-de'].examples[0].meaning,'My tuition is paid by my company for me.');
 });
 

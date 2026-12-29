@@ -120,13 +120,13 @@ export function Exercise({step,lesson,prefs,onAdvance,onAttempt,completed,sessio
   answerTokens:target.tokens,
   learnedItems:learnedOrderItems,
   currentItem:currentOrderItem,
-  seed:sessionSeed+':'+step.id+':'+stage+':'+retry,
+  seed:sessionSeed+':'+step.id+':'+retry+(inFollow?':new':''),
  }):{tokens:baseTokens,order:baseTokens.map((_,index)=>index),distractors:[]};
  const tokens=orderBank.tokens;
  // Never show a sentence's tiles already lined up in the answer order.
  const tokenOrder=target&&orderBank.order.length>1&&orderBank.order.map(i=>tokens[i]).join('\u0000')===target.tokens.join('\u0000')?[...orderBank.order.slice(1),orderBank.order[0]]:orderBank.order;
  async function listen(slow=false){const ok=await speak(step.audioText||step.char!,slow);if(ok)setHeard(true);else{setTextCue(true);support()}}
- function check(){if(step.type==='build')result(picked.length===parts.length&&picked.every((v,i)=>v===i),`${c!.hanzi} is arranged ${c!.partOrderLabel||(c!.layout==='side'?'left to right':'from top to bottom')}: ${parts.map(p=>p.name).join(' + ')}.`);else if(step.type==='order')result(isOrderAnswerAccepted(picked.map(i=>tokens[i]),target!.tokens,{strict:inFollow?false:step.strictOrder,alternatives:target!.acceptedTokenOrders}),`${target!.text} ${target!.pinyin} — ${target!.meaning}${target!.note?` ${target!.note}`:''}`);else result(selected===step.answer,step.explanation||'')}
+ function check(){if(step.type==='build')result(picked.length===parts.length&&picked.every((v,i)=>v===i),`${c!.hanzi} is arranged ${c!.partOrderLabel||(c!.layout==='side'?'left to right':'from top to bottom')}: ${parts.map(p=>p.name).join(' + ')}.`);else if(step.type==='order'&&inFollow)result(isOrderAnswerAccepted(picked.map(i=>tokens[i]),target!.tokens,{strict:false,alternatives:target!.acceptedTokenOrders}),`${target!.text} ${target!.pinyin} — ${target!.meaning}`);else if(step.type==='order')result(isOrderAnswerAccepted(picked.map(i=>tokens[i]),phrase!.tokens,{strict:step.strictOrder,alternatives:phrase!.acceptedTokenOrders}),`${phrase!.text} ${phrase!.pinyin} — ${phrase!.meaning}${phrase!.note?` ${phrase!.note}`:''}`);else result(selected===step.answer,step.explanation||'')}
  function proceed(){if(feedback==='wrong'){setFeedback(null);setSelected('');setPicked([]);setRetry(r=>r+1);return}stop();if(followUp&&!inFollow){setStage('follow');setFeedback(null);setExplanation('');setPicked([]);setHint(false);setRetry(0);return}onAdvance(!introduction,hadHelpRef.current)}
  const ready=introduction||feedback==='good'||feedback==='wrong'||(step.type==='build'?picked.length===parts.length:step.type==='order'?picked.length>0:(step.type==='select'||step.type==='parts'||step.type==='listen')?!!selected:false);
  useEffect(()=>{
