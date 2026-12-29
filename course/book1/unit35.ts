@@ -1648,7 +1648,7 @@ const unit:UnitData = {
     "u35-decision": {
       "text": "大概兩年，是公司決定的。",
       "pinyin": "Dàgài liǎng nián, shì gōngsī juédìng de.",
-      "meaning": "Probably two years. My company will decide.",
+      "meaning": "Probably two years. It was my company that decided.",
       "note": "是公司決定的 highlights the company as the decision-maker. The length of study is already the topic, so it need not be repeated after 決定.",
       "tokens": [
         "大概兩年",

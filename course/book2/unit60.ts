@@ -444,7 +444,7 @@ const unit:UnitData = {
           "options": [
             "After midnight, lots of people go outside and set off firecrackers to celebrate.",
             "This shop’s fruit is a mix of good and bad; you have to choose carefully.",
-            "On the first day of the year, people go out to visit relatives and friends."
+            "On the first day of the New Year, people go out to pay New Year visits to relatives and friends."
           ],
           "answer": "After midnight, lots of people go outside and set off firecrackers to celebrate.",
           "explanation": "過了十二點，很多人就到外面放鞭炮，慶祝新年。 (Guò le shí'èr diǎn, hěn duō rén jiù dào wàimiàn fàng biānpào, qìngzhù xīnnián.) means “After midnight, lots of people go outside and set off firecrackers to celebrate.”"
@@ -782,12 +782,12 @@ const unit:UnitData = {
           "type": "select",
           "prompt": "What does 大年初一，大家會出門給親戚、朋友拜年。 mean?",
           "options": [
-            "On the first day of the year, people go out to visit relatives and friends.",
+            "On the first day of the New Year, people go out to pay New Year visits to relatives and friends.",
             "Eating and drinking a lot before bed is bad for your health.",
             "The two of them think differently, so they can’t get a conversation going."
           ],
-          "answer": "On the first day of the year, people go out to visit relatives and friends.",
-          "explanation": "大年初一，大家會出門給親戚、朋友拜年。 (Dànián chūyī, dàjiā huì chūmén gěi qīnqī, péngyou bàinián.) means “On the first day of the year, people go out to visit relatives and friends.”"
+          "answer": "On the first day of the New Year, people go out to pay New Year visits to relatives and friends.",
+          "explanation": "大年初一，大家會出門給親戚、朋友拜年。 (Dànián chūyī, dàjiā huì chūmén gěi qīnqī, péngyou bàinián.) means “On the first day of the New Year, people go out to pay New Year visits to relatives and friends.”"
         },
         {
           "id": "b2u60-l6-application",
@@ -2038,7 +2038,7 @@ const unit:UnitData = {
     "b2u60-l6-model": {
       "text": "大年初一，大家會出門給親戚、朋友拜年。",
       "pinyin": "Dànián chūyī, dàjiā huì chūmén gěi qīnqī, péngyou bàinián.",
-      "meaning": "On the first day of the year, people go out to visit relatives and friends.",
+      "meaning": "On the first day of the New Year, people go out to pay New Year visits to relatives and friends.",
       "note": "出門 (chūmén) means to go out, leave home. 拜年 (bàinián) means to pay a New Year visit. 大年初一 (dànián chūyī) means the first day of the Lunar New Year. Read it as Dànián chūyī, dàjiā huì chūmén gěi qīnqī, péngyou bàinián.",
       "tokens": [
         "大年初一",

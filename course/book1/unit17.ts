@@ -1996,7 +1996,7 @@ const unit:UnitData = {
     "u17-great-plan": {
       "text": "太好了！我們明天一起去吧。",
       "pinyin": "Tài hǎo le! Wǒmen míngtiān yìqǐ qù ba.",
-      "meaning": "Wonderful! Let us go together tomorrow.",
+      "meaning": "Wonderful! Let’s go together tomorrow.",
       "note": "太好了 is an enthusiastic response to welcome news. The second sentence proposes going together tomorrow; 吧 softens the suggestion.",
       "tokens": [
         "太好了",

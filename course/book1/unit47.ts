@@ -2078,8 +2078,8 @@ const unit:UnitData = {
     "u47-a005-scenario": {
       "text": "哪裡不舒服？有沒有發燒？",
       "pinyin": "Nǎlǐ bù shūfu? Yǒu méiyǒu fāshāo?",
-      "meaning": "Rúyù is sick at home. Call and ask four health questions: 哪裡不舒服？有沒有發燒？喉嚨怎麼樣？胃口怎麼樣？",
-      "note": "Practice-call scenario; the contextual proper name is romanized so its untaught name glyph is not exposed.",
+      "meaning": "Where do you feel unwell? Do you have a fever?",
+      "note": "A practice phone call: Rúyù is sick at home, so you start by asking where they feel unwell and whether they have a fever.",
       "tokens": [
         "哪裡不舒服",
         "有沒有發燒"

@@ -1,9 +1,14 @@
 import type {Lesson,Phrase,Step} from '../course/schema.ts';
+import authoredMessages from '../course/practice/line-messages.json' with {type:'json'};
 
+export type LineIncoming={text:string;pinyin:string;meaning:string};
 export type LineExercise={
  stepId:string;
  unitId:string;
- incomingPhraseId:string;
+ /** A message the course already taught… */
+ incomingPhraseId?:string;
+ /** …or a short new message written only with words learned by this step. */
+ incoming?:LineIncoming&{tokens:string[]};
  sender:string;
  setup:string;
  task:string;
@@ -12,7 +17,7 @@ export type LineExercise={
 // Occasional, authored exchanges within ordinary lessons. Every Chinese
 // message and answer comes from existing course content; no steps are inserted
 // or reindexed, so saved progress and grading keep their existing contracts.
-export const lineExercises:readonly LineExercise[]=[
+const sourceExchanges:LineExercise[]=[
  {stepId:'hello-2',unitId:'unit-1',incomingPhraseId:'hello',sender:'Classmate',setup:'A classmate sends you a greeting on LINE.',task:'Greet them back.'},
  {stepId:'u3-here-question-1',unitId:'unit-3',incomingPhraseId:'u3-is-book-there',sender:'Classmate',setup:'Your classmate is checking where your book is.',task:'Your book is not there. Reply no.'},
  {stepId:'u6-review-5',unitId:'unit-6',incomingPhraseId:'u6-ask-brother',sender:'Classmate',setup:'You are chatting about your families.',task:'Say yes, you have one older brother.'},
@@ -33,9 +38,18 @@ export const lineExercises:readonly LineExercise[]=[
  {stepId:'b2u2-l7-order-3',unitId:'book-2-unit-2',incomingPhraseId:'b2u2-l5-model',sender:'Classmate',setup:'Your classmate needs to find an ATM.',task:'Tell them the convenience store over there has an ATM.'},
 ];
 
+// Many more chat exchanges, so LINE practice turns up in most units. Each one
+// replies with the step's own sentence; the incoming message is checked by
+// validation/practice-additions.test.mjs to use only words already learned.
+export const lineExercises:readonly LineExercise[]=[...sourceExchanges,...(authoredMessages as LineExercise[])];
+
 const byStep=new Map(lineExercises.map(exercise=>[exercise.stepId,exercise]));
+export function lineIncoming(exercise:LineExercise,phrases:Record<string,Phrase>):LineIncoming|undefined{
+ if(exercise.incoming)return exercise.incoming;
+ return exercise.incomingPhraseId?phrases[exercise.incomingPhraseId]:undefined;
+}
 export function lineExerciseForStep(step:Step,lesson:Lesson,phrases:Record<string,Phrase>):LineExercise|undefined{
  const exercise=byStep.get(step.id);
- if(!exercise||exercise.unitId!==lesson.unitId||!phrases[exercise.incomingPhraseId])return undefined;
+ if(!exercise||exercise.unitId!==lesson.unitId||!lineIncoming(exercise,phrases))return undefined;
  return step.type==='order'||step.type==='select'?exercise:undefined;
 }

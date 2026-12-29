@@ -3,13 +3,17 @@ import assert from 'node:assert/strict';
 import {lessons,phrases,grammarRules} from '../course/runtime.ts';
 import {lineExercises,lineExerciseForStep} from '../lib/line-exercises.ts';
 
+// The first 18 exchanges reuse messages the course already taught. The rest
+// (validation/practice-additions.test.mjs) are new messages checked word by word.
+const taughtExchanges=lineExercises.filter(e=>e.incomingPhraseId);
+
 const timeline=lessons.flatMap(lesson=>lesson.steps.map(step=>({lesson,step})));
 
-test('LINE exchanges are occasional ordinary practice throughout the course, using already taught messages',()=>{
- assert.equal(lineExercises.length,18);
- assert.equal(new Set(lineExercises.map(e=>e.stepId)).size,lineExercises.length);
- assert.equal(new Set(lineExercises.map(e=>e.unitId)).size,lineExercises.length);
- for(const exercise of lineExercises){
+test('LINE exchanges built from already taught messages stay valid',()=>{
+ assert.equal(taughtExchanges.length,18);
+ assert.equal(new Set(taughtExchanges.map(e=>e.stepId)).size,taughtExchanges.length);
+ assert.equal(new Set(taughtExchanges.map(e=>e.unitId)).size,taughtExchanges.length);
+ for(const exercise of taughtExchanges){
   const index=timeline.findIndex(({step})=>step.id===exercise.stepId);
   assert.ok(index>=0,`${exercise.stepId} must be an existing step`);
   const {lesson,step}=timeline[index];
@@ -23,7 +27,7 @@ test('LINE exchanges are occasional ordinary practice throughout the course, usi
   if(step.type==='order')for(const token of phrases[step.phrase].tokens)assert.ok(step.tokens.includes(token),`${exercise.stepId} reply token missing from the original bank`);
   else assert.ok(step.options.includes(answer),`${exercise.stepId} answer missing from choices`);
  }
- const numbers=lineExercises.filter(e=>e.unitId.startsWith('unit-')).map(e=>Number(e.unitId.slice(5)));
+ const numbers=taughtExchanges.filter(e=>e.unitId.startsWith('unit-')).map(e=>Number(e.unitId.slice(5)));
  assert.equal(numbers[0],1);
  assert.equal(numbers.at(-1),48);
  for(let i=1;i<numbers.length;i++)assert.ok(numbers[i]-numbers[i-1]<=4,'long gap in LINE practice');

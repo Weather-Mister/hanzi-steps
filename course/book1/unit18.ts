@@ -2496,7 +2496,7 @@ const unit:UnitData = {
     "u18-sea-plan": {
       "text": "明天我們一起去看海吧。",
       "pinyin": "Míngtiān wǒmen yìqǐ qù kàn hǎi ba.",
-      "meaning": "Let us go look at the sea together tomorrow.",
+      "meaning": "Let’s go look at the sea together tomorrow.",
       "note": "明天 sets the time, 一起 makes the outing shared, and 去看海 means go to see the sea. Final 吧 makes it a suggestion.",
       "tokens": [
         "明天",
