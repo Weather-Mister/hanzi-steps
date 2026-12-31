@@ -564,22 +564,21 @@ html[data-style="apple"]:not(#apple) .learning-app:has(.unit-hero-streak) .topba
   html[data-style="apple"]:not(#apple) .topbar .brand {
     display: flex;
     align-items: center;
-    gap: var(--a-space-2);
+    gap: 10px;
     min-width: 0;
     min-height: var(--a-touch);
-    font: var(--a-title-3);
-    font-weight: 700;
-    letter-spacing: -.02em;
+    font: 700 1.5rem/1.1 var(--a-font-display);
+    letter-spacing: -.03em;
     color: var(--a-label);
   }
   html[data-style="apple"]:not(#apple) .topbar .brand > span:not(.brand-mark) { display: block; white-space: nowrap; }
   html[data-style="apple"]:not(#apple) .topbar .brand small { display: none; }
   html[data-style="apple"]:not(#apple) .topbar .brand-light { font-weight: 400; }
   html[data-style="apple"]:not(#apple) .topbar .brand-mark {
-    width: 32px;
-    height: 32px;
-    border-radius: 8px;
-    font-size: 1.25rem;
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    font-size: 1.625rem;
     font-weight: 500;
     box-shadow: none;
   }
