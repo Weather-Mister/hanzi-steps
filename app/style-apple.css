@@ -549,9 +549,12 @@ html[data-style="apple"]:not(#apple) { --a-hero-radius: 28px; --a-hero-inset: 16
 html[data-style="apple"]:not(#apple) .topbar .learned-count,
 html[data-style="apple"]:not(#apple) .unit-source-footer,
 html[data-style="apple"]:not(#apple) .path-intro,
-html[data-style="apple"]:not(#apple) .character-page-heading { display: none; }
-/* The streak sits in the unit card when there is one, so it shows once. */
-html[data-style="apple"]:not(#apple) .learning-app:has(.unit-hero-streak) .topbar .streak-button { display: none; }
+html[data-style="apple"]:not(#apple) .character-page-heading,
+html[data-style="apple"]:not(#apple) .home-footer > span:first-child { display: none; }
+html[data-style="apple"]:not(#apple) .home-footer > .offline-badge { flex: 0 0 auto; min-width: 0; }
+/* The streak lives in the unit card on home; the header never shows it,
+   in lessons included. */
+html[data-style="apple"]:not(#apple) .topbar .streak-button { display: none; }
 
 @media (max-width: 700px) {
   /* Navigation bar: one row, mark + name leading, bar buttons trailing. */
@@ -564,22 +567,21 @@ html[data-style="apple"]:not(#apple) .learning-app:has(.unit-hero-streak) .topba
   html[data-style="apple"]:not(#apple) .topbar .brand {
     display: flex;
     align-items: center;
-    gap: var(--a-space-2);
+    gap: 10px;
     min-width: 0;
     min-height: var(--a-touch);
-    font: var(--a-title-3);
-    font-weight: 700;
-    letter-spacing: -.02em;
+    font: 700 1.5rem/1.1 var(--a-font-display);
+    letter-spacing: -.03em;
     color: var(--a-label);
   }
   html[data-style="apple"]:not(#apple) .topbar .brand > span:not(.brand-mark) { display: block; white-space: nowrap; }
   html[data-style="apple"]:not(#apple) .topbar .brand small { display: none; }
   html[data-style="apple"]:not(#apple) .topbar .brand-light { font-weight: 400; }
   html[data-style="apple"]:not(#apple) .topbar .brand-mark {
-    width: 32px;
-    height: 32px;
-    border-radius: 8px;
-    font-size: 1.25rem;
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    font-size: 1.625rem;
     font-weight: 500;
     box-shadow: none;
   }
