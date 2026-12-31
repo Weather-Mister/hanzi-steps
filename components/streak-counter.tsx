@@ -23,8 +23,8 @@ export function StreakSummary({streak}:{streak:Streak}){
  </>;
 }
 
-type Props={studyDays:string[]|null;sessions:Session[];unsynced:Session[];loading:boolean;loadError:string;needsSignIn:boolean;saveState:'saved'|'saving'|'error';onRetry:()=>void;offline?:boolean};
-export function StreakCounter({studyDays,sessions,unsynced,loading,loadError,needsSignIn,saveState,onRetry,offline=false}:Props){
+type Props={studyDays:string[]|null;sessions:Session[];unsynced:Session[];loading:boolean;loadError:string;needsSignIn:boolean;saveState:'saved'|'saving'|'error';onRetry:()=>void;offline?:boolean;compact?:boolean};
+export function StreakCounter({studyDays,sessions,unsynced,loading,loadError,needsSignIn,saveState,onRetry,offline=false,compact=false}:Props){
  const [open,setOpen]=useState(false),[now,setNow]=useState<number|null>(null);
  useEffect(()=>{
   const tick=()=>setNow(Date.now());tick();
@@ -40,7 +40,7 @@ export function StreakCounter({studyDays,sessions,unsynced,loading,loadError,nee
  const label=ready?`${streak.current}-day streak. ${streak.practicedToday?'Practiced today.':'Complete one lesson today.'} Open streak details.`:loading?'Loading streak.':'Streak unavailable. Open details.';
  return <>
   <button className={`streak-button ${ready&&streak.current>0?'lit':''} ${ready&&streak.practicedToday?'today-done':''}`} aria-label={label} aria-haspopup="dialog" onClick={()=>setOpen(true)}>
-   <Flame size={23} aria-hidden="true"/><strong aria-live="polite">{ready?streak.current:'—'}</strong><span className="streak-button-label">day streak</span>
+   {compact?<svg className="streak-flame-outline" viewBox="0 0 48 60" aria-hidden="true" focusable="false"><path vectorEffect="non-scaling-stroke" d="M24 58C12.5 58 5 50.5 5 40.5 5 33 9 27.5 13 23c.3 4 1.8 7 4.5 9C16.5 23 20 14 27 3c1 9 5 14 9 19 2-3 2.5-6 2-9 4 6 5 12 5 18v9.5C43 50.5 35.5 58 24 58Z"/></svg>:<Flame size={23} aria-hidden="true"/>}<strong aria-live="polite">{ready?streak.current:'—'}</strong><span className="streak-button-label">{compact?(ready&&streak.current===1?'day':'days'):'day streak'}</span>
   </button>
   <Dialog open={open} onOpenChange={setOpen}>
    <DialogContent className="streak-dialog">

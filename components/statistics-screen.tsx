@@ -1,6 +1,6 @@
 'use client';
 import {useEffect,useMemo,useState} from 'react';
-import {Activity,BookOpen,CalendarDays,CheckCircle2,Flame,PenLine,Repeat2,Trophy} from 'lucide-react';
+import {Activity,BookOpen,CalendarDays,CheckCircle2,ChevronRight,Flame,PenLine,Repeat2,Trophy} from 'lucide-react';
 import {Dialog,DialogContent,DialogDescription,DialogTitle} from '@/components/ui/dialog';
 import {characterOrder,units,type Session} from '@/lib/curriculum';
 import type {PracticeStateMap} from '@/lib/practice-engine';
@@ -39,11 +39,12 @@ type Props={
  reverseMastered:Set<string>;
  theme:string;
  loading:boolean;
+ onOpenWall?:()=>void;
 };
 
 export function StatisticsScreen({
  open,onOpenChange,completed,learnedCharacters,completedUnits,studyDays,sessions,needsSignIn,
- practiceStates,mastered,reverseMastered,theme,loading,
+ practiceStates,mastered,reverseMastered,theme,loading,onOpenWall,
 }:Props){
  const [now,setNow]=useState<number|null>(null);
  useEffect(()=>{
@@ -97,6 +98,11 @@ export function StatisticsScreen({
     </div>
    </div>
    {loading&&<p className="statistics-sync" role="status">Refreshing your saved progress…</p>}
+   {onOpenWall&&<button type="button" className="statistics-wall-link" onClick={onOpenWall}>
+    <span className="statistics-wall-icon" aria-hidden="true"><PenLine size={18}/></span>
+    <span className="statistics-wall-copy"><strong>Character wall</strong><small>{stats.learnedCharacters} of {characterOrder.length} characters</small></span>
+    <ChevronRight size={18} aria-hidden="true"/>
+   </button>}
 
    <section className="statistics-hero-grid">
     <article className="statistics-streak-hero">

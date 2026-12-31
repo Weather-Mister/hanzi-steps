@@ -537,6 +537,298 @@ html[data-style="apple"]:not(#apple) :is(.memory-note, .character-parts .parts-m
 html[data-style="apple"]:not(#apple) .username-login input { width: 0; flex: 1 1 200px; }
 @media (min-width: 700px) { html[data-style="apple"]:not(#apple) .username-login input { min-width: 200px; } }
 
+/* ---- 12b. Phone home: navigation bar, unit card, tabs ------------------------
+   One 44-pt navigation bar (app mark and name, then bar buttons), the unit card
+   with the streak beside the Continue button, and a full-width tab bar.
+   8-pt grid, 16-pt screen margins, 44-pt targets, concentric corners
+   (card 28 − inset 16 = 12 for the controls inside it). */
+html[data-style="apple"]:not(#apple) { --a-hero-radius: 28px; --a-hero-inset: 16px; --a-hero-inner: 12px; }
+
+/* Things that now live elsewhere or are dropped in this style: the character
+   count (in Statistics), the textbook line and the tab intro texts. */
+html[data-style="apple"]:not(#apple) .topbar .learned-count,
+html[data-style="apple"]:not(#apple) .unit-source-footer,
+html[data-style="apple"]:not(#apple) .path-intro,
+html[data-style="apple"]:not(#apple) .character-page-heading { display: none; }
+/* The streak sits in the unit card when there is one, so it shows once. */
+html[data-style="apple"]:not(#apple) .learning-app:has(.unit-hero-streak) .topbar .streak-button { display: none; }
+
+@media (max-width: 700px) {
+  /* Navigation bar: one row, mark + name leading, bar buttons trailing. */
+  html[data-style="apple"]:not(#apple) .topbar {
+    flex-wrap: nowrap;
+    gap: var(--a-space-2);
+    min-height: calc(var(--safe-top) + 52px);
+    padding: calc(var(--safe-top) + 4px) 5px 4px var(--a-margin);
+  }
+  html[data-style="apple"]:not(#apple) .topbar .brand {
+    display: flex;
+    align-items: center;
+    gap: var(--a-space-2);
+    min-width: 0;
+    min-height: var(--a-touch);
+    font: var(--a-title-3);
+    font-weight: 700;
+    letter-spacing: -.02em;
+    color: var(--a-label);
+  }
+  html[data-style="apple"]:not(#apple) .topbar .brand > span:not(.brand-mark) { display: block; white-space: nowrap; }
+  html[data-style="apple"]:not(#apple) .topbar .brand small { display: none; }
+  html[data-style="apple"]:not(#apple) .topbar .brand-light { font-weight: 400; }
+  html[data-style="apple"]:not(#apple) .topbar .brand-mark {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    font-size: 1.25rem;
+    font-weight: 500;
+    box-shadow: none;
+  }
+  html[data-style="apple"]:not(#apple) .topbar .header-tools {
+    flex: 0 0 auto;
+    flex-basis: auto;
+    width: auto;
+    gap: 0;
+    margin-left: auto;
+  }
+  /* Bar buttons: plain tinted glyphs, one size and weight, 44 × 44 targets. */
+  html[data-style="apple"]:not(#apple) .topbar :is(.icon-button, .practice-header-button) {
+    display: inline-grid;
+    place-items: center;
+    width: var(--a-touch);
+    min-width: var(--a-touch);
+    height: var(--a-touch);
+    min-height: var(--a-touch);
+    padding: 0;
+    border-radius: var(--a-radius-capsule);
+    background: none;
+    color: var(--unit-text);
+  }
+  html[data-style="apple"]:not(#apple) .topbar :is(.icon-button, .practice-header-button):active { background: var(--a-fill); }
+  html[data-style="apple"]:not(#apple) .topbar .practice-header-button span { display: none; }
+  html[data-style="apple"]:not(#apple) .topbar :is(.icon-button, .practice-header-button) svg { width: 22px; height: 22px; stroke-width: 1.85; }
+
+  /* Unit card. */
+  html[data-style="apple"]:not(#apple) .unit-banner.unit-hero {
+    gap: var(--a-space-4);
+    padding: var(--a-hero-inset);
+    padding-top: 20px;
+    border-radius: var(--a-hero-radius);
+    box-shadow: 0 8px 24px color-mix(in srgb, var(--unit-accent) 24%, transparent);
+  }
+  html[data-style="apple"]:not(#apple) .unit-hero-top { gap: var(--a-space-3); }
+  html[data-style="apple"]:not(#apple) .unit-hero-copy { gap: var(--a-space-2); }
+  html[data-style="apple"]:not(#apple) .unit-hero .unit-picker-trigger.unit-picker-pill {
+    min-height: 28px;
+    padding: 4px 10px 4px 12px;
+    font: var(--a-caption-1);
+    font-weight: 600;
+    letter-spacing: .04em;
+  }
+  html[data-style="apple"]:not(#apple) .unit-banner.unit-hero h1 { margin: 4px 0 0; font: var(--a-title-1); letter-spacing: -.015em; color: #fff; }
+  html[data-style="apple"]:not(#apple) .unit-banner.unit-hero .unit-hero-copy > p { font: var(--a-subhead); color: rgba(255, 255, 255, .85); opacity: 1; }
+  html[data-style="apple"]:not(#apple) .unit-hero-characters {
+    gap: 0;
+    padding: var(--a-space-2);
+    border: 0;
+    border-radius: var(--a-hero-inner);
+    font-size: 1.5rem;
+    line-height: 1.33;
+  }
+  html[data-style="apple"]:not(#apple) .unit-hero-steps { gap: 4px; }
+  html[data-style="apple"]:not(#apple) .unit-hero-steps span { height: 4px; border-radius: 2px; }
+
+  /* Streak + Continue: two controls of one height, one material, one radius. */
+  html[data-style="apple"]:not(#apple) .unit-hero-action {
+    display: flex;
+    align-items: stretch;
+    gap: var(--a-space-2);
+  }
+  html[data-style="apple"]:not(#apple) .unit-hero-streak { display: flex; flex: 0 0 64px; }
+  html[data-style="apple"]:not(#apple) .unit-hero-streak .streak-button {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    min-width: 0;
+    min-height: 64px;
+    margin: 0;
+    padding: var(--a-space-2) 0;
+    border: 0;
+    border-radius: var(--a-hero-inner);
+    background: var(--a-surface);
+    box-shadow: none;
+    color: var(--a-label);
+    filter: none;
+    transition: transform var(--a-dur-fast) var(--a-ease);
+  }
+  html[data-style="apple"]:not(#apple) .unit-hero-streak .streak-button:active { transform: scale(.96); }
+  /* The streak box: a big outlined flame in the unit colour sits behind the
+     number, its tip spilling past the top of the box, with a soft glow. */
+  html[data-style="apple"]:not(#apple) .unit-hero-streak .streak-button { position: relative; overflow: visible; isolation: isolate; padding: 0; justify-content: center; }
+  html[data-style="apple"]:not(#apple) .unit-hero-streak .streak-flame-outline {
+    position: absolute;
+    z-index: -1;
+    left: 50%;
+    top: -15px;
+    width: 58px;
+    height: 72px;
+    transform: translateX(-50%);
+    fill: transparent;
+    stroke: var(--a-label-4);
+    stroke-width: 2;
+    stroke-linejoin: round;
+    pointer-events: none;
+  }
+  html[data-style="apple"]:not(#apple) .unit-hero-streak .streak-button.lit .streak-flame-outline {
+    fill: transparent;
+    stroke: var(--unit-text);
+    stroke-width: 2.25;
+    filter: drop-shadow(0 0 1px #fff) drop-shadow(0 0 1px #fff) drop-shadow(0 0 7px color-mix(in srgb, var(--unit-accent) 55%, transparent));
+  }
+  html[data-style="apple"]:not(#apple) .unit-hero-streak .streak-button strong {
+    margin-top: 14px;
+    font: 700 1.25rem/1 var(--a-font-rounded);
+    font-variant-numeric: tabular-nums;
+    color: var(--a-label);
+  }
+  html[data-style="apple"]:not(#apple) .unit-hero-streak .streak-button .streak-button-label {
+    position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0);
+    display: block;
+    margin-top: -2px;
+    font: var(--a-caption-2);
+    font-weight: 500;
+    color: var(--a-label-2);
+  }
+  /* The streak box: a flame cut out of the box, so the unit colour shows through,
+     with the day count under it. */
+  html[data-style="apple"]:not(#apple) .unit-hero-streak .streak-button .streak-flame-outline{display:none!important}
+  html[data-style="apple"]:not(#apple) .unit-hero-streak .streak-button{-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='3 1 18 21.2'%3E%3Cpath d='M19.48,12.35c-1.57-4.08-7.16-4.3-5.81-10.23c0.1-0.44-0.37-0.78-0.75-0.55C9.29,3.71,6.68,8,8.87,13.62c0.18,0.46-0.36,0.89-0.75,0.59c-1.81-1.37-2-3.34-1.84-4.75c0.06-0.52-0.62-0.77-0.91-0.34C4.69,10.16,4,11.84,4,14.37c0.38,5.6,5.11,7.32,6.81,7.54c2.43,0.31,5.06-0.14,6.95-1.87C19.84,18.11,20.6,15.03,19.48,12.35z'/%3E%3C/svg%3E") center 7px/26px 31px no-repeat, linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='3 1 18 21.2'%3E%3Cpath d='M19.48,12.35c-1.57-4.08-7.16-4.3-5.81-10.23c0.1-0.44-0.37-0.78-0.75-0.55C9.29,3.71,6.68,8,8.87,13.62c0.18,0.46-0.36,0.89-0.75,0.59c-1.81-1.37-2-3.34-1.84-4.75c0.06-0.52-0.62-0.77-0.91-0.34C4.69,10.16,4,11.84,4,14.37c0.38,5.6,5.11,7.32,6.81,7.54c2.43,0.31,5.06-0.14,6.95-1.87C19.84,18.11,20.6,15.03,19.48,12.35z'/%3E%3C/svg%3E") center 7px/26px 31px no-repeat exclude, linear-gradient(#000 0 0);padding:0!important;justify-content:flex-end!important}
+  html[data-style="apple"]:not(#apple) .unit-hero-streak .streak-button strong{margin:0 0 8px!important;font:700 1.0625rem/1 var(--a-font-rounded)!important}
+  html[data-style="apple"]:not(#apple) .unit-hero-continue {
+    flex: 1 1 auto;
+    min-width: 0;
+    min-height: 64px;
+    gap: var(--a-space-3);
+    margin: 0;
+    padding: var(--a-space-3) var(--a-space-4);
+    border-radius: var(--a-hero-inner);
+    background: var(--a-surface);
+    color: var(--a-label);
+    box-shadow: none;
+  }
+  html[data-style="apple"]:not(#apple) .unit-hero-continue:active:not(:disabled) { transform: scale(.98); box-shadow: none; }
+  html[data-style="apple"]:not(#apple) .unit-hero-continue-copy { gap: 0; }
+  html[data-style="apple"]:not(#apple) .unit-hero-continue small { font: var(--a-footnote); font-weight: 600; color: var(--unit-text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  html[data-style="apple"]:not(#apple) .unit-hero-continue strong { font: var(--a-headline); color: var(--a-label); }
+  html[data-style="apple"]:not(#apple) .unit-hero-continue-chars { font: 400 1.375rem/1 var(--a-font-hanzi); letter-spacing: .02em; color: var(--unit-text); }
+  html[data-style="apple"]:not(#apple) .unit-hero-continue > svg { width: 20px; height: 20px; color: var(--unit-text); }
+
+  /* Shortcuts under the card: grouped cells, 48 pt, same inner radius. */
+  html[data-style="apple"]:not(#apple) .unit-hero-links { gap: var(--a-space-2); margin-top: var(--a-space-3); }
+  html[data-style="apple"]:not(#apple) .unit-hero-links button {
+    gap: var(--a-space-2);
+    min-height: 48px;
+    padding: 0 var(--a-space-3);
+    border-radius: var(--a-hero-inner);
+    box-shadow: none;
+    font: var(--a-subhead);
+    font-weight: 600;
+  }
+  html[data-style="apple"]:not(#apple) .unit-hero-links button svg { width: 18px; height: 18px; }
+
+  /* Tab bar under the card: full width, equal thirds, an indicator line. */
+  html[data-style="apple"]:not(#apple) .unit-hero-section + .course-navigation-tabs { margin-top: var(--a-space-4); }
+  html[data-style="apple"]:not(#apple) .main-tabs {
+    display: flex;
+    width: 100%;
+    min-height: var(--a-touch);
+    padding: 0;
+    gap: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: inset 0 -.5px 0 var(--a-separator);
+  }
+  html[data-style="apple"]:not(#apple) .main-tabs button {
+    position: relative;
+    flex: 1 1 0;
+    gap: 6px;
+    min-height: var(--a-touch);
+    padding: 0 4px;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none !important;
+    color: var(--a-label-2);
+    font: var(--a-subhead);
+    font-weight: 500;
+  }
+  html[data-style="apple"]:not(#apple) .main-tabs button svg { width: 18px; height: 18px; stroke-width: 1.85; }
+  html[data-style="apple"]:not(#apple) .main-tabs button::after {
+    content: '';
+    display: block;
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 2px;
+    border-radius: 1px;
+    background: transparent;
+    opacity: 1;
+    transition: background var(--a-dur) var(--a-ease);
+  }
+  html[data-style="apple"]:not(#apple) .main-tabs button[data-state=active] { background: none; color: var(--unit-text); font-weight: 600; box-shadow: none !important; }
+  html[data-style="apple"]:not(#apple) .main-tabs button[data-state=active]::after { background: var(--unit-text); opacity: 1; }
+
+  /* Tab content starts right under the tab bar. */
+  html[data-style="apple"]:not(#apple) .course-layout { padding-top: var(--a-space-6); }
+  html[data-style="apple"]:not(#apple) .character-library { margin-top: var(--a-space-6); }
+  html[data-style="apple"]:not(#apple) .unit-notes > .character-page-heading + .vocabulary-section { margin-top: var(--a-space-6); }
+}
+@media (max-width: 360px) {
+  /* Narrow phones: the name gives way so the bar buttons keep 44 pt. */
+  html[data-style="apple"]:not(#apple) .topbar .brand > span:not(.brand-mark) { display: none; }
+  html[data-style="apple"]:not(#apple) .unit-hero-continue-chars { display: none; }
+  html[data-style="apple"]:not(#apple) .unit-hero-streak { flex-basis: 56px; }
+  html[data-style="apple"]:not(#apple) .unit-hero-continue { gap: var(--a-space-2); padding-inline: var(--a-space-3); }
+}
+
+/* The character wall opens from Statistics: keep its content inside the sheet. */
+html[data-style="apple"]:not(#apple) .character-wall-dialog { grid-template-columns: minmax(0, 1fr); }
+html[data-style="apple"]:not(#apple) .character-wall-dialog > * { min-width: 0; }
+
+/* Statistics: the character wall as a grouped row at the top. */
+html[data-style="apple"]:not(#apple) .statistics-wall-link {
+  display: flex;
+  align-items: center;
+  gap: var(--a-space-3);
+  width: 100%;
+  min-height: 60px;
+  padding: var(--a-space-2) var(--a-space-4);
+  border: 0;
+  border-radius: var(--a-radius-m);
+  background: var(--a-surface);
+  color: var(--a-label);
+  text-align: left;
+  transition: background var(--a-dur-fast) linear;
+}
+html[data-style="apple"]:not(#apple) .statistics-wall-link:active { background: var(--a-surface-2); }
+html[data-style="apple"]:not(#apple) .statistics-wall-icon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 32px;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: var(--unit-accent);
+  color: #fff;
+}
+html[data-style="apple"]:not(#apple) .statistics-wall-copy { display: flex; flex: 1; min-width: 0; flex-direction: column; }
+html[data-style="apple"]:not(#apple) .statistics-wall-copy strong { font: var(--a-headline); }
+html[data-style="apple"]:not(#apple) .statistics-wall-copy small { font: var(--a-subhead); color: var(--a-label-2); }
+html[data-style="apple"]:not(#apple) .statistics-wall-link > svg:last-child { color: var(--a-label-3); }
+
 /* ---- 13. Accessibility: Reduce Motion, Reduce Transparency, contrast --------- */
 @media (prefers-reduced-motion: reduce) {
   html[data-style="apple"]:not(#apple) * { transition-duration: .01ms !important; }

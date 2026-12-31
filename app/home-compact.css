@@ -81,3 +81,8 @@
  .main-lesson-path .reading-stage p:not(.eyebrow){font-size:.76rem}
  .main-lesson-path .reading-stage button{margin-top:6px;min-height:36px;font-size:.84rem}
 }
+
+/* Apple-style-only home pieces (app/style-apple.css shows them). The classic
+   style keeps its layout: the action row has no box and the extras are hidden. */
+.unit-hero-action{display:contents}
+.unit-hero-streak,.statistics-wall-link{display:none}
