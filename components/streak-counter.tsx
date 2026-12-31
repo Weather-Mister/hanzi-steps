@@ -40,6 +40,7 @@ export function StreakCounter({studyDays,sessions,unsynced,loading,loadError,nee
  const label=ready?`${streak.current}-day streak. ${streak.practicedToday?'Practiced today.':'Complete one lesson today.'} Open streak details.`:loading?'Loading streak.':'Streak unavailable. Open details.';
  return <>
   <button className={`streak-button ${ready&&streak.current>0?'lit':''} ${ready&&streak.practicedToday?'today-done':''}`} aria-label={label} aria-haspopup="dialog" onClick={()=>setOpen(true)}>
+   {compact&&<svg className="streak-flame-defs" width="0" height="0" aria-hidden="true" focusable="false"><defs><linearGradient id="streak-flame-gradient" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stopColor="#ff2d55"/><stop offset=".55" stopColor="#ff9500"/><stop offset="1" stopColor="#ffd60a"/></linearGradient></defs></svg>}
    <Flame size={23} aria-hidden="true"/><strong aria-live="polite">{ready?streak.current:'—'}</strong><span className="streak-button-label">{compact?(ready&&streak.current===1?'day':'days'):'day streak'}</span>
   </button>
   <Dialog open={open} onOpenChange={setOpen}>
