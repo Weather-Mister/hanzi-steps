@@ -664,27 +664,27 @@ html[data-style="apple"]:not(#apple) .learning-app:has(.unit-hero-streak) .topba
     transition: transform var(--a-dur-fast) var(--a-ease);
   }
   html[data-style="apple"]:not(#apple) .unit-hero-streak .streak-button:active { transform: scale(.96); }
-  html[data-style="apple"]:not(#apple) .unit-hero-streak .streak-button svg {
-    width: 20px;
-    height: 20px;
-    fill: var(--a-fill-2);
-    stroke: var(--a-label-3);
-    stroke-width: 1.5;
+  /* The streak box: a big outlined flame in the unit colour sits behind the
+     number, its tip spilling past the top of the box, with a soft glow. */
+  html[data-style="apple"]:not(#apple) .unit-hero-streak .streak-button { position: relative; overflow: visible; isolation: isolate; padding-top: 12px; }
+  html[data-style="apple"]:not(#apple) .unit-hero-streak .streak-flame-outline {
+    position: absolute;
+    z-index: -1;
+    left: 50%;
+    top: -12px;
+    width: 60px;
+    height: 72px;
+    transform: translateX(-50%);
+    fill: transparent;
+    stroke: var(--a-label-4);
+    stroke-width: 2;
+    stroke-linejoin: round;
+    pointer-events: none;
   }
-  html[data-style="apple"]:not(#apple) .unit-hero-streak .streak-flame-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
-  /* Lit streak: a flame-gradient outline (yellow → orange → red) and a warm glow;
-     the box itself stays the plain surface so the number reads cleanly. */
-  html[data-style="apple"]:not(#apple) .unit-hero-streak .streak-button.lit {
-    border: 2px solid transparent;
-    background:
-      linear-gradient(var(--a-surface), var(--a-surface)) padding-box,
-      linear-gradient(160deg, #ffd60a 0%, #ff9500 45%, #ff2d55 100%) border-box;
-    box-shadow: 0 0 0 1px rgba(255, 149, 0, .18), 0 0 14px rgba(255, 120, 30, .55), 0 0 28px rgba(255, 45, 85, .3);
-  }
-  html[data-style="apple"]:not(#apple) .unit-hero-streak .streak-button.lit svg {
-    fill: url(#streak-flame-gradient);
-    stroke: url(#streak-flame-gradient);
-    filter: drop-shadow(0 0 4px rgba(255, 149, 0, .55));
+  html[data-style="apple"]:not(#apple) .unit-hero-streak .streak-button.lit .streak-flame-outline {
+    fill: color-mix(in srgb, var(--unit-accent) 8%, transparent);
+    stroke: var(--unit-text);
+    filter: drop-shadow(0 0 5px color-mix(in srgb, var(--unit-accent) 65%, transparent)) drop-shadow(0 0 12px color-mix(in srgb, var(--unit-accent) 35%, transparent));
   }
   html[data-style="apple"]:not(#apple) .unit-hero-streak .streak-button strong {
     font: 600 1.0625rem/1.294 var(--a-font-rounded);
