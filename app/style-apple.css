@@ -701,6 +701,11 @@ html[data-style="apple"]:not(#apple) .learning-app:has(.unit-hero-streak) .topba
     font-weight: 500;
     color: var(--a-label-2);
   }
+  /* The streak box: a flame cut out of the box, so the unit colour shows through,
+     with the day count under it. */
+  html[data-style="apple"]:not(#apple) .unit-hero-streak .streak-button .streak-flame-outline{display:none!important}
+  html[data-style="apple"]:not(#apple) .unit-hero-streak .streak-button{-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='3 1 18 21.2'%3E%3Cpath d='M19.48,12.35c-1.57-4.08-7.16-4.3-5.81-10.23c0.1-0.44-0.37-0.78-0.75-0.55C9.29,3.71,6.68,8,8.87,13.62c0.18,0.46-0.36,0.89-0.75,0.59c-1.81-1.37-2-3.34-1.84-4.75c0.06-0.52-0.62-0.77-0.91-0.34C4.69,10.16,4,11.84,4,14.37c0.38,5.6,5.11,7.32,6.81,7.54c2.43,0.31,5.06-0.14,6.95-1.87C19.84,18.11,20.6,15.03,19.48,12.35z'/%3E%3C/svg%3E") center 7px/26px 31px no-repeat, linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='3 1 18 21.2'%3E%3Cpath d='M19.48,12.35c-1.57-4.08-7.16-4.3-5.81-10.23c0.1-0.44-0.37-0.78-0.75-0.55C9.29,3.71,6.68,8,8.87,13.62c0.18,0.46-0.36,0.89-0.75,0.59c-1.81-1.37-2-3.34-1.84-4.75c0.06-0.52-0.62-0.77-0.91-0.34C4.69,10.16,4,11.84,4,14.37c0.38,5.6,5.11,7.32,6.81,7.54c2.43,0.31,5.06-0.14,6.95-1.87C19.84,18.11,20.6,15.03,19.48,12.35z'/%3E%3C/svg%3E") center 7px/26px 31px no-repeat exclude, linear-gradient(#000 0 0);padding:0!important;justify-content:flex-end!important}
+  html[data-style="apple"]:not(#apple) .unit-hero-streak .streak-button strong{margin:0 0 8px!important;font:700 1.0625rem/1 var(--a-font-rounded)!important}
   html[data-style="apple"]:not(#apple) .unit-hero-continue {
     flex: 1 1 auto;
     min-width: 0;
@@ -779,12 +784,6 @@ html[data-style="apple"]:not(#apple) .learning-app:has(.unit-hero-streak) .topba
   /* Tab content starts right under the tab bar. */
   html[data-style="apple"]:not(#apple) .course-layout { padding-top: var(--a-space-6); }
   html[data-style="apple"]:not(#apple) .character-library { margin-top: var(--a-space-6); }
-  html[data-style="apple"]:not(#apple) .unit-notes > .vocabulary-section:first-child,
-  /* The streak box: a flame cut out of the box, so the unit colour shows through,
-     with the day count under it. */
-  html[data-style="apple"]:not(#apple) .unit-hero-streak .streak-button .streak-flame-outline{display:none!important}
-  html[data-style="apple"]:not(#apple) .unit-hero-streak .streak-button{-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='3 1 18 21.2'%3E%3Cpath d='M19.48,12.35c-1.57-4.08-7.16-4.3-5.81-10.23c0.1-0.44-0.37-0.78-0.75-0.55C9.29,3.71,6.68,8,8.87,13.62c0.18,0.46-0.36,0.89-0.75,0.59c-1.81-1.37-2-3.34-1.84-4.75c0.06-0.52-0.62-0.77-0.91-0.34C4.69,10.16,4,11.84,4,14.37c0.38,5.6,5.11,7.32,6.81,7.54c2.43,0.31,5.06-0.14,6.95-1.87C19.84,18.11,20.6,15.03,19.48,12.35z'/%3E%3C/svg%3E") center 7px/26px 31px no-repeat, linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='3 1 18 21.2'%3E%3Cpath d='M19.48,12.35c-1.57-4.08-7.16-4.3-5.81-10.23c0.1-0.44-0.37-0.78-0.75-0.55C9.29,3.71,6.68,8,8.87,13.62c0.18,0.46-0.36,0.89-0.75,0.59c-1.81-1.37-2-3.34-1.84-4.75c0.06-0.52-0.62-0.77-0.91-0.34C4.69,10.16,4,11.84,4,14.37c0.38,5.6,5.11,7.32,6.81,7.54c2.43,0.31,5.06-0.14,6.95-1.87C19.84,18.11,20.6,15.03,19.48,12.35z'/%3E%3C/svg%3E") center 7px/26px 31px no-repeat exclude, linear-gradient(#000 0 0);padding:0!important;justify-content:flex-end!important}
-  html[data-style="apple"]:not(#apple) .unit-hero-streak .streak-button strong{margin:0 0 8px!important;font:700 1.0625rem/1 var(--a-font-rounded)!important}
   html[data-style="apple"]:not(#apple) .unit-notes > .character-page-heading + .vocabulary-section { margin-top: var(--a-space-6); }
 }
 @media (max-width: 360px) {
