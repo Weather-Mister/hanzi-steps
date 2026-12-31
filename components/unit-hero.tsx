@@ -19,7 +19,7 @@ export function useCompactHome(){
 }
 
 type HeroLesson={id:string;title:string;chars:string[]};
-export function UnitHero({unit,picker,lessons,completed,next,nextIndex,nextAvailable,resume,loading,onContinue,onDaily,onReadingPath,streak}:{unit:Unit;streak?:ReactNode;picker:ReactNode;lessons:HeroLesson[];completed:Set<string>;next:HeroLesson;nextIndex:number;nextAvailable:boolean;resume:boolean;loading:boolean;onContinue:()=>void;onDaily:()=>void;onReadingPath:()=>void}){
+export function UnitHero({unit,picker,lessons,completed,next,nextIndex,nextAvailable,resume,loading,onContinue,onDaily,onReadingPath,streak,locked}:{unit:Unit;streak?:ReactNode;locked?:{unitNumber:number;onGo:()=>void};picker:ReactNode;lessons:HeroLesson[];completed:Set<string>;next:HeroLesson;nextIndex:number;nextAvailable:boolean;resume:boolean;loading:boolean;onContinue:()=>void;onDaily:()=>void;onReadingPath:()=>void}){
  const done=lessons.filter(lesson=>completed.has(lesson.id)).length,allDone=done===lessons.length;
  const label=loading?'Loading progress…':allDone?'Practice the unit':`${resume?'Resume':done?'Next':'Start'} · Lesson ${nextIndex+1} of ${lessons.length}`;
  return <>
@@ -34,6 +34,10 @@ export function UnitHero({unit,picker,lessons,completed,next,nextIndex,nextAvail
    {nextAvailable&&<button type="button" className="unit-hero-continue" disabled={loading} onClick={onContinue}>
     <span className="unit-hero-continue-copy"><small>{label}</small><strong>{allDone?unit.title:next.title}</strong></span>
     {!allDone&&<span className="unit-hero-continue-chars" lang="zh-Hant-TW" aria-hidden="true">{next.chars.join('')}</span>}
+    <ArrowRight size={20} aria-hidden="true"/>
+   </button>}
+   {!nextAvailable&&locked&&<button type="button" className="unit-hero-continue unit-hero-locked" onClick={locked.onGo}>
+    <span className="unit-hero-continue-copy"><small>Locked · Finish Unit {locked.unitNumber} first</small><strong>Go to Unit {locked.unitNumber}</strong></span>
     <ArrowRight size={20} aria-hidden="true"/>
    </button>}
    </div>

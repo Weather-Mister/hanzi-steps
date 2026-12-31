@@ -2547,3 +2547,6 @@ body { padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) en
 .phrase-tokens>div{min-width:0;overflow-wrap:anywhere}
 .follow-up-prompt p{font-size:.85rem;line-height:1.5;color:#6c7f9b;margin-top:6px}
 [data-theme=dark] .follow-up-prompt p{color:#a3b1c6}
+
+/* No sideways page scroll on phones; clip (not hidden) keeps sticky bars working. */
+html,body{overflow-x:clip}

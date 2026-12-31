@@ -86,3 +86,4 @@
    style keeps its layout: the action row has no box and the extras are hidden. */
 .unit-hero-action{display:contents}
 .unit-hero-streak,.statistics-wall-link{display:none}
+.unit-hero-locked,.exercise-prompt>.prompt-short{display:none}
