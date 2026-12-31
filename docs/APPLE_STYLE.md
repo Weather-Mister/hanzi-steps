@@ -155,3 +155,18 @@ are honoured; colour is never the only signal.
    before first paint, and the status-bar colour follows the style.
 
 Tests: `tests/apple-style.test.mjs`.
+
+## Phone home (Apple style only)
+
+- Navigation bar on one row: app mark and name, then Practice, Statistics,
+  Search and Settings as 22-pt glyphs in 44 × 44 targets.
+- Unit card: 28-pt corners, 16-pt inset, 12-pt corners on the controls inside
+  (concentric). The streak is a 64-pt box left of the Continue button, same
+  height and material; it still opens the streak sheet. Header streak hides
+  when the card shows it.
+- Learn / Characters / Notes: full-width bar, equal thirds, 2-pt indicator.
+- Dropped in this style: the textbook line, the "Your learning path" row and
+  the intro text at the top of Characters and Notes.
+- Character wall: the first row in Statistics (header count hidden).
+- Classic style is unchanged: the new pieces are hidden there
+  (`app/home-compact.css`).
