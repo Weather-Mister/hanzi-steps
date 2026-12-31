@@ -666,13 +666,13 @@ html[data-style="apple"]:not(#apple) .learning-app:has(.unit-hero-streak) .topba
   html[data-style="apple"]:not(#apple) .unit-hero-streak .streak-button:active { transform: scale(.96); }
   /* The streak box: a big outlined flame in the unit colour sits behind the
      number, its tip spilling past the top of the box, with a soft glow. */
-  html[data-style="apple"]:not(#apple) .unit-hero-streak .streak-button { position: relative; overflow: visible; isolation: isolate; padding-top: 12px; }
+  html[data-style="apple"]:not(#apple) .unit-hero-streak .streak-button { position: relative; overflow: visible; isolation: isolate; padding: 0; justify-content: center; }
   html[data-style="apple"]:not(#apple) .unit-hero-streak .streak-flame-outline {
     position: absolute;
     z-index: -1;
     left: 50%;
-    top: -12px;
-    width: 60px;
+    top: -15px;
+    width: 58px;
     height: 72px;
     transform: translateX(-50%);
     fill: transparent;
@@ -682,16 +682,19 @@ html[data-style="apple"]:not(#apple) .learning-app:has(.unit-hero-streak) .topba
     pointer-events: none;
   }
   html[data-style="apple"]:not(#apple) .unit-hero-streak .streak-button.lit .streak-flame-outline {
-    fill: color-mix(in srgb, var(--unit-accent) 8%, transparent);
+    fill: transparent;
     stroke: var(--unit-text);
-    filter: drop-shadow(0 0 5px color-mix(in srgb, var(--unit-accent) 65%, transparent)) drop-shadow(0 0 12px color-mix(in srgb, var(--unit-accent) 35%, transparent));
+    stroke-width: 2.25;
+    filter: drop-shadow(0 0 1px #fff) drop-shadow(0 0 1px #fff) drop-shadow(0 0 7px color-mix(in srgb, var(--unit-accent) 55%, transparent));
   }
   html[data-style="apple"]:not(#apple) .unit-hero-streak .streak-button strong {
-    font: 600 1.0625rem/1.294 var(--a-font-rounded);
+    margin-top: 14px;
+    font: 700 1.25rem/1 var(--a-font-rounded);
     font-variant-numeric: tabular-nums;
     color: var(--a-label);
   }
   html[data-style="apple"]:not(#apple) .unit-hero-streak .streak-button .streak-button-label {
+    position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0);
     display: block;
     margin-top: -2px;
     font: var(--a-caption-2);
