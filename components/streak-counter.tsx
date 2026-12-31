@@ -8,23 +8,26 @@ import {streakDays,streakFromDays} from '@/lib/streak';
 type Streak=ReturnType<typeof streakFromDays>;
 export function StreakSummary({streak}:{streak:Streak}){
  const message=streak.practicedToday?'Today is done. Keep it going tomorrow!':streak.current>0?'Keep your streak going with one lesson today.':'Complete a lesson to start your streak.';
+ // The Apple style shows a one-line status; classic keeps the full sentence.
+ const short=streak.practicedToday?'Done for today':streak.current>0?'Practice today to keep it':'Practice today to start one';
  return <>
   <div className={`streak-hero ${streak.current>0?'lit':''}`}>
    <Flame size={54} aria-hidden="true"/>
+   <svg className="streak-sheet-flame" viewBox="18 -6 28 41" aria-hidden="true" focusable="false"><path d="M36.5 -4.2C33.1 5.4 44.2 10.4 44.2 20.6C44.2 27.9 38.9 33.2 32 33.2C25.2 33.2 20.1 27.9 20.1 20.3C20.1 16.3 21.8 12.8 23.2 11.2Q23.9 10.5 23.9 11.6C23.9 17.1 29 20.8 28.2 16.9C26.6 9.3 29.1 -0.4 36.5 -4.2Z"/></svg>
    <strong>{streak.current}</strong><span>day streak</span>
   </div>
-  <p className="streak-message" role="status">{message}</p>
+  <p className="streak-message" role="status"><span className="streak-message-full">{message}</span><span className="streak-message-short">{short}</span></p>
   <ol className="streak-week" aria-label="Study days this week, Monday to Sunday">
    {streak.week.map(day=><li key={day.date} className={`${day.done?'done ':''}${day.today?'today ':''}${day.future?'future':''}`} aria-current={day.today?'date':undefined} aria-label={`${day.label}, ${day.date}: ${day.done?'practiced':day.today?'today, not yet practiced':day.future?'upcoming':'not practiced'}`}>
-    <span>{day.label}</span><span className="streak-day">{day.done?<Check size={18} aria-hidden="true"/>:Number(day.date.slice(-2))}</span>
+    <span><span className="streak-day-name">{day.label}</span><span className="streak-day-letter" aria-hidden="true">{day.label.slice(0,1)}</span></span><span className="streak-day">{day.done?<Check size={18} aria-hidden="true"/>:Number(day.date.slice(-2))}</span>
    </li>)}
   </ol>
   <p className="streak-best"><Trophy size={18} aria-hidden="true"/>Best streak <strong>{streak.best} {streak.best===1?'day':'days'}</strong></p>
  </>;
 }
 
-type Props={studyDays:string[]|null;sessions:Session[];unsynced:Session[];loading:boolean;loadError:string;needsSignIn:boolean;saveState:'saved'|'saving'|'error';onRetry:()=>void;offline?:boolean;compact?:boolean};
-export function StreakCounter({studyDays,sessions,unsynced,loading,loadError,needsSignIn,saveState,onRetry,offline=false,compact=false}:Props){
+type Props={studyDays:string[]|null;sessions:Session[];unsynced:Session[];loading:boolean;loadError:string;needsSignIn:boolean;saveState:'saved'|'saving'|'error';onRetry:()=>void;offline?:boolean;compact?:boolean;theme?:string};
+export function StreakCounter({studyDays,sessions,unsynced,loading,loadError,needsSignIn,saveState,onRetry,offline=false,compact=false,theme}:Props){
  const [open,setOpen]=useState(false),[now,setNow]=useState<number|null>(null);
  useEffect(()=>{
   const tick=()=>setNow(Date.now());tick();
@@ -51,7 +54,7 @@ export function StreakCounter({studyDays,sessions,unsynced,loading,loadError,nee
    <span className="streak-button-label">{compact?(ready&&streak.current===1?'day':'days'):'day streak'}</span>
   </button>
   <Dialog open={open} onOpenChange={setOpen}>
-   <DialogContent className="streak-dialog">
+   <DialogContent className="streak-dialog" data-unit-theme={theme}>
     <DialogTitle>Your daily streak</DialogTitle>
     <DialogDescription>Finish one lesson, review, or character-practice session each day. More practice on the same day still counts as one day.</DialogDescription>
     {ready?<StreakSummary streak={streak}/>:<p className="streak-message" role="status">{loading?'Loading your study days…':'Your streak could not load. Your saved work has not been reset.'}</p>}

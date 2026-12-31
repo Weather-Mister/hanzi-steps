@@ -680,12 +680,21 @@ html[data-style="apple"]:not(#apple) .topbar .streak-button { display: none; }
     stroke: none;
     pointer-events: none;
   }
+  /* Number and "day(s)" on one line under the flame. */
+  html[data-style="apple"]:not(#apple) .unit-hero-streak .streak-button { flex-direction: row; align-items: flex-end; justify-content: center; gap: 3px; padding-bottom: 8px; }
   html[data-style="apple"]:not(#apple) .unit-hero-streak .streak-button strong {
-    margin: 0 0 8px;
+    margin: 0;
     font: 700 1.0625rem/1 var(--a-font-rounded);
     font-variant-numeric: tabular-nums;
   }
-  html[data-style="apple"]:not(#apple) .unit-hero-streak .streak-button-label { display: none; }
+  html[data-style="apple"]:not(#apple) .unit-hero-streak .streak-button-label {
+    display: inline;
+    margin: 0;
+    font: 600 .75rem/1 var(--a-font);
+    color: var(--a-label-2);
+    white-space: nowrap;
+    padding-bottom: 1px;
+  }
   html[data-style="apple"]:not(#apple) .unit-hero-continue {
     flex: 1 1 auto;
     min-width: 0;
@@ -771,6 +780,7 @@ html[data-style="apple"]:not(#apple) .topbar .streak-button { display: none; }
   html[data-style="apple"]:not(#apple) .topbar .brand > span:not(.brand-mark) { display: none; }
   html[data-style="apple"]:not(#apple) .unit-hero-continue-chars { display: none; }
   html[data-style="apple"]:not(#apple) .unit-hero-streak { flex-basis: 56px; }
+  html[data-style="apple"]:not(#apple) .unit-hero-streak .streak-button-label { font-size: .6875rem; }
   html[data-style="apple"]:not(#apple) .unit-hero-continue { gap: var(--a-space-2); padding-inline: var(--a-space-3); }
 }
 
@@ -834,6 +844,92 @@ html[data-style="apple"]:not(#apple) .celebration-stats { grid-template-columns:
 html[data-style="apple"]:not(#apple) .celebration-stat { min-width: 0; padding: var(--a-space-3) var(--a-space-1); border: 0; border-radius: var(--a-radius-m); background: var(--a-surface); }
 html[data-style="apple"]:not(#apple) .celebration-stat strong { font: var(--a-title-2); font-variant-numeric: tabular-nums; }
 html[data-style="apple"]:not(#apple) .celebration-stat span { font: var(--a-caption-1); color: var(--a-label-2); text-align: center; }
+
+/* ---- 12d. Streak sheet ---------------------------------------------------------
+   A grouped sheet: round grey close button, the flame glyph in the unit colour,
+   the count, one status line, the week as seven circles, best streak as an inset
+   grouped row. The explanation and the time-zone note are dropped. */
+html[data-style="apple"]:not(#apple) .streak-dialog {
+  gap: var(--a-space-5);
+  padding: var(--a-space-6) var(--a-space-5) var(--a-space-5);
+  border-radius: var(--a-radius-xl);
+  background: var(--a-bg);
+}
+html[data-style="apple"]:not(#apple) .streak-dialog :is([data-slot="dialog-title"], [data-slot="dialog-description"]) {
+  position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+}
+html[data-style="apple"]:not(#apple) .streak-dialog :is(.streak-timezone, .streak-hero > svg:not(.streak-sheet-flame), .streak-message-full, .streak-day-name) { display: none; }
+html[data-style="apple"]:not(#apple) .streak-dialog [data-slot="dialog-close"] {
+  top: 14px; right: 14px;
+  display: grid; place-items: center;
+  width: 30px; height: 30px;
+  border-radius: 50%;
+  background: var(--a-fill);
+  color: var(--a-label-2);
+  opacity: 1;
+  outline: none;
+  box-shadow: none;
+}
+html[data-style="apple"]:not(#apple) .streak-dialog [data-slot="dialog-close"]:focus:not(:focus-visible) { outline: none; box-shadow: none; }
+html[data-style="apple"]:not(#apple) .streak-dialog [data-slot="dialog-close"] svg { width: 14px; height: 14px; stroke-width: 2.6; }
+/* Hero. */
+html[data-style="apple"]:not(#apple) .streak-dialog .streak-hero { gap: 0; padding: var(--a-space-2) 0 0; color: var(--a-label-3); }
+html[data-style="apple"]:not(#apple) .streak-dialog .streak-sheet-flame {
+  display: block;
+  width: 64px; height: 94px;
+  margin-bottom: var(--a-space-2);
+  fill: var(--a-fill-2);
+  stroke: none;
+}
+html[data-style="apple"]:not(#apple) .streak-dialog .streak-hero.lit .streak-sheet-flame {
+  fill: var(--unit-accent);
+  stroke: none;
+  filter: drop-shadow(0 6px 18px color-mix(in srgb, var(--unit-accent) 45%, transparent));
+}
+html[data-style="apple"]:not(#apple) .streak-dialog .streak-hero strong {
+  font: 700 3.5rem/1 var(--a-font-rounded);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -.02em;
+  color: var(--a-label);
+}
+html[data-style="apple"]:not(#apple) .streak-dialog .streak-hero span { margin-top: var(--a-space-1); font: var(--a-subhead); font-weight: 600; color: var(--a-label-2); }
+html[data-style="apple"]:not(#apple) .streak-dialog .streak-message { font: var(--a-headline); color: var(--a-label); }
+html[data-style="apple"]:not(#apple) .streak-dialog .streak-message-short { display: inline; }
+/* Week: seven equal columns, a letter over a circle. */
+html[data-style="apple"]:not(#apple) .streak-dialog .streak-week { gap: 0; padding: 0; }
+html[data-style="apple"]:not(#apple) .streak-dialog .streak-week li { gap: var(--a-space-2); font: var(--a-footnote); font-weight: 600; color: var(--a-label-3); }
+html[data-style="apple"]:not(#apple) .streak-dialog .streak-day-letter { display: inline; }
+html[data-style="apple"]:not(#apple) .streak-dialog .streak-week .today > span:first-child { color: var(--unit-text); font-weight: 700; }
+html[data-style="apple"]:not(#apple) .streak-dialog .streak-day {
+  display: grid; place-items: center;
+  width: 36px; height: 36px;
+  border: 0; border-radius: 50%;
+  outline: none;
+  background: var(--a-fill);
+  color: var(--a-label-3);
+  font: 600 .9375rem/1 var(--a-font-rounded);
+  font-variant-numeric: tabular-nums;
+}
+html[data-style="apple"]:not(#apple) .streak-dialog .streak-week .done .streak-day { background: var(--unit-accent); color: #fff; }
+html[data-style="apple"]:not(#apple) .streak-dialog .streak-week .done .streak-day svg { width: 18px; height: 18px; stroke-width: 3; }
+html[data-style="apple"]:not(#apple) .streak-dialog .streak-week .today .streak-day { box-shadow: 0 0 0 2px var(--a-bg), 0 0 0 4px var(--unit-accent); outline: none; }
+html[data-style="apple"]:not(#apple) .streak-dialog .streak-week .today:not(.done) .streak-day { background: var(--a-surface); color: var(--unit-text); }
+html[data-style="apple"]:not(#apple) .streak-dialog .streak-week .future .streak-day { background: transparent; color: var(--a-label-4); }
+/* Best streak: an inset grouped row. */
+html[data-style="apple"]:not(#apple) .streak-dialog .streak-best {
+  justify-content: flex-start;
+  flex-wrap: nowrap;
+  gap: var(--a-space-3);
+  min-height: 48px;
+  padding: 0 var(--a-space-4);
+  border-radius: var(--a-radius-m);
+  background: var(--a-surface);
+  font: var(--a-body);
+  color: var(--a-label);
+}
+html[data-style="apple"]:not(#apple) .streak-dialog .streak-best svg { width: 20px; height: 20px; color: var(--unit-text); }
+html[data-style="apple"]:not(#apple) .streak-dialog .streak-best strong { margin-left: auto; font: var(--a-body); color: var(--a-label-2); }
+html[data-style="apple"]:not(#apple) .streak-dialog .streak-sync { margin: 0; font: var(--a-footnote); color: var(--a-label-2); text-align: center; }
 
 /* ---- 13. Accessibility: Reduce Motion, Reduce Transparency, contrast --------- */
 @media (prefers-reduced-motion: reduce) {
