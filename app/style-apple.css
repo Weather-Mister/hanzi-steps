@@ -831,6 +831,32 @@ html[data-style="apple"]:not(#apple) .statistics-wall-copy strong { font: var(--
 html[data-style="apple"]:not(#apple) .statistics-wall-copy small { font: var(--a-subhead); color: var(--a-label-2); }
 html[data-style="apple"]:not(#apple) .statistics-wall-link > svg:last-child { color: var(--a-label-3); }
 
+/* ---- 12c. Lessons: only what the learner acts on ----------------------------
+   No kind label, one short instruction per exercise type (questions keep their
+   own wording), no icons or captions around the sentence, no reassurance line
+   above Continue. Feedback (right, wrong, the correct answer) stays. */
+html[data-style="apple"]:not(#apple) .exercise-kind,
+html[data-style="apple"]:not(#apple) .exercise-prompt > .prompt-full,
+html[data-style="apple"]:not(#apple) .translation-prompt > svg,
+html[data-style="apple"]:not(#apple) .follow-up-prompt p,
+html[data-style="apple"]:not(#apple) .line-message > header,
+html[data-style="apple"]:not(#apple) .exercise-footer .feedback-area > p,
+html[data-style="apple"]:not(#apple) .unit-prerequisite,
+html[data-style="apple"]:not(#apple) .completion-support-note,
+html[data-style="apple"]:not(#apple) .completion-note { display: none; }
+html[data-style="apple"]:not(#apple) .exercise-prompt > .prompt-short { display: inline; }
+html[data-style="apple"]:not(#apple) .exercise-prompt { font: var(--a-title-3); letter-spacing: -.01em; margin-bottom: var(--a-space-4); }
+html[data-style="apple"]:not(#apple) .translation-prompt { gap: 0; }
+/* A locked unit: the button beside the streak looks exactly like Continue. */
+@media (max-width: 700px) {
+  html[data-style="apple"]:not(#apple) .unit-hero-locked { display: flex; }
+}
+/* Lesson complete: the stats in one row of equal thirds. */
+html[data-style="apple"]:not(#apple) .celebration-stats { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: var(--a-space-2); }
+html[data-style="apple"]:not(#apple) .celebration-stat { min-width: 0; padding: var(--a-space-3) var(--a-space-1); border: 0; border-radius: var(--a-radius-m); background: var(--a-surface); }
+html[data-style="apple"]:not(#apple) .celebration-stat strong { font: var(--a-title-2); font-variant-numeric: tabular-nums; }
+html[data-style="apple"]:not(#apple) .celebration-stat span { font: var(--a-caption-1); color: var(--a-label-2); text-align: center; }
+
 /* ---- 13. Accessibility: Reduce Motion, Reduce Transparency, contrast --------- */
 @media (prefers-reduced-motion: reduce) {
   html[data-style="apple"]:not(#apple) * { transition-duration: .01ms !important; }
