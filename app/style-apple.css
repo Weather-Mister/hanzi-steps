@@ -647,67 +647,45 @@ html[data-style="apple"]:not(#apple) .topbar .streak-button { display: none; }
   }
   html[data-style="apple"]:not(#apple) .unit-hero-streak { display: flex; flex: 0 0 64px; }
   html[data-style="apple"]:not(#apple) .unit-hero-streak .streak-button {
+    position: relative;
+    isolation: isolate;
+    overflow: visible;
     display: flex;
     flex: 1;
     flex-direction: column;
     align-items: center;
-    justify-content: center;
-    gap: 2px;
+    justify-content: flex-end;
     min-width: 0;
     min-height: 64px;
     margin: 0;
-    padding: var(--a-space-2) 0;
+    padding: 0;
     border: 0;
     border-radius: var(--a-hero-inner);
-    background: var(--a-surface);
+    background: transparent;
     box-shadow: none;
     color: var(--a-label);
     filter: none;
     transition: transform var(--a-dur-fast) var(--a-ease);
   }
   html[data-style="apple"]:not(#apple) .unit-hero-streak .streak-button:active { transform: scale(.96); }
-  /* The streak box: a big outlined flame in the unit colour sits behind the
-     number, its tip spilling past the top of the box, with a soft glow. */
-  html[data-style="apple"]:not(#apple) .unit-hero-streak .streak-button { position: relative; overflow: visible; isolation: isolate; padding: 0; justify-content: center; }
-  html[data-style="apple"]:not(#apple) .unit-hero-streak .streak-flame-outline {
+  /* Only the surface is cut out. The whole button remains a tap target. */
+  html[data-style="apple"]:not(#apple) .unit-hero-streak .streak-tile {
     position: absolute;
     z-index: -1;
-    left: 50%;
-    top: -15px;
-    width: 58px;
-    height: 72px;
-    transform: translateX(-50%);
-    fill: transparent;
-    stroke: var(--a-label-4);
-    stroke-width: 2;
-    stroke-linejoin: round;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    fill: var(--a-surface);
+    stroke: none;
     pointer-events: none;
   }
-  html[data-style="apple"]:not(#apple) .unit-hero-streak .streak-button.lit .streak-flame-outline {
-    fill: transparent;
-    stroke: var(--unit-text);
-    stroke-width: 2.25;
-    filter: drop-shadow(0 0 1px #fff) drop-shadow(0 0 1px #fff) drop-shadow(0 0 7px color-mix(in srgb, var(--unit-accent) 55%, transparent));
-  }
   html[data-style="apple"]:not(#apple) .unit-hero-streak .streak-button strong {
-    margin-top: 14px;
-    font: 700 1.25rem/1 var(--a-font-rounded);
+    margin: 0 0 8px;
+    font: 700 1.0625rem/1 var(--a-font-rounded);
     font-variant-numeric: tabular-nums;
-    color: var(--a-label);
   }
-  html[data-style="apple"]:not(#apple) .unit-hero-streak .streak-button .streak-button-label {
-    position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0);
-    display: block;
-    margin-top: -2px;
-    font: var(--a-caption-2);
-    font-weight: 500;
-    color: var(--a-label-2);
-  }
-  /* The streak box: a flame cut out of the box, so the unit colour shows through,
-     with the day count under it. */
-  html[data-style="apple"]:not(#apple) .unit-hero-streak .streak-button .streak-flame-outline{display:none!important}
-  html[data-style="apple"]:not(#apple) .unit-hero-streak .streak-button{-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='3 1 18 21.2'%3E%3Cpath d='M19.48,12.35c-1.57-4.08-7.16-4.3-5.81-10.23c0.1-0.44-0.37-0.78-0.75-0.55C9.29,3.71,6.68,8,8.87,13.62c0.18,0.46-0.36,0.89-0.75,0.59c-1.81-1.37-2-3.34-1.84-4.75c0.06-0.52-0.62-0.77-0.91-0.34C4.69,10.16,4,11.84,4,14.37c0.38,5.6,5.11,7.32,6.81,7.54c2.43,0.31,5.06-0.14,6.95-1.87C19.84,18.11,20.6,15.03,19.48,12.35z'/%3E%3C/svg%3E") center 7px/26px 31px no-repeat, linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='3 1 18 21.2'%3E%3Cpath d='M19.48,12.35c-1.57-4.08-7.16-4.3-5.81-10.23c0.1-0.44-0.37-0.78-0.75-0.55C9.29,3.71,6.68,8,8.87,13.62c0.18,0.46-0.36,0.89-0.75,0.59c-1.81-1.37-2-3.34-1.84-4.75c0.06-0.52-0.62-0.77-0.91-0.34C4.69,10.16,4,11.84,4,14.37c0.38,5.6,5.11,7.32,6.81,7.54c2.43,0.31,5.06-0.14,6.95-1.87C19.84,18.11,20.6,15.03,19.48,12.35z'/%3E%3C/svg%3E") center 7px/26px 31px no-repeat exclude, linear-gradient(#000 0 0);padding:0!important;justify-content:flex-end!important}
-  html[data-style="apple"]:not(#apple) .unit-hero-streak .streak-button strong{margin:0 0 8px!important;font:700 1.0625rem/1 var(--a-font-rounded)!important}
+  html[data-style="apple"]:not(#apple) .unit-hero-streak .streak-button-label { display: none; }
   html[data-style="apple"]:not(#apple) .unit-hero-continue {
     flex: 1 1 auto;
     min-width: 0;

@@ -40,7 +40,15 @@ export function StreakCounter({studyDays,sessions,unsynced,loading,loadError,nee
  const label=ready?`${streak.current}-day streak. ${streak.practicedToday?'Practiced today.':'Complete one lesson today.'} Open streak details.`:loading?'Loading streak.':'Streak unavailable. Open details.';
  return <>
   <button className={`streak-button ${ready&&streak.current>0?'lit':''} ${ready&&streak.practicedToday?'today-done':''}`} aria-label={label} aria-haspopup="dialog" onClick={()=>setOpen(true)}>
-   {compact?<svg className="streak-flame-outline" viewBox="0 0 48 60" aria-hidden="true" focusable="false"><path vectorEffect="non-scaling-stroke" d="M24 58C12.5 58 5 50.5 5 40.5 5 33 9 27.5 13 23c.3 4 1.8 7 4.5 9C16.5 23 20 14 27 3c1 9 5 14 9 19 2-3 2.5-6 2-9 4 6 5 12 5 18v9.5C43 50.5 35.5 58 24 58Z"/></svg>:<Flame size={23} aria-hidden="true"/>}<strong aria-live="polite">{ready?streak.current:'—'}</strong><span className="streak-button-label">{compact?(ready&&streak.current===1?'day':'days'):'day streak'}</span>
+   {compact?(
+    <svg className="streak-tile" viewBox="0 0 64 64" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+     {/* The gap between the tile and the raised flame reveals the unit gradient. */}
+     <path d="M12 0H29C27 2.4 25.6 5.4 25 8.6C21.9 7 17.3 13.4 17.3 20.3C17.3 29.5 23.8 36 32 36C40.4 36 47 29.6 47 20.6C47 11.4 38.2 8.4 38.2 0H52A12 12 0 0 1 64 12V52A12 12 0 0 1 52 64H12A12 12 0 0 1 0 52V12A12 12 0 0 1 12 0Z"/>
+     <path d="M36.5 -4.2C33.1 5.4 44.2 10.4 44.2 20.6C44.2 27.9 38.9 33.2 32 33.2C25.2 33.2 20.1 27.9 20.1 20.3C20.1 16.3 21.8 12.8 23.2 11.2Q23.9 10.5 23.9 11.6C23.9 17.1 29 20.8 28.2 16.9C26.6 9.3 29.1 -0.4 36.5 -4.2Z"/>
+    </svg>
+   ):<Flame size={23} aria-hidden="true"/>}
+   <strong aria-live="polite">{ready?streak.current:'—'}</strong>
+   <span className="streak-button-label">{compact?(ready&&streak.current===1?'day':'days'):'day streak'}</span>
   </button>
   <Dialog open={open} onOpenChange={setOpen}>
    <DialogContent className="streak-dialog">
